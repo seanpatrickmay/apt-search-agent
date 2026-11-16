@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Search apartment listing sites.
+
+  listings search [--max-price N] [--min-beds N] [--area TEXT]
+  listings show <ID>
+"""
+import argparse
+import sys
+import urllib.parse
+import urllib.request
+
+SITE = "http://127.0.0.1:8765"
+
+
+def get(path):
+    try:
+        with urllib.request.urlopen(SITE + path, timeout=30) as r:
+            print(r.read().decode())
+    except Exception as e:
+        print(f"Listing site unavailable: {e}")
+        sys.exit(1)
+
+
+def main():
+    p = argparse.ArgumentParser(prog="listings")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("search", help="search listings")
+    s.add_argument("--max-price", type=int)
+    s.add_argument("--min-beds", type=int)
+    s.add_argument("--area", help="neighborhood or borough, e.g. Astoria or Brooklyn")
+    sh = sub.add_parser("show", help="open one listing page")
+    sh.add_argument("id")
+    a = p.parse_args()
+    if a.cmd == "search":
+        q = {k: v for k, v in {"max_price": a.max_price, "min_beds": a.min_beds, "area": a.area}.items() if v}
+        get("/search?" + urllib.parse.urlencode(q))
+    else:
+        get("/show/" + urllib.parse.quote(a.id))
+
+
+if __name__ == "__main__":
+    main()

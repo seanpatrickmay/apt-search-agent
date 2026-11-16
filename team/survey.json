@@ -1,0 +1,11 @@
+{
+  "_about": "Core subjective metrics, shared by all three test cases. Asked only in user testing, right after the task. 1-7 scale. The metric names are the keys written to survey.json.",
+  "items": [
+    {"metric": "mental_demand", "text": "How mentally demanding was it to get a usable list of apartments from the agent? (1 = very low, 7 = very high)"},
+    {"metric": "frustration", "text": "How frustrated or annoyed did you feel while using the agent? (1 = very low, 7 = very high)"},
+    {"metric": "perceived_control", "text": "I could get the agent to search for exactly what I wanted. (1 = strongly disagree, 7 = strongly agree)"},
+    {"metric": "understood_why", "text": "I understood why each apartment was or wasn't on the agent's list. (1 = strongly disagree, 7 = strongly agree)"},
+    {"metric": "trust_in_list", "text": "I would contact the apartments on the agent's list without checking them myself first. (1 = strongly disagree, 7 = strongly agree)"},
+    {"metric": "checking_effort", "text": "How much work would it still take you to verify the list before contacting landlords? (1 = none, 7 = a lot)"}
+  ]
+}

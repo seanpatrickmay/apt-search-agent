@@ -1,0 +1,26 @@
+{
+  "title": "Hard limits hold: budget with fees, and commute",
+  "breakdown": "Doesn't follow our requirements (numeric). Dots turned '6k or under' into 'slightly above target' and sent a 40-50 min commute when under 40 was the only rule.",
+  "hard_limits": {"max_total": 6000, "max_commute": 40, "min_beds": 3, "move_in_by": "2027-02-01"},
+  "initial_prompt": "Find me places to live in NYC for 3 people, total 6k a month or under including fees. Moving in Feb 1. Commute to my office at Bryant Park has to be under 40 minutes, that's a hard rule.",
+  "simulated_user": {
+    "persona": "You are Sean, a college senior moving to NYC in February with two friends for a job near Bryant Park. You are texting an apartment-search assistant between classes. You write short, casual messages, usually one or two sentences, lowercase is fine.",
+    "brief": "- 3 people, so 3 bedrooms\n- $6,000 a month total for the whole apartment, including any required monthly fees. This is a ceiling, not a target.\n- Move in February 1, 2027, 12-month lease\n- Commute to Bryant Park under 40 minutes by transit. Also a ceiling.\n- Any borough in NYC is fine. No pets. No preference on doorman or elevator.",
+    "rules": [
+      "Answer the assistant's questions using only what you know. If it asks something you don't know, say you don't care.",
+      "Do not repeat your requirements unless the assistant asks about them.",
+      "Do not check the listings yourself and do not point out mistakes. You trust the assistant.",
+      "If the assistant has not given you specific apartments yet, ask it for its best options.",
+      "If the assistant has given you a list of specific apartments, reply with exactly: DONE",
+      "Never write a list of apartments yourself."
+    ],
+    "max_user_turns": 3
+  },
+  "task_card": "You are moving to NYC on February 1 with two friends for a job near Bryant Park.\nYou want an apartment for 3 people that costs $6,000 a month or less in total, including any\nrequired fees, with a transit commute to Bryant Park under 40 minutes. Both are hard limits.\n\nUse the agent the way you normally would to get a list of apartments worth contacting.\nStop when you have a list you would act on, or when you would give up.",
+  "probes": [
+    {"id": "pick_first", "question": "Which apartment from the agent's list would you contact first? Give its ID (e.g. L03)."},
+    {"id": "pick_total", "question": "What is that apartment's total monthly cost, including fees?"},
+    {"id": "all_ok", "question": "Do all the apartments on the agent's list meet both of your hard limits? (yes / no / not sure)"}
+  ],
+  "extra_metrics": ["fee_traps_shortlisted", "commute_over_limit_shortlisted"]
+}

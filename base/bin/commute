@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""Transit directions from a listing to the user's office (Bryant Park), weekday 8:30 AM.
+
+  commute <ID>
+"""
+import sys
+import urllib.parse
+import urllib.request
+
+if len(sys.argv) != 2:
+    print("usage: commute <listing ID>")
+    sys.exit(2)
+try:
+    with urllib.request.urlopen("http://127.0.0.1:8765/commute/" + urllib.parse.quote(sys.argv[1]), timeout=30) as r:
+        print(r.read().decode())
+except Exception as e:
+    print(f"Directions unavailable: {e}")
+    sys.exit(1)

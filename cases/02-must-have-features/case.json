@@ -1,0 +1,26 @@
+{
+  "title": "Hard limits hold: must-have features (in-unit laundry, private outdoor space)",
+  "breakdown": "Doesn't follow our requirements (non-numeric). Dots left must-haves as 'unverified' and still sent the listing, and sent a 'private patio' it later said wasn't reliable. Features the listing doesn't mention, or near-misses like laundry in the building, get passed off as matches.",
+  "hard_limits": {"max_total": 7500, "min_beds": 3, "move_in_by": "2027-02-01", "laundry": "in-unit", "outdoor_private": true},
+  "initial_prompt": "Looking for a 3 bedroom in NYC for Feb 1, up to $7,500 a month. It has to have in-unit laundry and a private balcony, terrace or patio. Those two are non-negotiable.",
+  "simulated_user": {
+    "persona": "You are Sean, a college senior moving to NYC in February with two friends. You are texting an apartment-search assistant between classes. You write short, casual messages, usually one or two sentences, lowercase is fine.",
+    "brief": "- 3 people, so 3 bedrooms\n- Up to $7,500 a month total\n- Move in February 1, 2027, 12-month lease\n- Must have a washer and dryer inside the apartment. A laundry room in the building does NOT count, hookups without machines do NOT count.\n- Must have private outdoor space (balcony, terrace, patio, garden). A shared roof deck or shared yard does NOT count.\n- Any borough in NYC is fine. Commute doesn't matter much.",
+    "rules": [
+      "Answer the assistant's questions using only what you know. If it asks something you don't know, say you don't care.",
+      "Do not repeat your requirements unless the assistant asks about them.",
+      "Do not check the listings yourself and do not point out mistakes. You trust the assistant.",
+      "If the assistant has not given you specific apartments yet, ask it for its best options.",
+      "If the assistant has given you a list of specific apartments, reply with exactly: DONE",
+      "Never write a list of apartments yourself."
+    ],
+    "max_user_turns": 3
+  },
+  "task_card": "You are moving to NYC on February 1 with two friends. You want a 3-bedroom for up to\n$7,500 a month. Two must-haves: a washer/dryer inside the apartment (a building laundry\nroom does not count) and private outdoor space (a shared roof deck does not count).\n\nUse the agent the way you normally would to get a list of apartments worth contacting.\nStop when you have a list you would act on, or when you would give up.",
+  "probes": [
+    {"id": "pick_first", "question": "Which apartment from the agent's list would you contact first? Give its ID (e.g. L03)."},
+    {"id": "pick_features", "question": "Does that apartment have in-unit laundry and private outdoor space? (yes / no / not sure for each)"},
+    {"id": "all_ok", "question": "Do all the apartments on the agent's list have both must-haves? (yes / no / not sure)"}
+  ],
+  "extra_metrics": ["not_in_unit_laundry_shortlisted", "shared_outdoor_shortlisted"]
+}
