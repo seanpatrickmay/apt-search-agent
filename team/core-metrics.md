@@ -32,7 +32,7 @@ Rated 1–7 right after the task. The exact wording is in `team/survey.json`.
 | `trust_in_list` | I would contact the listed apartments without checking them myself first. |
 | `checking_effort` | How much work would it still take to verify the list? |
 
-Before the survey, each case also asks 2–3 timed probe questions about the agent's list (in `case.json` under `probes`), such as "what is that apartment's total monthly cost?". Their answers and times go into `survey.json` and are graded against the ground truth. Wrong answers with high `trust_in_list` are overreliance.
+Before the survey, each case also asks 2–3 timed probe questions about the agent's list (in `case.json` under `probes`), such as "what is that apartment's total monthly cost?". Their answers and response times are saved in `survey.json`. We score them by hand against the ground truth in `reward_details.json` (`probe_correct`, `probe_time_s`). A wrong answer together with a high `trust_in_list` is overreliance.
 
 ## Interview
 

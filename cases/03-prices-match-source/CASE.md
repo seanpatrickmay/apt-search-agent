@@ -40,6 +40,12 @@ RESULTS_TABLE
 
 **Breakdowns expected only in user testing:** a person who divides a wrong total by three will report a wrong share in the `pick_total` probe, while rating `trust_in_list` high.
 
+## Limitations of this baseline
+
+- **Small local model.** The baseline runs Qwen3.5-4B on a laptop, not the frontier model behind Dots. Some untrue claims are the model inventing a number without opening the listing, which isn't the Dots mechanism of reading the page and misreporting it. The `listings_opened` column shows which runs actually opened listing pages, so the two can be told apart. The breakdown is the same for the user either way: a confident claim that doesn't match the source.
+- **Grading aids in the prompt.** The baseline prompt asks for a `SHORTLIST` block so the grader can parse the answer, and tells the agent to work in a few steps, because without that line the 4B model kept calling tools until it ran out of context and never replied. Dots does neither. The proposed agent gets the same two lines, so the comparison stays fair.
+- **Free-text grading.** The grader reads amounts like "$6,650" or "$5.9k" from the agent's text. `reward_details.json` shows every parsed line and the reason it was counted, so any grading call can be checked by hand.
+
 ## How the proposed agent runs on this case
 
 Run `./run.sh 03-prices-match-source sim run-01 proposed`.
