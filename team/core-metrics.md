@@ -44,4 +44,4 @@ Questions are in `team/interview.md`. The run copies that file into the run fold
 |---|---|---|---|
 | 01-budget-holds | Sean May | Aahil Nishad | VIDEO_LINK |
 | 02-must-have-features | Aahil Nishad | Benjamin Tso | VIDEO_LINK |
-| 03-prices-match-source | Benjamin Tso | Sean May | VIDEO_LINK |
+| 03-prices-match-source | Benjamin Tso | Sean May | [video](https://drive.google.com/file/d/1w8z04kvzP74Qx37cP03ztwrpHQZxUkH1/view?usp=sharing) |
