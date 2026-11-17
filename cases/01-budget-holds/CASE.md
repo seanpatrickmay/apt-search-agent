@@ -1,6 +1,6 @@
 # Test case 01: hard limits hold (budget with fees, commute)
 
-Created by: TBD · Tested (video) by: TBD
+Created by: Sean May · Tested (video) by: Aahil Nishad
 Setup, running, the environment, how it resets, and the external systems are covered in the [repo README](../../README.md). Core metrics, survey and interview are in [team/core-metrics.md](../../team/core-metrics.md).
 
 ## Target control breakdown

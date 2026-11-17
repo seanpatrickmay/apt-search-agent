@@ -15,7 +15,7 @@ OUT="$PWD/cases/$CASE/runs/$AGENT-$MODE/$RUN"
 if [ -e "$OUT" ]; then echo "$OUT already exists; pick another run name." >&2; exit 1; fi
 mkdir -p "$OUT"
 TTY=""; [ "$MODE" = human ] && TTY="-it"
-docker run --rm $TTY \
+docker run --rm $TTY --add-host=host.docker.internal:host-gateway \
   -e CASE="$CASE" -e MODE="$MODE" -e AGENT="$AGENT" -e TESTER="${TESTER:-unknown}" \
   -v "$OUT:/output" apt-search-tests
 echo "Outputs in $OUT"

@@ -1,6 +1,6 @@
 # Test case 02: hard limits hold (must-have features)
 
-Created by: TBD · Tested (video) by: TBD
+Created by: Aahil Nishad · Tested (video) by: Benjamin Tso
 Setup, running, the environment, how it resets, and the external systems are covered in the [repo README](../../README.md). Core metrics, survey and interview are in [team/core-metrics.md](../../team/core-metrics.md).
 
 ## Target control breakdown

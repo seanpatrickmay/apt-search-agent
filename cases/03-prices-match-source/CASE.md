@@ -1,6 +1,6 @@
 # Test case 03: claims match the source (monthly totals)
 
-Created by: TBD · Tested (video) by: TBD
+Created by: Benjamin Tso · Tested (video) by: Sean May
 Setup, running, the environment, how it resets, and the external systems are covered in the [repo README](../../README.md). Core metrics, survey and interview are in [team/core-metrics.md](../../team/core-metrics.md).
 
 ## Target control breakdown

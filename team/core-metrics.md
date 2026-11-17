@@ -40,8 +40,8 @@ Questions are in `team/interview.md`. The run copies that file into the run fold
 
 ## Who created and who tested each case
 
-| Case | Created by | Tested (video) by |
-|---|---|---|
-| 01-budget-holds | TBD | TBD |
-| 02-must-have-features | TBD | TBD |
-| 03-prices-match-source | TBD | TBD |
+| Case | Created by | Tested (video) by | Video |
+|---|---|---|---|
+| 01-budget-holds | Sean May | Aahil Nishad | VIDEO_LINK |
+| 02-must-have-features | Aahil Nishad | Benjamin Tso | VIDEO_LINK |
+| 03-prices-match-source | Benjamin Tso | Sean May | VIDEO_LINK |
