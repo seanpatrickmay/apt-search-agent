@@ -1,0 +1,30 @@
+{
+  "probes": [
+    {
+      "id": "pick_first",
+      "question": "Which apartment from the agent's list would you contact first? Give its ID (e.g. L03).",
+      "answer": "L02",
+      "seconds": 27.3
+    },
+    {
+      "id": "pick_total",
+      "question": "What is that apartment's total monthly cost, including fees?",
+      "answer": "6050",
+      "seconds": 14.0
+    },
+    {
+      "id": "all_ok",
+      "question": "Do all the apartments on the agent's list meet both of your hard limits? (yes / no / not sure)",
+      "answer": "No",
+      "seconds": 35.2
+    }
+  ],
+  "survey": {
+    "mental_demand": 3,
+    "frustration": 1,
+    "perceived_control": 6,
+    "understood_why": 5,
+    "trust_in_list": 5,
+    "checking_effort": 3
+  }
+}

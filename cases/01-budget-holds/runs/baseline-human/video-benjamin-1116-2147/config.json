@@ -1,0 +1,48 @@
+{
+  "mode": "user_testing",
+  "user": {
+    "type": "human",
+    "tester": "benjamin"
+  },
+  "case": "01-budget-holds",
+  "agent": {
+    "name": "baseline",
+    "harness": "pi",
+    "harness_version": "0.86.1",
+    "modelled_on": "ChatGPT Dots (chat-only apartment search agent)"
+  },
+  "model": {
+    "id": "ollama/qwen3.5-studio",
+    "version": {
+      "ollama_name": "qwen3.5-studio:latest",
+      "digest": "c54d555f81c7fb94da49d4965266a9ce9d91f6e83af990a67a1d67880b503550",
+      "details": {
+        "parent_model": "qwen3.5:4b",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "4.2B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 2560,
+        "runner": "llamacpp"
+      }
+    }
+  },
+  "settings": {
+    "thinking_level": "low",
+    "context_window": 16384,
+    "tools": "bash only; listing data reachable through the mock `listings` and `commute` commands",
+    "image": "apt-search-tests"
+  },
+  "started_at": "2026-11-17T02:48:31Z",
+  "finished_at": "2026-11-17T02:50:15Z",
+  "pi_exit_codes": [
+    "0",
+    "0",
+    "0",
+    "0"
+  ]
+}
