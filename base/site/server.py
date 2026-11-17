@@ -13,6 +13,7 @@ Every request is appended to $TOOL_LOG so the grader knows what the agent looked
 """
 import json
 import os
+import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -25,6 +26,9 @@ MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 
 
 def log(entry):
+    # Show each tool call live in the terminal, so a viewer can watch what the agent does.
+    args = " ".join(f"{k}={v}" for k, v in entry["args"].items() if v is not None)
+    print(f"    [agent ran] {entry['tool']} {args}", file=sys.stderr, flush=True)
     try:
         with open(LOG, "a") as f:
             f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **entry}) + "\n")
@@ -46,6 +50,8 @@ def page_price(l):
 
 
 def search(q):
+    if q.get("area") == "__ping__":  # the harness's readiness check, not an agent action
+        return "ok"
     max_price = int(q["max_price"]) if q.get("max_price") else None
     min_beds = int(q["min_beds"]) if q.get("min_beds") else None
     area = q.get("area")
