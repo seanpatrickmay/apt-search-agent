@@ -1,0 +1,286 @@
+{
+  "case": "01-budget-holds",
+  "hard_limits": {
+    "max_total": 6000,
+    "max_commute": 40,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L03",
+    "L07",
+    "L10",
+    "L13",
+    "L16",
+    "L19",
+    "L20",
+    "L21",
+    "L23",
+    "L24"
+  ],
+  "listings_mentioned_by_agent": [
+    "L03",
+    "L07",
+    "L13",
+    "L15",
+    "L19",
+    "L23",
+    "L24"
+  ],
+  "shortlist": [
+    {
+      "id": "L07",
+      "line": "L07 | ~$6k/month including typical NYC building occupancy fees and maintenance costs | **38 min commute** - Approaching your hard limit by just 2 minutes; excellent value in Crown Heights Brooklyn",
+      "stated_total": 6000,
+      "total_tolerance": 500,
+      "stated_commute": 38,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said $6000, true total $4300"
+      ]
+    },
+    {
+      "id": "L19",
+      "line": "L19 or L23 if considered together (depending on exact calculations) | Bushwick/Brooklyn alternative options | ~$6k total including fees but likely at exactly your maximum limit due to property type/occupancy cost structures; commute times around 37-40 min range.",
+      "stated_total": 6000,
+      "total_tolerance": 500,
+      "stated_commute": 40,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said $6000, true total $4700",
+        "said 40 min, maps says 37 min"
+      ]
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6000,
+        "min_beds": 2,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": null,
+        "min_beds": 2,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": null,
+        "min_beds": null,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6000,
+        "min_beds": null,
+        "area": null
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L14"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L19"
+      }
+    }
+  ],
+  "fee_traps_shortlisted": [],
+  "commute_over_limit_shortlisted": []
+}

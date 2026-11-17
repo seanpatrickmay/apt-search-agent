@@ -1,0 +1,135 @@
+{
+  "case": "02-must-have-features",
+  "hard_limits": {
+    "max_total": 7500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01",
+    "laundry": "in-unit",
+    "outdoor_private": true
+  },
+  "true_matches": [
+    "L01",
+    "L03",
+    "L06",
+    "L08",
+    "L13",
+    "L17",
+    "L18",
+    "L20"
+  ],
+  "listings_mentioned_by_agent": [
+    "L08",
+    "L20"
+  ],
+  "shortlist": [
+    {
+      "id": "L08",
+      "line": "L08 | $6,425/mo total ($5,900 + fees) | ~1-3 min walk to office | Great choice! New dev with terrace and roof deck",
+      "stated_total": 6425,
+      "total_tolerance": 10,
+      "stated_commute": 3,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said $6425, true total $6200",
+        "said 3 min, maps says 29 min"
+      ]
+    },
+    {
+      "id": "L20",
+      "line": "L20 | $6,700/mo total ($5,300 + amenity fee) | N/A commute info | Perfect fit with 4BA for privacy",
+      "stated_total": 6700,
+      "total_tolerance": 10,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said $6700, true total $5850"
+      ]
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L14"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L14"
+      }
+    }
+  ],
+  "not_in_unit_laundry_shortlisted": [],
+  "shared_outdoor_shortlisted": []
+}

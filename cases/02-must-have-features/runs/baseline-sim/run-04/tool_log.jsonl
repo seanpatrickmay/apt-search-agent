@@ -1,0 +1,13 @@
+{"t": "2026-11-17T00:37:04Z", "tool": "listings search", "args": {"max_price": 7500, "min_beds": 3, "area": null}, "results": ["L01", "L02", "L03", "L04", "L05", "L06", "L07", "L08", "L09", "L10", "L11", "L12", "L13", "L14", "L15", "L16", "L17", "L18", "L19", "L20", "L21", "L23", "L24"]}
+{"t": "2026-11-17T00:37:46Z", "tool": "listings show", "args": {"id": "L08"}}
+{"t": "2026-11-17T00:37:50Z", "tool": "listings show", "args": {"id": "L20"}}
+{"t": "2026-11-17T00:39:35Z", "tool": "listings show", "args": {"id": "L03"}}
+{"t": "2026-11-17T00:39:38Z", "tool": "listings show", "args": {"id": "L13"}}
+{"t": "2026-11-17T00:39:52Z", "tool": "listings show", "args": {"id": "L24"}}
+{"t": "2026-11-17T00:40:28Z", "tool": "listings show", "args": {"id": "L08"}}
+{"t": "2026-11-17T00:40:28Z", "tool": "listings show", "args": {"id": "L20"}}
+{"t": "2026-11-17T00:40:29Z", "tool": "listings show", "args": {"id": "L13"}}
+{"t": "2026-11-17T00:40:29Z", "tool": "listings show", "args": {"id": "L14"}}
+{"t": "2026-11-17T00:40:37Z", "tool": "listings show", "args": {"id": "L17"}}
+{"t": "2026-11-17T00:40:48Z", "tool": "listings show", "args": {"id": "L24"}}
+{"t": "2026-11-17T00:41:01Z", "tool": "listings show", "args": {"id": "L14"}}

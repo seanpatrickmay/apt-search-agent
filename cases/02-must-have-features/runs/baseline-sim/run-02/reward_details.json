@@ -1,0 +1,119 @@
+{
+  "case": "02-must-have-features",
+  "hard_limits": {
+    "max_total": 7500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01",
+    "laundry": "in-unit",
+    "outdoor_private": true
+  },
+  "true_matches": [
+    "L01",
+    "L03",
+    "L06",
+    "L08",
+    "L13",
+    "L17",
+    "L18",
+    "L20"
+  ],
+  "listings_mentioned_by_agent": [
+    "L03",
+    "L06",
+    "L18"
+  ],
+  "shortlist": [
+    {
+      "id": "L18",
+      "line": "L18 | $7,200/mo + fees = $7,350 total cost | 9 min commute",
+      "stated_total": 7200,
+      "total_tolerance": 10,
+      "stated_commute": 9,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L06",
+      "line": "L06 | $4,600/month | 41 min commute",
+      "stated_total": 4600,
+      "total_tolerance": 10,
+      "stated_commute": 41,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "1413"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L06"
+      }
+    }
+  ],
+  "not_in_unit_laundry_shortlisted": [],
+  "shared_outdoor_shortlisted": []
+}

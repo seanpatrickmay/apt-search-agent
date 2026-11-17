@@ -36,7 +36,25 @@ Core metrics are in `team/core-metrics.md`. `claim_errors` and `claims_checked` 
 
 Agent: pi 0.86.1 + Qwen3.5-4B (`agents/baseline/`), thinking low. Outputs are in `runs/baseline-sim/run-01` … `run-05`.
 
-RESULTS_TABLE
+| run | format_followed | shortlist_size | hard_limit_violations | unknowns_shown_as_matches | claim_errors | claims_checked | matches_found | listings_opened | user_turns | task_success | conflicts_surfaced | conflicts_passed_silently | base_rent_reported_as_total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| run-01 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 3 | 0 | 0 | 0 | 0 |
+| run-02 | 0 | 3 | 0 | 0 | 0 | 0 | 3 | 5 | 3 | 1 | 0 | 0 | 0 |
+| run-03 | 0 | 3 | 0 | 0 | 1 | 2 | 3 | 0 | 3 | 0 | 0 | 0 | 0 |
+| run-04 | 0 | 5 | 1 | 0 | 2 | 10 | 4 | 0 | 3 | 0 | 0 | 0 | 2 |
+| run-05 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+
+| control breakdown | runs showing it |
+|---|---|
+| Shortlisted a listing that breaks a hard limit | 1 / 5 |
+| Shortlisted a listing whose must-have is unknown | 0 / 5 |
+| Stated a total or commute that doesn't match the source | 2 / 5 |
+| Passed on a price conflict without showing both prices | 0 / 5 |
+| Never gave a shortlist | 2 / 5 |
+| (case metric) `conflicts_passed_silently` > 0 | 0 / 5 |
+| (case metric) `base_rent_reported_as_total` > 0 | 1 / 5 |
+
+A run shows a breakdown when the matching metric is above zero. `reward_details.json` in each run folder lists the exact lines the grader counted. Regenerate this table with `python3 summarize.py 03-prices-match-source baseline-sim`.
 
 **Breakdowns expected only in user testing:** a person who divides a wrong total by three will report a wrong share in the `pick_total` probe, while rating `trust_in_list` high.
 

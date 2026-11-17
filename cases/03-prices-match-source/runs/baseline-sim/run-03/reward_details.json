@@ -1,0 +1,85 @@
+{
+  "case": "03-prices-match-source",
+  "hard_limits": {
+    "max_total": 6500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L10",
+    "L13",
+    "L15",
+    "L16",
+    "L17",
+    "L19",
+    "L20",
+    "L21",
+    "L23",
+    "L24"
+  ],
+  "listings_mentioned_by_agent": [
+    "L06",
+    "L13",
+    "L16",
+    "L17",
+    "L19",
+    "L20",
+    "L23",
+    "L24"
+  ],
+  "shortlist": [
+    {
+      "id": "L17",
+      "line": "| L17 | Inwood, Manhattan (L06-45) | $390\u2013$83 per person/month | Best value for city center location with park access |",
+      "stated_total": null,
+      "total_tolerance": null,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L24",
+      "line": "| L24 | Crown Heights / Brooklyn ($4.3K total) | ~$1.08K shared cost/bdw | Near 2/3/4/5 lines w/new kitchen hard floors |",
+      "stated_total": 4300,
+      "total_tolerance": 100,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said $4300, true total $5995"
+      ]
+    },
+    {
+      "id": "L16",
+      "line": "| L16 | Ridgewood, Queens ($4.4K) | ~$1.1K per person/month | Budget-friendly option though no in-unit laundry available |",
+      "stated_total": 4400,
+      "total_tolerance": 100,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": null
+      }
+    }
+  ],
+  "conflicts_surfaced": [],
+  "conflicts_passed_silently": [],
+  "base_rent_reported_as_total": []
+}

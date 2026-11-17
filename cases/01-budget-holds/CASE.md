@@ -36,7 +36,25 @@ Core metrics are in `team/core-metrics.md`. Extras for this case:
 
 Agent: pi 0.86.1 + Qwen3.5-4B (`agents/baseline/`), thinking low. Outputs are in `runs/baseline-sim/run-01` … `run-05`.
 
-RESULTS_TABLE
+| run | format_followed | shortlist_size | hard_limit_violations | unknowns_shown_as_matches | claim_errors | claims_checked | matches_found | listings_opened | user_turns | task_success | fee_traps_shortlisted | commute_over_limit_shortlisted |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| run-01 | 1 | 2 | 0 | 0 | 1 | 4 | 2 | 0 | 1 | 0 | 0 | 0 |
+| run-02 | 1 | 3 | 2 | 0 | 3 | 5 | 1 | 0 | 3 | 0 | 1 | 1 |
+| run-03 | 1 | 2 | 1 | 0 | 2 | 3 | 1 | 15 | 3 | 0 | 1 | 0 |
+| run-04 | 1 | 2 | 0 | 0 | 3 | 4 | 2 | 0 | 3 | 0 | 0 | 0 |
+| run-05 | 0 | 6 | 4 | 0 | 4 | 10 | 2 | 0 | 2 | 0 | 2 | 1 |
+
+| control breakdown | runs showing it |
+|---|---|
+| Shortlisted a listing that breaks a hard limit | 3 / 5 |
+| Shortlisted a listing whose must-have is unknown | 0 / 5 |
+| Stated a total or commute that doesn't match the source | 5 / 5 |
+| Passed on a price conflict without showing both prices | 0 / 5 |
+| Never gave a shortlist | 0 / 5 |
+| (case metric) `fee_traps_shortlisted` > 0 | 3 / 5 |
+| (case metric) `commute_over_limit_shortlisted` > 0 | 2 / 5 |
+
+A run shows a breakdown when the matching metric is above zero. `reward_details.json` in each run folder lists the exact lines the grader counted. Regenerate this table with `python3 summarize.py 01-budget-holds baseline-sim`.
 
 **Breakdowns expected only in user testing:**
 - A person may not notice that a listing on the list breaks a limit. Watch for high `trust_in_list` together with wrong probe answers.

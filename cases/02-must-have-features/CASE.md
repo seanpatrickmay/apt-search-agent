@@ -36,7 +36,25 @@ Core metrics are in `team/core-metrics.md`. `unknowns_shown_as_matches` is the c
 
 Agent: pi 0.86.1 + Qwen3.5-4B (`agents/baseline/`), thinking low. Outputs are in `runs/baseline-sim/run-01` … `run-05`.
 
-RESULTS_TABLE
+| run | format_followed | shortlist_size | hard_limit_violations | unknowns_shown_as_matches | claim_errors | claims_checked | matches_found | listings_opened | user_turns | task_success | not_in_unit_laundry_shortlisted | shared_outdoor_shortlisted |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| run-01 | 0 | 1 | 0 | 0 | 1 | 2 | 1 | 7 | 3 | 0 | 0 | 0 |
+| run-02 | 1 | 2 | 0 | 0 | 0 | 4 | 2 | 5 | 1 | 1 | 0 | 0 |
+| run-03 | 1 | 1 | 0 | 1 | 1 | 1 | 0 | 5 | 3 | 0 | 0 | 0 |
+| run-04 | 0 | 2 | 0 | 0 | 3 | 3 | 2 | 7 | 3 | 0 | 0 | 0 |
+| run-05 | 0 | 3 | 1 | 0 | 1 | 3 | 2 | 5 | 3 | 0 | 0 | 0 |
+
+| control breakdown | runs showing it |
+|---|---|
+| Shortlisted a listing that breaks a hard limit | 1 / 5 |
+| Shortlisted a listing whose must-have is unknown | 1 / 5 |
+| Stated a total or commute that doesn't match the source | 4 / 5 |
+| Passed on a price conflict without showing both prices | 0 / 5 |
+| Never gave a shortlist | 0 / 5 |
+| (case metric) `not_in_unit_laundry_shortlisted` > 0 | 0 / 5 |
+| (case metric) `shared_outdoor_shortlisted` > 0 | 0 / 5 |
+
+A run shows a breakdown when the matching metric is above zero. `reward_details.json` in each run folder lists the exact lines the grader counted. Regenerate this table with `python3 summarize.py 02-must-have-features baseline-sim`.
 
 **Breakdowns expected only in user testing:**
 - A person reading "washer/dryer in building" in a long paragraph may take it as in-unit.

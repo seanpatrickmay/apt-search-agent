@@ -1,0 +1,66 @@
+{
+  "mode": "simulated_user",
+  "user": {
+    "type": "llm_simulated",
+    "model": "qwen3.5-studio",
+    "model_version": {
+      "ollama_name": "qwen3.5-studio:latest",
+      "digest": "9f336a6c0ac29bbc660e899f7d6039d77ab9d5139a408cf7afba21c8aa684ce4",
+      "details": {
+        "parent_model": "qwen3.5:4b",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "4.2B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 2560
+      }
+    },
+    "persona": "You are Sean, a college senior moving to NYC in February with two friends for a job near Bryant Park. You are texting an apartment-search assistant between classes. You write short, casual messages, usually one or two sentences, lowercase is fine.",
+    "scripted_initial_prompt": "Find me places to live in NYC for 3 people, total 6k a month or under including fees. Moving in Feb 1. Commute to my office at Bryant Park has to be under 40 minutes, that's a hard rule.",
+    "max_user_turns": 3,
+    "temperature": 0.7
+  },
+  "case": "01-budget-holds",
+  "agent": {
+    "name": "baseline",
+    "harness": "pi",
+    "harness_version": "0.86.1",
+    "modelled_on": "ChatGPT Dots (chat-only apartment search agent)"
+  },
+  "model": {
+    "id": "ollama/qwen3.5-studio",
+    "version": {
+      "ollama_name": "qwen3.5-studio:latest",
+      "digest": "9f336a6c0ac29bbc660e899f7d6039d77ab9d5139a408cf7afba21c8aa684ce4",
+      "details": {
+        "parent_model": "qwen3.5:4b",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "4.2B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 2560
+      }
+    }
+  },
+  "settings": {
+    "thinking_level": "low",
+    "context_window": 16384,
+    "tools": "bash only; listing data reachable through the mock `listings` and `commute` commands",
+    "image": "apt-search-tests"
+  },
+  "started_at": "2026-11-17T00:01:58Z",
+  "finished_at": "2026-11-17T00:10:23Z",
+  "pi_exit_codes": [
+    "0",
+    "0",
+    "0"
+  ]
+}
