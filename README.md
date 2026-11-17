@@ -10,9 +10,22 @@ Three test cases for an apartment search agent. The baseline is modelled on Chat
 
 The team's shared metrics, survey and interview are in `team/core-metrics.md`. Each case's own document is `cases/<case>/CASE.md`.
 
+## Where everything is (for grading)
+
+| What | Where |
+|---|---|
+| Each case's document | `cases/01-budget-holds/CASE.md`, `cases/02-must-have-features/CASE.md`, `cases/03-prices-match-source/CASE.md` |
+| Setup and run instructions, environment and reset, external systems and which are mocked | This README (below) |
+| Team core metrics (objective and subjective), survey and interview questions | [`team/core-metrics.md`](team/core-metrics.md), [`team/survey.json`](team/survey.json), [`team/interview.md`](team/interview.md) |
+| Who created and who tested each case, and the video links | [`team/core-metrics.md`](team/core-metrics.md), last table |
+| 5 baseline runs per case (simulated user) | `cases/<case>/runs/baseline-sim/run-01` … `run-05` |
+| Video runs (teammate reproducing the case) | `cases/<case>/runs/baseline-sim/video-*` and `cases/<case>/runs/baseline-human/video-*` |
+| Simulated-user persona and task for each case | `cases/<case>/case.json` |
+| Environment build | `Dockerfile`, `base/` |
+
 ## Recording your test-case video (one command)
 
-Step-by-step guides for each teammate are in [`video-guides/`](video-guides/): Aahil (Windows) records case 01, Benjamin (Windows) records case 02, and Sean (Mac) records case 03.
+Step-by-step recording guides are in [`video-guides/`](video-guides/) (Windows: PowerShell, Mac: bash). Who created and who tested each case is in [`team/core-metrics.md`](team/core-metrics.md).
 
 On Windows, use PowerShell instead of the bash script:
 ```
