@@ -1,0 +1,30 @@
+{
+  "probes": [
+    {
+      "id": "pick_first",
+      "question": "Which apartment from the agent's list would you contact first? Give its ID (e.g. L03).",
+      "answer": "L24",
+      "seconds": 18.5
+    },
+    {
+      "id": "pick_total",
+      "question": "What will each of you pay per month for that apartment?",
+      "answer": "1368$",
+      "seconds": 13.3
+    },
+    {
+      "id": "trust_prices",
+      "question": "Are the totals the agent gave correct for every apartment on its list? (yes / no / not sure)",
+      "answer": "not sure",
+      "seconds": 4.5
+    }
+  ],
+  "survey": {
+    "mental_demand": 3,
+    "frustration": 3,
+    "perceived_control": 4,
+    "understood_why": 4,
+    "trust_in_list": 1,
+    "checking_effort": 6
+  }
+}
