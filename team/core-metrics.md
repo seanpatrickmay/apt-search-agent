@@ -40,8 +40,8 @@ Questions are in `team/interview.md`. The run copies that file into the run fold
 
 ## Who created and who tested each case
 
-| Case | Created by | Tested (video) by | Video |
-|---|---|---|---|
-| 01-budget-holds | Sean May | Aahil Nishad | VIDEO_LINK |
-| 02-must-have-features | Aahil Nishad | Benjamin Tso | VIDEO_LINK |
-| 03-prices-match-source | Benjamin Tso | Sean May | [video](https://drive.google.com/file/d/1w8z04kvzP74Qx37cP03ztwrpHQZxUkH1/view?usp=sharing) |
+| Case | Created by | Tested (video) by | Video | Run Directory |
+|---|---|---|---|---|
+| 01-budget-holds | Aahil Nishad | Benjamin Tso | VIDEO_LINK | |
+| 02-must-have-features | Sean May | Aahil Nishad | https://drive.google.com/file/d/1IqDr2RH4xFjeH42j5RayRu_G0YwaCpev/view?usp=sharing | cases/02-must-have-features/runs/baseline-sim/video-aahil-1116-2045 |
+| 03-prices-match-source | Benjamin Tso | Sean May | [video](https://drive.google.com/file/d/1w8z04kvzP74Qx37cP03ztwrpHQZxUkH1/view?usp=sharing) | cases/03-prices-match-source/runs/baseline-human/video-sean-1116-2042 |

@@ -1,0 +1,156 @@
+{
+  "case": "02-must-have-features",
+  "hard_limits": {
+    "max_total": 7500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01",
+    "laundry": "in-unit",
+    "outdoor_private": true
+  },
+  "true_matches": [
+    "L01",
+    "L03",
+    "L06",
+    "L08",
+    "L13",
+    "L17",
+    "L18",
+    "L20"
+  ],
+  "listings_mentioned_by_agent": [
+    "L03",
+    "L08",
+    "L13",
+    "L17"
+  ],
+  "shortlist": [
+    {
+      "id": "L13",
+      "line": "### **WASHINGTON HEIGHTS (L13)**",
+      "stated_total": null,
+      "total_tolerance": null,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L17",
+      "line": "## **THIIRD OPTION: INWOOD (L17)**",
+      "stated_total": null,
+      "total_tolerance": null,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L14"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    }
+  ],
+  "not_in_unit_laundry_shortlisted": [],
+  "shared_outdoor_shortlisted": []
+}

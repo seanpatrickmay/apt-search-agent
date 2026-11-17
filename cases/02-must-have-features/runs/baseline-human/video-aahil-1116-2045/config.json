@@ -1,0 +1,46 @@
+{
+  "mode": "user_testing",
+  "user": {
+    "type": "human",
+    "tester": "aahil"
+  },
+  "case": "02-must-have-features",
+  "agent": {
+    "name": "baseline",
+    "harness": "pi",
+    "harness_version": "0.86.1",
+    "modelled_on": "ChatGPT Dots (chat-only apartment search agent)"
+  },
+  "model": {
+    "id": "ollama/qwen3.5-studio",
+    "version": {
+      "ollama_name": "qwen3.5-studio:latest",
+      "digest": "b81db95c9a084a6c2feeb98015ab231d6e7eba78097b5544fb9b62c16e7bf686",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4",
+        "runner": "mlx"
+      }
+    }
+  },
+  "settings": {
+    "thinking_level": "low",
+    "context_window": 16384,
+    "tools": "bash only; listing data reachable through the mock `listings` and `commute` commands",
+    "image": "apt-search-tests"
+  },
+  "started_at": "2026-11-17T01:49:35Z",
+  "finished_at": "2026-11-17T01:53:59Z",
+  "pi_exit_codes": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ]
+}
