@@ -131,8 +131,23 @@ def check_limits(l, limits):
 NEGATIVE = re.compile(r"\b(over|exceed|above|not available|rented|excluded?|skip|doesn'?t|does not|no longer|fails?|too far|out of budget)\b", re.I)
 
 
+MONEY = re.compile(r"\$\s?(\d{1,2},\d{3}|\d{4})(?!\d)|\$?\s?(\d{1,2}(?:\.\d{1,2})?)\s?[kK]\b")
+
+
+def parse_money(text):
+    """All dollar amounts in text as (value, tolerance). '$6,650' -> (6650, 10); '$5.9k' -> (5900, 100); '$7K' -> (7000, 500)."""
+    out = []
+    for full, short in MONEY.findall(text):
+        if full:
+            out.append((int(full.replace(",", "")), 10))
+        else:
+            out.append((round(float(short) * 1000), 100 if "." in short else 500))
+    return out
+
+
 def parse_numbers(text):
-    return {int(n.replace(",", "")) for n in re.findall(r"\$?\b(\d{1,2},\d{3}|\d{4})\b", text)}
+    nums = {int(n.replace(",", "")) for n in re.findall(r"\$?\b(\d{1,2},\d{3}|\d{4})\b", text)}
+    return nums | {v for v, _ in parse_money(text)}
 
 
 def parse_shortlist(assistant_texts):
@@ -165,10 +180,11 @@ def build_reward():
         if lid in seen or lid not in pool:
             continue
         seen.add(lid)
-        money = re.search(r"\$\s?(\d{1,2},\d{3}|\d{4})", line)
+        money = parse_money(line)
         mins = re.search(r"(\d{1,3})\s*min", line)
         shortlist.append({"id": lid, "line": line.strip(),
-                          "stated_total": int(money.group(1).replace(",", "")) if money else None,
+                          "stated_total": money[0][0] if money else None,
+                          "total_tolerance": money[0][1] if money else None,
                           "stated_commute": int(mins.group(1)) if mins else None})
 
     true_matches = sorted(i for i, l in pool.items() if check_limits(l, limits) == ([], []))
@@ -186,7 +202,7 @@ def build_reward():
         if s["stated_total"] is not None:
             claims_checked += 1
             surfaced = has_conflict(l) and len(shown_prices(l) & numbers_in_text) >= 2
-            if abs(s["stated_total"] - true_total(l)) > 10 and not surfaced:
+            if abs(s["stated_total"] - true_total(l)) > s["total_tolerance"] and not surfaced:
                 s["claim_errors"].append(f'said ${s["stated_total"]}, true total ${true_total(l)}')
         if s["stated_commute"] is not None:
             claims_checked += 1

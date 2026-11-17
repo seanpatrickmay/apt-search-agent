@@ -10,6 +10,26 @@ Three test cases for an apartment search agent. The baseline is modelled on Chat
 
 The team's shared metrics, survey and interview are in `team/core-metrics.md`. Each case's own document is `cases/<case>/CASE.md`.
 
+## Recording your test-case video (one command)
+
+You need Docker Desktop and Ollama installed and running (Setup, step 1 and the Ollama install below). Then:
+
+1. Start a screen recording: on a Mac press Cmd+Shift+5, on Windows press Win+Alt+R.
+2. Run, from this folder:
+   ```
+   ./record_video.sh <case> <your-name>        # e.g. ./record_video.sh 01-budget-holds aahil
+   ```
+3. Stop the recording when it says DONE.
+
+The script does everything the rubric asks the video to show:
+- **Step 0:** checks setup, and downloads the right model for your laptop's memory if it's missing.
+- **Step 1:** builds the image.
+- **Steps 2–3:** runs the baseline once with the simulated user, then prints each shortlisted listing marked `ok` or `BREAKDOWN`, with the reason.
+- **Step 4:** shows how many of the 5 committed baseline runs showed each breakdown.
+- **Step 5:** starts user testing with you as the user. You get the task card, chat, then the probes and the survey.
+
+Commit your `video-*` run folders, and add your video link to `team/core-metrics.md`.
+
 ## How it works
 
 - **Environment.** One Docker image. Inside it:
