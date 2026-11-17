@@ -34,3 +34,8 @@ print("\n| control breakdown | runs showing it |")
 print("|---|---|")
 for label, test in breakdowns.items():
     print(f"| {label} | {sum(test(r) for _, r in rewards)} / {len(rewards)} |")
+case_cfg = json.load(open(f"cases/{case}/case.json"))
+for extra in case_cfg.get("extra_metrics", []):
+    if extra == "conflicts_surfaced":
+        continue  # a good outcome, not a breakdown
+    print(f"| (case metric) `{extra}` > 0 | {sum(r.get(extra, 0) > 0 for _, r in rewards)} / {len(rewards)} |")

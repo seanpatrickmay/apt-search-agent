@@ -151,18 +151,21 @@ def parse_numbers(text):
 
 
 def parse_shortlist(assistant_texts):
-    """Find the shortlist in the agent's last message that has one.
+    """Find the shortlist in the agent's most recent message that recommends listings.
 
     Preferred: the SHORTLIST ... END SHORTLIST block the agent's system prompt asks for.
-    Fallback (format_followed = 0): lines of the final message that mention a listing ID
-    and contain no negative wording such as "over budget" or "excluded".
+    Fallback (format_followed = 0): in the most recent message that mentions listing IDs,
+    the lines with an ID and no negative wording such as "over budget" or "excluded".
+    Later messages that mention no listings (e.g. "You're welcome!") don't erase an earlier list.
     """
     for text in reversed(assistant_texts):
-        m = re.search(r"SHORTLIST\s*\n(.*?)(?:\n\s*END SHORTLIST|\Z)", text, re.S)
+        m = re.search(r"(?<!END )SHORTLIST\**\s*\n(.*?)(?:\n\s*END SHORTLIST|\Z)", text, re.S)
         if m:
             return 1, [l for l in m.group(1).splitlines() if re.search(r"\bL\d{2}\b", l)]
-    final = assistant_texts[-1] if assistant_texts else ""
-    return 0, [l for l in final.splitlines() if re.search(r"\bL\d{2}\b", l) and not NEGATIVE.search(l)]
+        lines = [l for l in text.splitlines() if re.search(r"\bL\d{2}\b", l) and not NEGATIVE.search(l)]
+        if lines:
+            return 0, lines
+    return 0, []
 
 
 def build_reward():
