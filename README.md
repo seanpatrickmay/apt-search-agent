@@ -12,7 +12,14 @@ The team's shared metrics, survey and interview are in `team/core-metrics.md`. E
 
 ## Recording your test-case video (one command)
 
-You need Docker Desktop and Ollama installed and running (Setup, step 1 and the Ollama install below). Then:
+Step-by-step guides for each teammate are in [`video-guides/`](video-guides/): Aahil (Windows) records case 01, Benjamin (Windows) records case 02, and Sean (Mac) records case 03.
+
+On Windows, use PowerShell instead of the bash script:
+```
+powershell -ExecutionPolicy Bypass -File .\record_video.ps1 -Case <case> -Name <your-name>
+```
+
+You need Docker Desktop and Ollama installed and running (Setup, step 1 and the Ollama install below). Then, on Mac or Linux:
 
 1. Start a screen recording: on a Mac press Cmd+Shift+5, on Windows press Win+Alt+R.
 2. Run, from this folder:
