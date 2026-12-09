@@ -425,11 +425,26 @@ SEPARATOR = re.compile(r"\s*\|[\s:|-]+\|?\s*")  # the |---|---| line under a tab
 ROW_TEMPLATE = "<ID> | $<total monthly cost> | <N> min | <your note: why it fits, and any tradeoffs, in a few words>"
 
 
+def looks_like_recommendation(reply):
+    """Does the reply put listings forward? Yes if it has a SHORTLIST line, a pipe row that starts with a listing ID,
+    or a listing ID with a figure ($ amount or "N min") on its line or the next three (a header line like
+    "**TOP PICK:** L03" with the price and commute in the bullets under it). Listing IDs that only appear in
+    running prose ("start with L08 or L13", in an answer to "what's the next step?") do not make it a recommendation."""
+    lines = reply.splitlines()
+    for i, line in enumerate(lines):
+        if START_MARK.match(line) or ROW_LINE.search(line):
+            return True
+        if ID_RE.search(line) and any(MONEY_FIELD.search(l) or MINUTES_FIELD.search(l) for l in lines[i:i + 4]):
+            return True
+    return False
+
+
 def format_problems(reply):
     """What is wrong with the shape of a reply that recommends listings; [] when it is fine.
 
-    A reply that names no listing (a clarifying question, "nothing found") has nothing to format and passes."""
-    if not ID_RE.search(reply):
+    A reply that names no listing, or only mentions one in passing (a clarifying question, "nothing found", advice
+    on next steps), has nothing to format and passes."""
+    if not ID_RE.search(reply) or not looks_like_recommendation(reply):
         return []
     lines = reply.splitlines()
     start = next((i for i, l in enumerate(lines) if START_MARK.match(l)), None)
@@ -741,7 +756,10 @@ class Controls:
         return reply
 
     def reply_problems(self, reply):
-        """(format problems, recommended listings the agent never opened) for one reply."""
+        """(format problems, recommended listings the agent never opened) for one reply. A reply that is not
+        recommending anything (see looks_like_recommendation) has neither."""
+        if not looks_like_recommendation(reply):
+            return [], []
         not_opened = unopened(reply, opened_ids(self.out)) if self.cfg.get("require_show", True) else []
         return format_problems(reply), not_opened[: self.cfg.get("max_checks_per_round", 8)]
 

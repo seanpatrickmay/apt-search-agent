@@ -97,6 +97,31 @@ expect("what the agent didn't give is left as a placeholder", partial[0].startsw
 expect("a copied-over placeholder is rejected",
        any("placeholders" in p for p in C.format_problems(block(*partial))), C.format_problems(block(*partial)))
 
+# --- 2c. replies that only mention a listing in passing are not recommendations (case 02, "what's the next step?") ----
+NEXT_STEP = ("Great! Here are your options to move forward:\n\n"
+             "1. **Schedule viewings** - Contact the property managers directly from each listing to book an appointment.\n"
+             "2. **Apply for apartments** - Submit applications and start the screening process (3-5 business days).\n"
+             "4. **Start with one building** - Pick the top 2-3 listings (L08, L13, or L06 as options) and focus there.\n\n"
+             "Which direction would you like to take?")
+NEXT_STEP_2 = ("**My suggestion:** Start with Option 2 or 3 to view the top 2-3 listings (L08, L13, or L06), then "
+               "submit applications for whichever ones you like most.")
+for name, text in (("next-step advice", NEXT_STEP), ("a suggestion", NEXT_STEP_2),
+                   ("a single mention", "L13 is the furthest from your office, but you said that's fine.")):
+    expect(f"not a recommendation: {name}", not C.looks_like_recommendation(text) and C.format_problems(text) == [],
+           C.format_problems(text))
+for name, text in (("a SHORTLIST line", "Here you go.\nSHORTLIST\nL07 | nope"),
+                   ("a pipe row", "L07 | looks great"),
+                   ("a bold pipe row", "**L07** | looks great"),
+                   ("an ID with a price", "I'd go for L07 at $4,300 a month."),
+                   ("an ID with a commute", "L07 is a 25 min commute away."),
+                   ("a bullet with a price", "- L07: $4,300, bright corner unit"),
+                   ("a header line with the figures in the bullets under it (a real case 01 draft)",
+                    "**TOP PRIORITY:** L03 in LIC\n- Best commute (22 min) while staying within budget\n- Doorman building\n"
+                    "- $5,900 total is close to your max\n\n**VALUE PICKS:** L07 & L13\n- Crown Heights at $4,300")):
+    expect(f"is a recommendation: {name}", C.looks_like_recommendation(text), text)
+expect("a prose recommendation with a price is still caught",
+       any("no SHORTLIST line" in p for p in C.format_problems("L07 looks great at $4,300 and 25 min with a lovely kitchen")))
+
 # --- 3. the web page renders every accepted reply as before ------------------------------------------------------
 # The page shows keep_prose() in the chat and agent_notes() in the table's Note column. For every accepted reply:
 # the block and rows are gone from the chat text, each listing has a note, and candidates() finds exactly the rows.
@@ -254,6 +279,13 @@ else:
     expect("show: off switch", run([GOOD_REPLY], shows=(), require_show=False)["calls"] == 1)
     expect("show: no listing named, nothing to open",
            run(["What is your budget, all in?"], shows=())["calls"] == 1)
+    # --- a reply that is not recommending anything is left alone, even when the listings it names were never opened ---
+    advice = run([NEXT_STEP], shows=())
+    expect("next-step reply: no retry, no rejection logged",
+           advice["calls"] == 1 and not any("format_rejected" in g or "not_opened" in g for g in advice["gate"]),
+           (advice["calls"], advice["gate"]))
+    expect("next-step reply: reaches the page as the agent wrote it", "Schedule viewings" in advice["display"], advice["display"][-300:])
+
     # --- a retry that runs past its time limit is stopped, and the turn carries on with the earlier reply ---
     slow = run([GOOD_REPLY, TimeoutError("the agent did not finish within 7s")], shows=("L01",), retry_timeout_s=7)
     expect("timeout: the retry gets the configured limit", slow["timeouts"] == [None, 7], slow["timeouts"])
