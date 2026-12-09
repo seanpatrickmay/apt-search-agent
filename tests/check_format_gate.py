@@ -74,6 +74,29 @@ expect("every bad row is named", any(p.startswith("L07") for p in two) and any(p
 expect("feedback names the problem and restates the template",
        "L07" in C.format_feedback(["L07: missing a $ monthly total"]) and "END SHORTLIST" in C.format_feedback(["x"]))
 
+# --- 2b. the correction shows the agent its own rows, already in shape (replies the 4B model really sent) ---------------
+NO_MARKERS = ("**L07** | $4,300/mo total | 38 min | Crown Heights, best value\n"
+              "**L13** | $4,200/mo total | 36 min | Washington Heights, top budget\n"
+              "**L03** | $5,900/mo total | 22 min | Long Island City, shortest commute")
+NO_END = ("The commute times confirm my assessment.\n\n## SHORTLIST\n"
+          "**L07 | $4,300/mo total | 38 min** | Spacious Crown Heights loft with new kitchen; best value by far\n"
+          "**L13 | $4,200/mo total | 36 min** | Renovated Washington Heights 3BR with a park-view balcony")
+for name, reply in (("no markers", NO_MARKERS), ("no END SHORTLIST", NO_END)):
+    rows = C.suggested_rows(reply)
+    fixed_reply = "SHORTLIST\n" + "\n".join(rows) + "\nEND SHORTLIST"
+    expect(f"suggestion from a reply with {name} passes the gate", C.format_problems(fixed_reply) == [],
+           (rows, C.format_problems(fixed_reply)))
+    expect(f"suggestion keeps the agent's own figures and note ({name})",
+           rows[0].startswith("L07 | $4,300 | 38 min | ") and len(rows) == len(C.candidates(reply)), rows)
+    msg = C.format_feedback(C.format_problems(reply), (), rows)
+    expect(f"correction ends with the finished block ({name})", msg.endswith("SHORTLIST\n" + "\n".join(rows) + "\nEND SHORTLIST"),
+           msg[-300:])
+partial = C.suggested_rows("L05 looks fine\nL06 | 21 min | a quiet street near the park")
+expect("what the agent didn't give is left as a placeholder", partial[0].startswith("L05 | $<total monthly cost> | <N> min | ")
+       and partial[1].startswith("L06 | $<total monthly cost> | 21 min | "), partial)
+expect("a copied-over placeholder is rejected",
+       any("placeholders" in p for p in C.format_problems(block(*partial))), C.format_problems(block(*partial)))
+
 # --- 3. the web page renders every accepted reply as before ------------------------------------------------------
 # The page shows keep_prose() in the chat and agent_notes() in the table's Note column. For every accepted reply:
 # the block and rows are gone from the chat text, each listing has a note, and candidates() finds exactly the rows.
@@ -138,13 +161,27 @@ else:
     GOOD_REPLY = f"Two fit well.\n\nSHORTLIST\nL01 | $5,400 | 34 min | {NOTE1}\nL02 | $6,050 | 12 min | {NOTE2}\nEND SHORTLIST"
     BAD_REPLY = f"Two fit well.\n\nL01 | $5,400 | 34 min\n{NOTE1}\nL02 | $6,050 | 12 min\n{NOTE2}"
 
-    def run(replies, **cfg):
-        """Drive one turn with a stub agent that returns `replies` in order. Returns what the page would show."""
+    def tool_log(out, *entries):
+        with open(os.path.join(out, "tool_log.jsonl"), "a") as f:
+            for tool, lid in entries:
+                f.write(json.dumps({"tool": tool, "args": {"id": lid}}) + "\n")
+
+    def run(replies, shows=("L01", "L02"), opens_when_asked=(), **cfg):
+        """Drive one turn with a stub agent that returns `replies` in order. `shows` are the listings the agent had
+        opened before the turn; `opens_when_asked` are opened when the harness's feedback tells it to run listings show."""
         out = tempfile.mkdtemp()
+        tool_log(out, *[("listings show", i) for i in shows])
         ctl = C.Controls({"revise_rounds": 2, "min_matches": 1, "format_retries": 1, **cfg}, out, lambda *a: None)
         seen, queue = [], list(replies)
-        reply = ctl.turn("3 bedroom under 9k", lambda m: (seen.append(m), queue.pop(0))[1])
-        gate = [json.loads(l) for l in open(os.path.join(out, "gate_log.jsonl"))]
+
+        def agent(m):
+            seen.append(m)
+            if "Run `listings show" in m:
+                tool_log(out, *[("listings show", i) for i in opens_when_asked])
+            return queue.pop(0)
+        reply = ctl.turn("3 bedroom under 9k", agent)
+        gate_path = os.path.join(out, "gate_log.jsonl")
+        gate = [json.loads(l) for l in open(gate_path)] if os.path.exists(gate_path) else []
         listings = [(r["id"], r["status"], r["total"], r["commute_min"], r["note"]) for r in ctl.state()["listings"]]
         return {"calls": len(seen), "msgs": seen, "reply": reply, "display": ctl.last_display, "listings": listings,
                 "gate": gate}
@@ -176,6 +213,35 @@ else:
            and any(g.get("format_rejected") and g.get("round") == 1 for g in revise["gate"]), (revise["calls"], revise["gate"]))
     expect("turn: a format retry does not use up a revise round", revise["calls"] == 3 and "[Harness check" in revise["msgs"][1]
            and revise["msgs"][2].startswith("[Harness format check"), revise["msgs"][1:])
+    # --- recommended listings must have been opened by the agent (`listings show`) ---
+    unread = run([GOOD_REPLY, GOOD_REPLY], shows=("L01",), opens_when_asked=("L02",))
+    expect("show: an unopened recommendation is sent back once", unread["calls"] == 2, unread["calls"])
+    expect("show: the agent is told which listing to open, and the format template",
+           "Run `listings show <ID>` for each of these now: L02" in unread["msgs"][1]
+           and "L01" not in unread["msgs"][1].split("now:")[1].split(".")[0] and "SHORTLIST" in unread["msgs"][1],
+           unread["msgs"][1][:300])
+    expect("show: it is logged as not_opened", any(g.get("not_opened") == ["L02"] for g in unread["gate"]), unread["gate"])
+    expect("show: after opening it, nothing is logged as unfixed", not any("not_opened_unfixed" in g for g in unread["gate"]),
+           unread["gate"])
+    expect("show: the page output matches a run where it was opened first",
+           (unread["display"], unread["listings"]) == (good["display"], good["listings"]))
+    skipped = run([GOOD_REPLY, GOOD_REPLY], shows=())
+    expect("show: an agent that never opens them gets one retry, then the turn continues", skipped["calls"] == 2, skipped["calls"])
+    expect("show: ...and the unopened listings are logged", any(g.get("not_opened_unfixed") == ["L01", "L02"]
+                                                              for g in skipped["gate"]), skipped["gate"])
+    expect("show: both problems at once cost one retry",
+           run([BAD_REPLY, GOOD_REPLY], shows=("L01",), opens_when_asked=("L02",))["calls"] == 2)
+    log_dir = tempfile.mkdtemp()
+    with open(os.path.join(log_dir, "tool_log.jsonl"), "w") as f:
+        f.write(json.dumps({"tool": "harness listings show", "args": {"id": "L01"}}) + "\n")
+        f.write(json.dumps({"tool": "listings show", "args": {"id": "l02"}}) + "\n")
+        f.write("not json\n")
+    expect("show: harness re-checks don't count, ids are case-insensitive, junk lines are skipped",
+           C.opened_ids(log_dir) == {"L02"}, C.opened_ids(log_dir))
+    expect("show: a missing tool log means nothing was opened", C.opened_ids(tempfile.mkdtemp()) == set())
+    expect("show: off switch", run([GOOD_REPLY], shows=(), require_show=False)["calls"] == 1)
+    expect("show: no listing named, nothing to open",
+           run(["What is your budget, all in?"], shows=())["calls"] == 1)
     if site:
         site.terminate()
 

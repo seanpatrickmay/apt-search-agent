@@ -451,7 +451,10 @@ def format_problems(reply):
             problems.append(f"{name}: the row must start with the listing ID and use | between parts")
             continue
         fields = row_fields(line)[1:]  # everything after the ID
-        missing = [what for what, ok in (("a $ monthly total", any(MONEY_FIELD.search(f) for f in fields)),
+        if re.search(r"<[^<>]+>", line):  # a copied-over placeholder from a correction message
+            problems.append(f"{name}: replace the <...> placeholders with real values")
+            continue
+        missing =[what for what, ok in (("a $ monthly total", any(MONEY_FIELD.search(f) for f in fields)),
                                          ("the commute as N min", any(MINUTES_FIELD.search(f) for f in fields)),
                                          ("a note of at least 4 words", any(is_wordy(f) for f in fields))) if not ok]
         if missing:
@@ -461,12 +464,61 @@ def format_problems(reply):
     return problems[:6]
 
 
-def format_feedback(problems):
-    return ("[Harness format check: your reply was not sent to the user]\n"
-            + "\n".join(f"- {p}" for p in problems)
-            + "\n\nSend the same recommendations again, reformatted. Do not search again. Everything that is not the "
-              "block can stay as you wrote it. End with exactly this, one apartment per line:\n\n"
-              f"SHORTLIST\n{ROW_TEMPLATE}\nEND SHORTLIST")
+def opened_ids(out):
+    """Listings the agent itself opened with `listings show`, read from the site's tool log. The harness's own
+    re-checks are logged as `harness listings show`, so they never count here (nor in the grader's listings_opened)."""
+    ids = set()
+    try:
+        with open(os.path.join(out, "tool_log.jsonl")) as f:
+            for line in f:
+                try:
+                    e = json.loads(line)
+                except ValueError:
+                    continue
+                if e.get("tool") == "listings show":
+                    ids.add(str((e.get("args") or {}).get("id", "")).upper())
+    except OSError:
+        pass
+    return ids
+
+
+def unopened(reply, opened):
+    """Listings the reply recommends (its SHORTLIST rows, else every ID it names) that the agent never opened."""
+    return [i for i in candidates(reply) if i not in opened]
+
+
+NOTE_HINT = "<your note: why it fits, and any tradeoffs, in a few words>"
+
+
+def suggested_rows(reply, limit=6):
+    """The agent's own recommendations rewritten in the required row shape, so a correction can show it a finished
+    block to copy instead of a placeholder template. Figures and notes are the agent's own words, taken from its row
+    for each listing; anything it didn't give is left as a <placeholder>. The harness checks the figures afterwards."""
+    notes = agent_notes(reply)
+    rows = []
+    for lid in candidates(reply)[:limit]:
+        line = next((l for l in reply.splitlines() if lid in ID_RE.findall(l) and "|" in l), "")
+        money = re.search(r"\$\s?([\d,]{4,6})", line)
+        mins = re.search(r"(\d{1,3})\s*min", line)
+        rows.append(" | ".join([lid, f"${money_to_int(money.group(1)):,}" if money else "$<total monthly cost>",
+                                f"{mins.group(1)} min" if mins else "<N> min", notes.get(lid) or NOTE_HINT]))
+    return rows
+
+
+def format_feedback(problems, not_opened=(), rows=()):
+    lines = [f"- {p}" for p in problems]
+    if not_opened:
+        lines.append(f"- you recommended {', '.join(not_opened)} without opening the listing page")
+    out = "[Harness format check: your reply was not sent to the user]\n" + "\n".join(lines) + "\n\n"
+    if not_opened:
+        out += (f"Run `listings show <ID>` for each of these now: {', '.join(not_opened)}. Read the page, and fix your "
+                "note or drop the listing if the page says something different. Do not run other searches. ")
+    else:
+        out += "Do not search again. "
+    out += ("Send your reply again, with the same text as before, but end it with a block in exactly this shape: the "
+            "word SHORTLIST alone on a line, one row per apartment, then END SHORTLIST alone on a line.\n\n"
+            "Here are your own rows, already in the right shape. Copy them, fixing anything that is wrong:\n\n")
+    return out + "SHORTLIST\n" + "\n".join(rows or [ROW_TEMPLATE]) + "\nEND SHORTLIST"
 
 
 def backed_numbers(results, crit):
@@ -659,19 +711,26 @@ class Controls:
         if not self.cfg.get("format_gate", True):
             return reply
         for _ in range(self.cfg.get("format_retries", 1)):
-            problems = format_problems(reply)
-            if not problems:
+            problems, not_opened = self.reply_problems(reply)
+            if not problems and not not_opened:
                 return reply
-            self.log("gate_log.jsonl", {"round": rnd, "format_rejected": problems})
+            self.log("gate_log.jsonl", {"round": rnd, "format_rejected": problems, "not_opened": not_opened})
             self.record("assistant_draft", reply, "agent_before_format_gate")
-            feedback = format_feedback(problems)
+            feedback = format_feedback(problems, not_opened, suggested_rows(reply))
             self.record("harness", feedback, "format_gate")
-            print(f"\n[harness] reply not in SHORTLIST format ({len(problems)} problem(s)); asking the agent to fix it", flush=True)
+            print(f"\n[harness] reply rejected ({len(problems)} format problem(s), {len(not_opened)} listing(s) not opened); "
+                  "asking the agent to fix it", flush=True)
             reply = agent_call(feedback)
-        problems = format_problems(reply)
-        if problems:
-            self.log("gate_log.jsonl", {"round": rnd, "format_unfixed": problems})
+        problems, not_opened = self.reply_problems(reply)
+        if problems or not_opened:
+            self.log("gate_log.jsonl", {"round": rnd, "format_unfixed": problems, "not_opened_unfixed": not_opened})
+            self.record("assistant_draft", reply, "agent_unfixed_after_format_gate")
         return reply
+
+    def reply_problems(self, reply):
+        """(format problems, recommended listings the agent never opened) for one reply."""
+        not_opened = unopened(reply, opened_ids(self.out)) if self.cfg.get("require_show", True) else []
+        return format_problems(reply), not_opened[: self.cfg.get("max_checks_per_round", 8)]
 
     def turn(self, msg, agent_call):
         changed = self.update_criteria(msg)
