@@ -351,6 +351,16 @@ def candidates(reply):
 ROW_LINE = re.compile(r"^\W*(?:\*\*)?\|?\s*\**L\d{2}\b.*\|")  # a table/pipe row that starts with a listing ID
 
 
+def row_fields(line):
+    """The `|`-separated fields of a row, with bold/italic/code marks removed."""
+    return [re.sub(r"[*_`]", "", f).strip() for f in line.split("|")]
+
+
+def is_wordy(field):
+    """A field that is words rather than figures: what agent_notes keeps as the agent's note."""
+    return len(re.findall(r"[A-Za-z]{3,}", field)) >= 4 and not ID_RE.fullmatch(field)
+
+
 def agent_notes(reply):
     """Per listing, the agent's own assessment, taken from any row it wrote for it (SHORTLIST block, bold
     pipe row or markdown table). The note is the longest field that is words, not just figures."""
@@ -359,8 +369,7 @@ def agent_notes(reply):
         ids = ID_RE.findall(line)
         if not ids or "|" not in line:
             continue
-        fields = [re.sub(r"[*_`]", "", f).strip() for f in line.split("|")]
-        wordy = [f for f in fields if len(re.findall(r"[A-Za-z]{3,}", f)) >= 4 and not ID_RE.fullmatch(f)]
+        wordy = [f for f in row_fields(line) if is_wordy(f)]
         if wordy:
             notes.setdefault(ids[0], max(wordy, key=len))
     # Bullet style: a line naming one listing, then bullets about it. Keep the descriptive bullets, not the figures
@@ -399,6 +408,65 @@ def agent_said(reply):
             out[lid] = {"line": line.strip(), "total": money_to_int(money.group(1)) if money else None,
                         "commute": int(mins.group(1)) if mins else None}
     return out
+
+
+# ---------------------------------------------------------------------------
+# Format gate: a regex-only check of the reply's shape, run on every agent reply
+# ---------------------------------------------------------------------------
+# It is defined in terms of what the parsers above and keep_prose() accept, so a reply that passes renders the same
+# on the web page: the markers are stripped from the chat text, the rows are stripped (ROW_LINE), and each row's
+# note reaches the table (is_wordy). No model call; a few regex passes over the reply.
+
+START_MARK = re.compile(r"^\W*SHORTLIST\W*$", re.I)
+END_MARK = re.compile(r"^\W*END SHORTLIST\W*$", re.I)
+MONEY_FIELD = re.compile(r"\$\s?[\d,]{4,6}")
+MINUTES_FIELD = re.compile(r"\b\d{1,3}\s*min")
+SEPARATOR = re.compile(r"\s*\|[\s:|-]+\|?\s*")  # the |---|---| line under a table header
+ROW_TEMPLATE = "<ID> | $<total monthly cost> | <N> min | <your note: why it fits, and any tradeoffs, in a few words>"
+
+
+def format_problems(reply):
+    """What is wrong with the shape of a reply that recommends listings; [] when it is fine.
+
+    A reply that names no listing (a clarifying question, "nothing found") has nothing to format and passes."""
+    if not ID_RE.search(reply):
+        return []
+    lines = reply.splitlines()
+    start = next((i for i, l in enumerate(lines) if START_MARK.match(l)), None)
+    if start is None:
+        return ["there is no SHORTLIST line (the word SHORTLIST alone on its own line)"]
+    end = next((i for i in range(start + 1, len(lines)) if END_MARK.match(lines[i])), None)
+    if end is None:
+        return ["there is no END SHORTLIST line (alone on its own line, after the rows)"]
+    problems, rows = [], 0
+    for line in lines[start + 1:end]:
+        if not line.strip() or SEPARATOR.fullmatch(line):
+            continue
+        ids = ID_RE.findall(line)
+        if not ids:
+            continue  # a table header or stray text; code drops it with the block
+        rows += 1
+        name = ids[0]
+        if not ROW_LINE.search(line):
+            problems.append(f"{name}: the row must start with the listing ID and use | between parts")
+            continue
+        fields = row_fields(line)[1:]  # everything after the ID
+        missing = [what for what, ok in (("a $ monthly total", any(MONEY_FIELD.search(f) for f in fields)),
+                                         ("the commute as N min", any(MINUTES_FIELD.search(f) for f in fields)),
+                                         ("a note of at least 4 words", any(is_wordy(f) for f in fields))) if not ok]
+        if missing:
+            problems.append(f"{name}: missing " + ", ".join(missing))
+    if not rows:
+        problems.append("the SHORTLIST block has no rows")
+    return problems[:6]
+
+
+def format_feedback(problems):
+    return ("[Harness format check: your reply was not sent to the user]\n"
+            + "\n".join(f"- {p}" for p in problems)
+            + "\n\nSend the same recommendations again, reformatted. Do not search again. Everything that is not the "
+              "block can stay as you wrote it. End with exactly this, one apartment per line:\n\n"
+              f"SHORTLIST\n{ROW_TEMPLATE}\nEND SHORTLIST")
 
 
 def backed_numbers(results, crit):
@@ -583,9 +651,31 @@ class Controls:
                 self.check(lid, "recheck", {})
         return changed
 
+    def call_agent(self, agent_call, message, rnd):
+        """One agent call, plus up to `format_retries` re-asks if the reply is badly formatted. The user never sees
+        a rejected draft (it goes to the transcript only). After the retries, whatever came back is used as is:
+        the lenient parsing takes over, so a stubborn model can't stall a turn."""
+        reply = agent_call(message)
+        if not self.cfg.get("format_gate", True):
+            return reply
+        for _ in range(self.cfg.get("format_retries", 1)):
+            problems = format_problems(reply)
+            if not problems:
+                return reply
+            self.log("gate_log.jsonl", {"round": rnd, "format_rejected": problems})
+            self.record("assistant_draft", reply, "agent_before_format_gate")
+            feedback = format_feedback(problems)
+            self.record("harness", feedback, "format_gate")
+            print(f"\n[harness] reply not in SHORTLIST format ({len(problems)} problem(s)); asking the agent to fix it", flush=True)
+            reply = agent_call(feedback)
+        problems = format_problems(reply)
+        if problems:
+            self.log("gate_log.jsonl", {"round": rnd, "format_unfixed": problems})
+        return reply
+
     def turn(self, msg, agent_call):
         changed = self.update_criteria(msg)
-        reply = agent_call(f"{self.limits_note()}{self.pending_panel_note}\n\nUser: {msg}")
+        reply = self.call_agent(agent_call, f"{self.limits_note()}{self.pending_panel_note}\n\nUser: {msg}", 0)
         if not self.cfg.get("shortlist_gate", True):
             return reply
         for rnd in range(self.cfg.get("revise_rounds", 2) + 1):
@@ -602,7 +692,7 @@ class Controls:
             feedback = self.feedback(new)
             self.record("harness", feedback, "shortlist_gate")
             print(f"\n[harness] {len(self.passed())} listings pass so far; asking the agent for more", flush=True)
-            reply = agent_call(feedback)
+            reply = self.call_agent(agent_call, feedback, rnd + 1)
         if self.pending_panel_note:
             self.pending_panel_note = ""
         message, removed = self.compose(reply, changed)

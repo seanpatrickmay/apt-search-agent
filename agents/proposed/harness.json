@@ -1,6 +1,8 @@
 {
   "criteria_store": true,
   "shortlist_gate": true,
+  "format_gate": true,
+  "format_retries": 1,
   "revise_rounds": 2,
   "min_matches": 3,
   "max_checks_per_round": 8,
