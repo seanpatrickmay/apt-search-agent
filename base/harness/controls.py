@@ -511,13 +511,17 @@ def format_feedback(problems, not_opened=(), rows=()):
         lines.append(f"- you recommended {', '.join(not_opened)} without opening the listing page")
     out = "[Harness format check: your reply was not sent to the user]\n" + "\n".join(lines) + "\n\n"
     if not_opened:
-        out += (f"Run `listings show <ID>` for each of these now: {', '.join(not_opened)}. Read the page, and fix your "
-                "note or drop the listing if the page says something different. Do not run other searches. ")
+        # Narrow on purpose: left open-ended, the small model re-verified every listing and looped for 12 minutes.
+        out += (f"Open only these listings: run `listings show <ID>` for each of {', '.join(not_opened)}, and nothing "
+                "else. Do not re-check any other listing, and do not run `commute` or `listings search`: you have "
+                "already read the rest. ")
     else:
-        out += "Do not search again. "
-    out += ("Send your reply again, with the same text as before, but end it with a block in exactly this shape: the "
-            "word SHORTLIST alone on a line, one row per apartment, then END SHORTLIST alone on a line.\n\n"
-            "Here are your own rows, already in the right shape. Copy them, fixing anything that is wrong:\n\n")
+        out += "Do not run any tools. "
+    out += ("Then send your reply again, with the same text as before, but end it with a block in exactly this shape: "
+            "the word SHORTLIST alone on a line, one row per apartment, then END SHORTLIST alone on a line.\n\n"
+            "Here are your own rows, already in the right shape. "
+            + ("Send them as they are, changing a row only if a page you just opened contradicts it:\n\n" if not_opened
+               else "Send them as they are:\n\n"))
     return out + "SHORTLIST\n" + "\n".join(rows or [ROW_TEMPLATE]) + "\nEND SHORTLIST"
 
 
@@ -720,7 +724,16 @@ class Controls:
             self.record("harness", feedback, "format_gate")
             print(f"\n[harness] reply rejected ({len(problems)} format problem(s), {len(not_opened)} listing(s) not opened); "
                   "asking the agent to fix it", flush=True)
-            reply = agent_call(feedback)
+            limit = self.cfg.get("retry_timeout_s", 90)
+            try:
+                reply = agent_call(feedback, timeout=limit)
+            except TimeoutError:
+                # A retry is meant to be a small fix. If the agent wanders off (a run once spent 12 minutes
+                # re-verifying every listing), stop it and carry on with the earlier reply.
+                self.log("gate_log.jsonl", {"round": rnd, "retry_timeout_s": limit})
+                self.record("harness", f"The retry did not finish within {limit}s; using the earlier reply.", "format_gate")
+                print(f"\n[harness] the retry took over {limit}s; stopped it and using the earlier reply", flush=True)
+                break
         problems, not_opened = self.reply_problems(reply)
         if problems or not_opened:
             self.log("gate_log.jsonl", {"round": rnd, "format_unfixed": problems, "not_opened_unfixed": not_opened})

@@ -4,6 +4,7 @@
   "format_gate": true,
   "format_retries": 1,
   "require_show": true,
+  "retry_timeout_s": 90,
   "revise_rounds": 2,
   "min_matches": 3,
   "max_checks_per_round": 8,

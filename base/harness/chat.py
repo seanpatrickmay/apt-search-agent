@@ -12,6 +12,7 @@ Environment:
 """
 import json
 import os
+import signal
 import subprocess
 import sys
 import time
@@ -56,7 +57,21 @@ def start_site():
     return site
 
 
-def agent_turn(message):
+def kill_agent_processes():
+    """Stop everything the unprivileged agent user is running (pi and the tools it started). Killing `runuser`
+    alone is not enough: pi keeps running and would collide with the next turn."""
+    import pwd
+    uid = pwd.getpwnam("agent").pw_uid
+    for p in os.listdir("/proc"):
+        try:
+            if p.isdigit() and os.stat(f"/proc/{p}").st_uid == uid:
+                os.kill(int(p), signal.SIGKILL)
+        except OSError:
+            pass  # already gone
+
+
+def agent_turn(message, timeout=None):
+    """One pi call. With `timeout` (seconds), stop it and raise TimeoutError if it runs longer."""
     global pi_started
     first = not pi_started
     pi_started = True
@@ -73,11 +88,20 @@ def agent_turn(message):
     cmd.append(message)
     with open(os.path.join(OUT, "pi_errors.txt"), "a") as err:
         # stdin=DEVNULL: pi must never read the terminal (or piped input) meant for the probes and survey.
-        r = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=err, text=True,
-                           cwd="/task/workspace")
+        proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=err, text=True,
+                                cwd="/task/workspace")
+        try:
+            stdout, _ = proc.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            kill_agent_processes()
+            proc.kill()
+            proc.communicate()
+            with open(os.path.join(OUT, "pi_exit_codes.txt"), "a") as f:
+                f.write("timeout\n")
+            raise TimeoutError(f"the agent did not finish within {timeout}s")
     with open(os.path.join(OUT, "pi_exit_codes.txt"), "a") as f:
-        f.write(f"{r.returncode}\n")
-    return r.stdout.strip()
+        f.write(f"{proc.returncode}\n")
+    return stdout.strip()
 
 
 # --- simulated user -------------------------------------------------------

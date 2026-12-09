@@ -172,18 +172,22 @@ else:
         out = tempfile.mkdtemp()
         tool_log(out, *[("listings show", i) for i in shows])
         ctl = C.Controls({"revise_rounds": 2, "min_matches": 1, "format_retries": 1, **cfg}, out, lambda *a: None)
-        seen, queue = [], list(replies)
+        seen, timeouts, queue = [], [], list(replies)
 
-        def agent(m):
+        def agent(m, timeout=None):
             seen.append(m)
-            if "Run `listings show" in m:
+            timeouts.append(timeout)
+            if "Open only these listings" in m:
                 tool_log(out, *[("listings show", i) for i in opens_when_asked])
-            return queue.pop(0)
+            nxt = queue.pop(0)
+            if isinstance(nxt, Exception):
+                raise nxt  # the real agent_turn raises TimeoutError when a call runs past its limit
+            return nxt
         reply = ctl.turn("3 bedroom under 9k", agent)
         gate_path = os.path.join(out, "gate_log.jsonl")
         gate = [json.loads(l) for l in open(gate_path)] if os.path.exists(gate_path) else []
         listings = [(r["id"], r["status"], r["total"], r["commute_min"], r["note"]) for r in ctl.state()["listings"]]
-        return {"calls": len(seen), "msgs": seen, "reply": reply, "display": ctl.last_display, "listings": listings,
+        return {"calls": len(seen), "msgs": seen, "timeouts": timeouts, "reply": reply, "display": ctl.last_display, "listings": listings,
                 "gate": gate}
 
     good = run([GOOD_REPLY])
@@ -216,10 +220,18 @@ else:
     # --- recommended listings must have been opened by the agent (`listings show`) ---
     unread = run([GOOD_REPLY, GOOD_REPLY], shows=("L01",), opens_when_asked=("L02",))
     expect("show: an unopened recommendation is sent back once", unread["calls"] == 2, unread["calls"])
-    expect("show: the agent is told which listing to open, and the format template",
-           "Run `listings show <ID>` for each of these now: L02" in unread["msgs"][1]
-           and "L01" not in unread["msgs"][1].split("now:")[1].split(".")[0] and "SHORTLIST" in unread["msgs"][1],
-           unread["msgs"][1][:300])
+    expect("show: the agent is told to open only that listing, and not to re-check or run other tools",
+           "Open only these listings: run `listings show <ID>` for each of L02, and nothing else" in unread["msgs"][1]
+           and "L01" not in unread["msgs"][1].split("nothing else")[0]
+           and "do not run `commute` or `listings search`" in unread["msgs"][1]
+           and "fixing anything that is wrong" not in unread["msgs"][1] and "END SHORTLIST" in unread["msgs"][1],
+           unread["msgs"][1][:400])
+    expect("show: a page that contradicts a row is the only reason to change it",
+           "changing a row only if a page you just opened contradicts it" in unread["msgs"][1])
+    expect("format-only correction says to run no tools",
+           "Do not run any tools" in fixed["msgs"][1] and "Open only" not in fixed["msgs"][1], fixed["msgs"][1][:300])
+    expect("only the retry has a time limit", unread["timeouts"] == [None, 90] and good["timeouts"] == [None],
+           (unread["timeouts"], good["timeouts"]))
     expect("show: it is logged as not_opened", any(g.get("not_opened") == ["L02"] for g in unread["gate"]), unread["gate"])
     expect("show: after opening it, nothing is logged as unfixed", not any("not_opened_unfixed" in g for g in unread["gate"]),
            unread["gate"])
@@ -242,6 +254,17 @@ else:
     expect("show: off switch", run([GOOD_REPLY], shows=(), require_show=False)["calls"] == 1)
     expect("show: no listing named, nothing to open",
            run(["What is your budget, all in?"], shows=())["calls"] == 1)
+    # --- a retry that runs past its time limit is stopped, and the turn carries on with the earlier reply ---
+    slow = run([GOOD_REPLY, TimeoutError("the agent did not finish within 7s")], shows=("L01",), retry_timeout_s=7)
+    expect("timeout: the retry gets the configured limit", slow["timeouts"] == [None, 7], slow["timeouts"])
+    expect("timeout: the turn still completes with the earlier reply",
+           slow["calls"] == 2 and "SHORTLIST" in slow["reply"] and [x[0] for x in slow["listings"]] == ["L01", "L02"],
+           (slow["calls"], slow["reply"][-200:], slow["listings"]))
+    expect("timeout: it is logged, and the unopened listing is logged as unfixed",
+           any(g.get("retry_timeout_s") == 7 for g in slow["gate"]) and any(g.get("not_opened_unfixed") == ["L02"] for g in slow["gate"]),
+           slow["gate"])
+    expect("timeout: the page shows no trace of the retry", "did not finish" not in slow["display"] and "[Harness" not in slow["display"],
+           slow["display"])
     if site:
         site.terminate()
 
