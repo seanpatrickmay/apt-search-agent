@@ -97,6 +97,26 @@ expect("what the agent didn't give is left as a placeholder", partial[0].startsw
 expect("a copied-over placeholder is rejected",
        any("placeholders" in p for p in C.format_problems(block(*partial))), C.format_problems(block(*partial)))
 
+# The correction must never hand back a row the gate itself would reject for a reason other than an unfilled <...>.
+# Real case: case 02 run-03 sent bullets with 3-word quotes as notes; they were suggested back as ready, copied, and rejected.
+QUOTES = ('Confirmed. Here is what each listing shows:\n\n* **L01**: "Washer/dryer in unit"\n'
+          '* **L03**: "in-unit washer/dryer"\n* **L08**: "In-unit washer/dryer, private terrace"\n'
+          '* **L18**: "in-unit washer/dryer and a private balcony"')
+for name, reply in (("bullet quotes (case 02 run-03)", QUOTES), ("no markers", NO_MARKERS), ("no END SHORTLIST", NO_END),
+                    ("no figures at all", "L05 looks fine\nL06 | 21 min | a quiet street near the park")):
+    for row in C.suggested_rows(reply):
+        problems = C.format_problems(block(row))
+        only_placeholder = all("placeholders" in p for p in problems)
+        expect(f"suggested row is ready or says what to fill in ({name}: {row[:40]}...)", only_placeholder, problems)
+rows = C.suggested_rows(QUOTES)
+expect("a short quote is kept and told to be extended",
+       rows[0] == 'L01 | $<total monthly cost> | <N> min | "Washer/dryer in unit" ' + C.NOTE_MORE, rows[0])
+expect("a long enough note is handed back as it is", not any(C.NOTE_MORE in r for r in rows[2:]), rows)
+filled = [r.replace("$<total monthly cost>", "$5,400").replace("<N> min", "34 min").replace(C.NOTE_MORE, "so it has its own machines")
+          for r in rows]
+expect("once the agent fills the gaps the block passes", C.format_problems(block(*filled)) == [], C.format_problems(block(*filled)))
+expect("the correction says to replace the <...> parts", "Replace any <...> part with real words" in C.format_feedback(["x"], (), rows))
+
 # --- 2c. replies that only mention a listing in passing are not recommendations (case 02, "what's the next step?") ----
 NEXT_STEP = ("Great! Here are your options to move forward:\n\n"
              "1. **Schedule viewings** - Contact the property managers directly from each listing to book an appointment.\n"

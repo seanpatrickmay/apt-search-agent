@@ -503,6 +503,7 @@ def unopened(reply, opened):
 
 
 NOTE_HINT = "<your note: why it fits, and any tradeoffs, in a few words>"
+NOTE_MORE = "<add a few words on why it fits>"
 
 
 def suggested_rows(reply, limit=6):
@@ -515,8 +516,13 @@ def suggested_rows(reply, limit=6):
         line = next((l for l in reply.splitlines() if lid in ID_RE.findall(l) and "|" in l), "")
         money = re.search(r"\$\s?([\d,]{4,6})", line)
         mins = re.search(r"(\d{1,3})\s*min", line)
+        note = notes.get(lid)
+        if not note:
+            note = NOTE_HINT
+        elif not is_wordy(note):  # e.g. a 3-word quote: the gate would reject it, so it must not be handed back as "ready"
+            note = f"{note} {NOTE_MORE}"
         rows.append(" | ".join([lid, f"${money_to_int(money.group(1)):,}" if money else "$<total monthly cost>",
-                                f"{mins.group(1)} min" if mins else "<N> min", notes.get(lid) or NOTE_HINT]))
+                                f"{mins.group(1)} min" if mins else "<N> min", note]))
     return rows
 
 
@@ -535,8 +541,9 @@ def format_feedback(problems, not_opened=(), rows=()):
     out += ("Then send your reply again, with the same text as before, but end it with a block in exactly this shape: "
             "the word SHORTLIST alone on a line, one row per apartment, then END SHORTLIST alone on a line.\n\n"
             "Here are your own rows, already in the right shape. "
-            + ("Send them as they are, changing a row only if a page you just opened contradicts it:\n\n" if not_opened
-               else "Send them as they are:\n\n"))
+            + ("Send them as they are, changing a row only if a page you just opened contradicts it. Replace any <...> "
+               "part with real words:\n\n" if not_opened
+               else "Send them as they are. Replace any <...> part with real words:\n\n"))
     return out + "SHORTLIST\n" + "\n".join(rows or [ROW_TEMPLATE]) + "\nEND SHORTLIST"
 
 
