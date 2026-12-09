@@ -4,7 +4,7 @@
 #   ./run.sh <case> <mode> <run-name> [agent]
 #
 #   case      01-budget-holds | 02-must-have-features | 03-prices-match-source
-#   mode      sim (an LLM plays the user) | human (you type)
+#   mode      sim (an LLM plays the user) | human (you type in the terminal) | web (you use the page at http://localhost:8080)
 #   run-name  output folder name, e.g. run-01   -> cases/<case>/runs/<agent>-<mode>/<run-name>/
 #   agent     baseline (default) | proposed
 #
@@ -15,7 +15,8 @@ OUT="$PWD/cases/$CASE/runs/$AGENT-$MODE/$RUN"
 if [ -e "$OUT" ]; then echo "$OUT already exists; pick another run name." >&2; exit 1; fi
 mkdir -p "$OUT"
 TTY=""; [ "$MODE" = human ] && TTY="-it"
-docker run --rm $TTY --add-host=host.docker.internal:host-gateway \
+PORT=""; [ "$MODE" = web ] && TTY="-it" && PORT="-p 8080:8080"
+docker run --rm $TTY $PORT --add-host=host.docker.internal:host-gateway \
   -e CASE="$CASE" -e MODE="$MODE" -e AGENT="$AGENT" -e TESTER="${TESTER:-unknown}" \
   -v "$OUT:/output" apt-search-tests
 echo "Outputs in $OUT"

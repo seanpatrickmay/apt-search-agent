@@ -292,6 +292,12 @@ def model_digest(model):
     return {"error": "model not found in Ollama"}
 
 
+def agent_controls():
+    """The proposed agent's harness controls (agents/<agent>/harness.json); null for the baseline."""
+    path = f"/task/agents/{os.environ.get('AGENT', 'baseline')}/harness.json"
+    return json.load(open(path)) if os.path.exists(path) else None
+
+
 def build_config():
     case = json.load(open(f"/task/cases/{CASE}/case.json"))
     try:
@@ -306,10 +312,12 @@ def build_config():
         "user": ({"type": "llm_simulated", "model": sim_model, "model_version": model_digest(sim_model),
                   "persona": case["simulated_user"]["persona"], "scripted_initial_prompt": case["initial_prompt"],
                   "max_user_turns": case["simulated_user"]["max_user_turns"], "temperature": 0.7}
-                 if mode == "sim" else {"type": "human", "tester": os.environ.get("TESTER", "unknown")}),
+                 if mode == "sim" else {"type": "human", "tester": os.environ.get("TESTER", "unknown"),
+                                        "interface": "web page" if mode == "web" else "terminal chat"}),
         "case": CASE,
         "agent": {"name": os.environ.get("AGENT", "baseline"), "harness": "pi", "harness_version": pi_version,
-                  "modelled_on": "ChatGPT Dots (chat-only apartment search agent)"},
+                  "modelled_on": "ChatGPT Dots (chat-only apartment search agent)",
+                  "controls": agent_controls()},
         "model": {"id": model, "version": model_digest(model)},
         "settings": {"thinking_level": os.environ.get("PI_THINKING", "low"), "context_window": 16384,
                      "tools": "bash only; listing data reachable through the mock `listings` and `commute` commands",

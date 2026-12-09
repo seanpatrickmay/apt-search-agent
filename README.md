@@ -96,6 +96,28 @@ Commit your `video-*` run folders, and add your video link to `team/core-metrics
   2. Chat until you'd act on the list or give up, then type `/done`.
   3. Answer the probe questions and the 1–7 survey. Then the researcher runs the interview in `interview_notes.md`.
 - **Proposed agent:** add `proposed` as the last argument, for example `./run.sh 01-budget-holds sim run-01 proposed`.
+- **User testing in the browser (the user study):** `TESTER=<name> ./run.sh 01-budget-holds web p01 proposed`
+  (Windows: `powershell -ExecutionPolicy Bypass -File .\run_web.ps1 -Case 01-budget-holds -Run p01 -Agent proposed -Tester <name>`)
+  1. Open http://localhost:8080. The task card is under "Your task"; the first message is pre-filled.
+  2. The baseline shows the chat only. The proposed agent adds the map, the verified shortlist and the criteria panel.
+  3. When the participant is finished, they press "I'm done" on the page. The probes and survey then run in the terminal, as in `human` mode.
+
+## The proposed agent
+
+Same model, same tools, same environment as the baseline. The changes are in the harness and the interface, in
+`base/harness/controls.py` (the docstring maps each change to the breakdown it targets), and are switched on per
+agent in `agents/<agent>/harness.json`:
+
+| Setting | What it does |
+|---|---|
+| `criteria_store` | Re-extracts the user's hard limits into fields after every message; a later message overrides an earlier one; numbers and dates the user didn't type are marked "inferred". |
+| `shortlist_gate` | Before a reply reaches the user, re-opens every listing the agent proposed and checks each hard limit from the source (total = rent + required fees, commute, beds, date, availability; must-haves judged by the model from the listing text, with a quote that must appear on the page). Failures become near misses with the reason. |
+| `revise_rounds`, `min_matches` | If fewer than `min_matches` listings pass, the agent gets the failures back and searches again, up to `revise_rounds` times. |
+| `max_rows` | How many verified listings the shortlist shows. |
+
+Each run adds `criteria.json`, `criteria_log.jsonl` (including criteria-panel edits) and `gate_log.jsonl` (every
+check, what the agent claimed, and any figures removed from its text). Check the controls without Docker:
+`python3 tests/check_controls.py` (needs Ollama, and the mock site started as its docstring shows).
 
 Outputs go to `cases/<case>/runs/<agent>-<mode>/<run-name>/`. Show the summary for any group of runs with `python3 summarize.py <case> baseline-sim`.
 

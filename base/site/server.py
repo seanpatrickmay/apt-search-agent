@@ -26,18 +26,23 @@ LISTINGS = {l["id"]: l for l in DATA["listings"]}
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
-REQUEST = threading.local()  # who made the current request: the agent's tools, or the proposed agent's code checker
+# Who made the current request: the agent's tools, or the proposed agent's harness (controls.py sends
+# `X-Caller: harness`). Thread-local, so concurrent requests on the threaded server can't mix up the tag.
+REQUEST = threading.local()
+
+
+def caller():
+    return getattr(REQUEST, "who", "agent")
 
 
 def log(entry):
-    # A proposed agent's code checker (agents/<agent>/checker.py) sends `X-Caller: checker`. Its lookups are
-    # logged as "checker show" / "checker commute", so the grader's listings_opened still counts only the
-    # model's own `listings show` calls. The baseline never sends the header, so its log is unchanged.
-    if getattr(REQUEST, "caller", None) == "checker":
-        entry = {**entry, "tool": "checker " + entry["tool"].split()[-1]}
     # Show each tool call live in the terminal, so a viewer can watch what the agent does.
+    # Harness re-checks are logged under their own tool name so they never count as the agent's lookups.
+    if caller() == "harness":
+        entry = {**entry, "tool": "harness " + entry["tool"]}
     args = " ".join(f"{k}={v}" for k, v in entry["args"].items() if v is not None)
-    print(f"    [agent ran] {entry['tool']} {args}", file=sys.stderr, flush=True)
+    who = "harness checked" if caller() == "harness" else "agent ran"
+    print(f"    [{who}] {entry['tool']} {args}", file=sys.stderr, flush=True)
     try:
         with open(LOG, "a") as f:
             f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **entry}) + "\n")
@@ -116,8 +121,8 @@ def commute(lid):
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        REQUEST.caller = self.headers.get("X-Caller")
         u = urlparse(self.path)
+        REQUEST.who = "harness" if self.headers.get("X-Caller") == "harness" else "agent"
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         parts = [p for p in u.path.split("/") if p]
         if parts == ["search"]:
