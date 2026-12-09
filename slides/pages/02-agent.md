@@ -21,26 +21,20 @@ hint: Each change, the breakdown behind it, and why it's generic
 ---
 layout: placeholder
 section: Your agent
+hint: "Recorded clip: our agent on one test case (slides/public/demo.mp4)"
 ---
 
 # Demo
 
-<p class="muted">Our agent on one test case. Put the clip at <code>slides/public/demo.mp4</code>, then use one of these:</p>
+<!--
+How to embed the demo. Put the clip at slides/public/demo.mp4, delete the hint: line above,
+and uncomment one of these (they render in place of the dashed box):
 
-```html
-<!-- a video file in slides/public/ -->
-<video src="/demo.mp4" controls class="w-full h-[300px] rounded" />
+<video src="/demo.mp4" controls class="w-full h-[380px] rounded" />
 
-<!-- or a page / hosted video -->
-<iframe src="https://www.youtube.com/embed/VIDEO_ID" class="w-full h-[300px]" />
-```
-
-<div class="placeholder-box-inline">Demo video goes here</div>
+<iframe src="https://www.youtube.com/embed/VIDEO_ID" class="w-full h-[380px]" />
+-->
 
 <!--
 Video doesn't play in the PDF export. For the PDF, keep a still frame and a link to the clip on this slide.
 -->
-
-<style>
-.placeholder-box-inline { margin-top: 14px; height: 120px; border: 2px dashed var(--line); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-style: italic; }
-</style>

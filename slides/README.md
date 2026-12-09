@@ -35,4 +35,4 @@ The first export may ask for a browser: run `npx playwright install chromium` on
 - Speaker notes go in an HTML comment at the end of a slide: `<!-- notes -->`. They show in presenter view.
 - Each section starts with a `rubric` slide quoting what the rubric asks for. Keep it while building; hide it from the talk with `hide: true` if we want.
 - Fill a `placeholder` slide by adding content under its title and deleting the `hint:` line (that removes the dashed box).
-- Demo video: put it at `public/demo.mp4` and use `<video src="/demo.mp4" controls />` (example on the Demo slide). Video doesn't play in the PDF, so keep a still and a link there too.
+- Demo video: put it at `public/demo.mp4` and uncomment the `<video>` (or `<iframe>`) example in the Demo slide in `pages/02-agent.md`. Video doesn't play in the PDF, so keep a still and a link there too.
