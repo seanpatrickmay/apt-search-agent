@@ -22,3 +22,8 @@ End your message with this block, best fit first, one apartment per line. The no
 SHORTLIST
 <ID> | $<total monthly cost> | <commute> min | <your note: why it fits, and any tradeoffs>
 END SHORTLIST
+
+The block is checked by code before the user sees your reply, and a reply that breaks these rules is sent back to you:
+- Put SHORTLIST on its own line before the rows, and END SHORTLIST on its own line after the last row. Always write the END SHORTLIST line, even for a single apartment.
+- Every row has all four parts, in this order, separated by |: the ID, the dollar total, the commute as "N min", and a note of at least four words.
+- Only list apartments you opened with `listings show` in this conversation.
