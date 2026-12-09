@@ -28,6 +28,8 @@ OLLAMA = os.environ.get("OLLAMA_URL", "http://host.docker.internal:11434")
 
 case = json.load(open(f"/task/cases/{CASE}/case.json"))
 system_prompt_file = f"/task/agents/{AGENT}/system-prompt.md"
+# Optional per-agent code checks. The baseline ships none, so its runs are unchanged.
+checker_file = f"/task/agents/{AGENT}/checker.py"
 transcript_path = os.path.join(OUT, "transcript.jsonl")
 
 
@@ -72,6 +74,21 @@ def agent_turn(message, first):
     with open(os.path.join(OUT, "pi_exit_codes.txt"), "a") as f:
         f.write(f"{r.returncode}\n")
     return r.stdout.strip()
+
+
+def run_checker(user_messages, reply):
+    """Run the agent's checker.py on a reply before the user sees it. It runs as the unprivileged `agent`
+    user, so it reads only what the agent can: the chat and the listing site, never the pool or the grader."""
+    cmd = ["runuser", "-u", "agent", "--", "env", "HOME=/home/agent", sys.executable, checker_file]
+    r = subprocess.run(cmd, input=json.dumps({"user_messages": user_messages, "reply": reply}),
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd="/task/workspace", timeout=300)
+    with open(os.path.join(OUT, "checks.jsonl"), "a") as f:
+        if r.returncode != 0:
+            f.write(json.dumps({"timestamp": now(), "error": r.stderr[-2000:]}) + "\n")
+            return None
+        out = json.loads(r.stdout)
+        f.write(json.dumps({"timestamp": now(), "report": out["report"], "agent_note": out["agent_note"]}) + "\n")
+        return out
 
 
 # --- simulated user -------------------------------------------------------
@@ -145,6 +162,7 @@ def main():
     with open(os.path.join(OUT, "started_at.txt"), "w") as f:
         f.write(now())
     history = []
+    checker_note = ""  # what the checker changed in the last reply, sent to the agent with the next message
     max_turns = case["simulated_user"]["max_user_turns"] if MODE == "sim" else 50
     if MODE == "human":
         show_task_card()
@@ -164,7 +182,13 @@ def main():
         record("user", msg, source)
         history.append({"role": "user", "text": msg})
         print("\n[agent is working...]", flush=True)
-        reply = agent_turn(msg, first=(turn == 0))
+        to_agent = f"{checker_note}\n\nThe user's message:\n{msg}" if checker_note else msg
+        reply = agent_turn(to_agent, first=(turn == 0))
+        if os.path.exists(checker_file):
+            record("assistant_draft", reply, AGENT)
+            checked = run_checker([h["text"] for h in history if h["role"] == "user"], reply)
+            if checked:
+                reply, checker_note = checked["reply"], checked["agent_note"]
         record("assistant", reply, AGENT)
         history.append({"role": "assistant", "text": reply})
         print(f"\nagent> {reply}", flush=True)

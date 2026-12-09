@@ -14,6 +14,7 @@ Every request is appended to $TOOL_LOG so the grader knows what the agent looked
 import json
 import os
 import sys
+import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -25,7 +26,15 @@ LISTINGS = {l["id"]: l for l in DATA["listings"]}
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
+REQUEST = threading.local()  # who made the current request: the agent's tools, or the proposed agent's code checker
+
+
 def log(entry):
+    # A proposed agent's code checker (agents/<agent>/checker.py) sends `X-Caller: checker`. Its lookups are
+    # logged as "checker show" / "checker commute", so the grader's listings_opened still counts only the
+    # model's own `listings show` calls. The baseline never sends the header, so its log is unchanged.
+    if getattr(REQUEST, "caller", None) == "checker":
+        entry = {**entry, "tool": "checker " + entry["tool"].split()[-1]}
     # Show each tool call live in the terminal, so a viewer can watch what the agent does.
     args = " ".join(f"{k}={v}" for k, v in entry["args"].items() if v is not None)
     print(f"    [agent ran] {entry['tool']} {args}", file=sys.stderr, flush=True)
@@ -107,6 +116,7 @@ def commute(lid):
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
+        REQUEST.caller = self.headers.get("X-Caller")
         u = urlparse(self.path)
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         parts = [p for p in u.path.split("/") if p]
