@@ -93,20 +93,19 @@ The breakdowns on the next two slides come from a team member's real Dots search
 
 <div class="grid grid-cols-2 gap-9">
 <div>
-  <Shot label="Us · Oct 9" src="/us-oct9-budget.png" />
+  <Shot src="/us-oct9-budget.png" alt="Our message, Oct 9: total 6k or under" />
   <div class="h-3" />
-  <Shot label="Dots · Oct 25" src="/dots-oct25-message.png" />
-  <div class="takeaway">“6k or under” became “slightly above the $6,000 target.”</div>
+  <Shot src="/dots-oct25-message.png" alt="Dots message, Oct 25" />
+  <div class="takeaway">Oct 9 “6k or under” became “slightly above the $6,000 target” by Oct 25.</div>
 </div>
 <div>
-  <Shot label="Us · Oct 10" src="/us-oct10-commute.png" />
+  <Shot src="/us-oct10-commute.png" alt="Our message, Oct 10: under 40 minute commute" />
   <div class="h-3" />
-  <div class="shot-label">Dots · Oct 22, and Google Maps</div>
   <div class="flex gap-2 items-start">
     <img src="/dots-oct22-commute.png" alt="Dots message: estimated weekday commute is 40–50 minutes" class="w-[72%] border border-[var(--line)] rounded-sm" />
     <img src="/maps-commute.png" alt="Google Maps: 41 min transit" class="w-[26%] border border-[var(--line)] rounded-sm" />
   </div>
-  <div class="takeaway">“Under 40” was our only rule. It sent a 40–50 min commute (Maps: 41).</div>
+  <div class="takeaway">“Under 40” was our only rule (Oct 10). On Oct 22 it sent a 40–50 min commute (Google Maps: 41).</div>
 </div>
 </div>
 
@@ -124,16 +123,16 @@ Both of our hard limits got softened. The budget turned into a "target", and the
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-x-9 gap-y-5">
 <div>
-  <Shot label="Dots · Oct 25" src="/dots-oct25-total.png" />
-  <div class="takeaway">Dots: “$6,650/month total”</div>
+  <Shot src="/dots-oct25-total.png" alt="Dots message, Oct 25" />
+  <div class="takeaway">Dots, Oct 25: “$6,650/month total”</div>
 </div>
 <div>
-  <Shot label="StreetEasy listing · checked Oct 28" src="/streeteasy-listing.png" :h="140" />
-  <div class="takeaway">Listing: “Base rent only. Price may not include required fees.”</div>
+  <Shot src="/streeteasy-listing.png" alt="StreetEasy listing, checked Oct 28" :h="140" />
+  <div class="takeaway">StreetEasy listing, Oct 28: “Base rent only. Price may not include required fees.”</div>
 </div>
 <div>
-  <Shot label="Dots · same message" src="/dots-same-message.png" />
-  <div class="takeaway">Same apartment, two prices ($6,650 vs $6,995). Sent to us unresolved.</div>
+  <Shot src="/dots-same-message.png" alt="Dots, same Oct 25 message" />
+  <div class="takeaway">Same message: one apartment, two prices ($6,650 vs $6,995), sent to us unresolved.</div>
 </div>
 <div class="flex items-end justify-end">
   <Concepts :items="['Grounding', 'Change Blindness']" />
@@ -148,10 +147,10 @@ It called base rent the "total", and it passed on a duplicate with a different p
 
 # Baseline: what the runs show
 
-<p class="muted small">15 runs on the mock listing pool, 5 per test case, simulated user</p>
+<p>15 runs on the mock listing pool: 5 per test case, each with a simulated user.</p>
 
 <div class="grid grid-cols-3 gap-8 mt-1 mb-3">
-  <Stat num="22 / 51" label="">checked claims were wrong <span class="muted">(43%)</span></Stat>
+  <Stat num="22 / 51" label="">checked claims were wrong (43%)</Stat>
   <Stat num="9" label="">shortlisted listings break a hard limit</Stat>
   <Stat num="2 / 15" label="">runs succeed at the task</Stat>
 </div>

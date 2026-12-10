@@ -14,166 +14,182 @@ points: 2 points + demo 1 point
 
 # Each breakdown → one change
 
-<table class="map">
-<thead><tr><th>Breakdown we saw</th><th>Change in our agent</th><th>Level</th></tr></thead>
-<tbody>
-<tr><td>“6k or under” became “slightly above target”</td><td><b>Criteria store:</b> limits re-read from every message; values you didn't type are marked <i>inferred</i></td><td><span class="lvl">Harness</span></td></tr>
-<tr><td>Base rent sent as the total; 40–50 min commute sent</td><td><b>Shortlist gate:</b> code re-opens each listing: total = rent + fees, commute, beds, date</td><td><span class="lvl">Harness</span></td></tr>
-<tr><td>Must-haves “unverified”, still sent</td><td>A must-have passes only with a <b>quote from the page</b>; else it's a near miss</td><td><span class="lvl">Harness</span></td></tr>
-<tr><td>Recommends listings it never opened</td><td><b>Format gate</b> on every reply; each listing must be opened with <code>listings show</code></td><td><span class="lvl">Harness</span></td></tr>
-<tr><td>One unit, two prices; invented numbers</td><td><b>Verified shortlist</b> written by code; both prices shown; unbacked figures removed</td><td><span class="lvl">Interface</span></td></tr>
-<tr><td>111 messages, nowhere to see what matched</td><td><b>Web page:</b> map, shortlist, near misses, editable hard limits</td><td><span class="lvl">Interface</span></td></tr>
-<tr><td>Limits quietly relaxed</td><td>Only the user relaxes a limit; the agent asks instead</td><td><span class="lvl">Governance</span></td></tr>
-<tr><td>Model rounds and estimates fees</td><td><b>Prompt:</b> the model finds, judges, ranks and asks; code does the math</td><td><span class="lvl">Model</span></td></tr>
-</tbody>
-</table>
+<div class="board">
+  <div class="col">
+    <div class="group">
+      <div class="ghead">Model</div>
+      <div class="notes one">
+      <div class="note"><span>Rounded rents, guessed fees</span><b>Model judges; code does the math</b></div>
+      </div>
+    </div>
+    <div class="group">
+      <div class="ghead">Harness</div>
+      <div class="notes two">
+      <div class="note"><span>“Under 6k” drifted upward</span><b>Limits re-read every message</b></div>
+      <div class="note"><span>Base rent sent as the total</span><b>Code re-checks every listing</b></div>
+      <div class="note"><span>Unverified must-haves sent</span><b>Must-haves need a quote from the page</b></div>
+      <div class="note"><span>Recommended unopened listings</span><b>Every listing must be opened</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="group">
+      <div class="ghead">Interface</div>
+      <div class="notes one">
+      <div class="note"><span>One unit, two prices</span><b>Shortlist written by code</b></div>
+      <div class="note"><span>111 messages, no overview</span><b>Web page: map, shortlist, limits</b></div>
+      </div>
+    </div>
+    <div class="group">
+      <div class="ghead">Governance</div>
+      <div class="notes one">
+      <div class="note"><span>Limits quietly relaxed</span><b>Only the user relaxes a limit</b></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!--
-Left column = the Problem slides (Dots search, Oct 2026) and the baseline runs: 4 of 5 case-01 runs opened no listing page at all.
+Breakdowns = the Problem slides (Dots search, Oct 2026) and the baseline runs: 4 of 5 case-01 runs opened no listing page at all.
 Code: base/harness/controls.py on the proposed-agent branch (PR #1); format gate and listings-show rule from Aahil's PR #2. Prompt: agents/proposed/system-prompt.md. Every switch is in agents/proposed/harness.json.
+If asked whether it's overfit: the checks read only what the agent reads (listings show / commute pages, the user's messages), never the pool, case files, answer key or grader (chmod 700 in the container). No listing IDs, addresses or case names in the prompt or checks. Same model and tools as the baseline.
 -->
 
 <style>
-.map { font-size: 15px; margin-top: -6px; }
-.map th { font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 0; }
-.map td { padding: 3px 14px 3px 0; vertical-align: middle; line-height: 1.25; }
-.map td:first-child { color: var(--muted); width: 33%; }
-.map td:last-child { width: 1%; white-space: nowrap; padding-right: 0; }
-.map code { font-size: 0.85em; }
-.lvl { display: inline-block; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 13.5px; padding: 2px 10px; border-radius: 999px; }
+.board { display: grid; grid-template-columns: 1.55fr 1fr; gap: 30px; margin-top: 0; }
+.board .col { display: flex; flex-direction: column; gap: 22px; }
+.ghead { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); margin-bottom: 8px; }
+.notes { display: grid; gap: 16px; }
+.notes.two { grid-template-columns: 1fr 1fr; }
+.note { background: #fff6c9; border-radius: 3px; padding: 14px 16px 15px; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 3px 8px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 6px; line-height: 1.25; }
+.note:nth-child(odd) { transform: rotate(-0.6deg); }
+.note:nth-child(even) { transform: rotate(0.5deg); }
+.note span { font-size: 15px; color: #6b6248; }
+.note b { font-size: 18.5px; color: var(--ink); }
+.note b::before { content: '→ '; color: var(--accent); }
 </style>
 
 ---
 
 # One turn, end to end
 
-<div class="flow">
-  <div class="node" style="left:0"><b>Criteria store</b><span>limits re-read from every message</span></div>
-  <div class="node" style="left:149px"><b>Agent</b><span>Qwen3.5-4B, the baseline's tools</span></div>
-  <div class="node gate" style="left:298px"><b>Format gate</b><span>block well-formed? listings opened?</span></div>
-  <div class="node gate" style="left:446px"><b>Shortlist gate</b><span>re-opens each page, checks every limit</span></div>
-  <div class="node" style="left:595px"><b>Verified shortlist</b><span>rows written by code, not the model</span></div>
-  <div class="node out" style="left:744px"><b>Web page</b><span>map, table, near misses, limits</span></div>
-  <div class="arrow" style="left:124px" /><div class="arrow" style="left:273px" /><div class="arrow" style="left:422px" /><div class="arrow" style="left:570px" /><div class="arrow" style="left:719px" />
-  <div class="kicker">your message ↓</div>
-  <div class="loop" style="left:211px; width:149px; height:34px"><span>bad format → fix, 1 retry</span></div>
-  <div class="loop" style="left:198px; width:310px; height:74px"><span>fails a limit → reason back to the agent, up to 2 rounds</span></div>
-</div>
-
-<div class="grid grid-cols-2 gap-8 mt-3">
-  <div class="panel small">The agent never sees the user's screen. <strong>Every total and commute the user reads was re-checked by code</strong> against the listing page.</div>
-  <div class="panel small">What fails stays visible as a <strong>near miss with the reason</strong>, so nothing is hidden and nothing is softened.</div>
-</div>
+<svg class="turn" viewBox="0 0 868 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b4350"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1757ac"/></marker>
+  </defs>
+  <rect class="zone" x="96" y="0" width="580" height="130" rx="12"/>
+  <text class="zlabel" x="112" y="24">MODEL</text>
+  <rect class="zone" x="96" y="200" width="580" height="200" rx="12"/>
+  <text class="zlabel" x="112" y="380">HARNESS · CODE CHECKS</text>
+  <rect class="box" x="108" y="36" width="556" height="82" rx="10"/>
+  <text class="t" x="126" y="65">Agent · Qwen3.5-4B</text>
+  <text class="s" x="126" y="89">Searches and opens listings with the baseline's tools,</text>
+  <text class="s" x="126" y="109">then writes its picks and why they fit.</text>
+  <rect class="box user" x="0" y="230" width="86" height="100" rx="10"/>
+  <text class="t c u" x="43" y="276">User</text>
+  <text class="t c u" x="43" y="296">message</text>
+  <rect class="box" x="108" y="216" width="124" height="128" rx="10"/>
+  <text class="t" x="120" y="244">Criteria</text><text class="t" x="120" y="265">store</text>
+  <text class="s" x="120" y="292">re-reads your</text><text class="s" x="120" y="310">limits from</text><text class="s" x="120" y="328">every message</text>
+  <rect class="box" x="252" y="216" width="124" height="128" rx="10"/>
+  <text class="t" x="264" y="244">Format</text><text class="t" x="264" y="265">gate</text>
+  <text class="s" x="264" y="292">is the reply</text><text class="s" x="264" y="310">well-formed?</text><text class="s" x="264" y="328">picks opened?</text>
+  <rect class="box" x="396" y="216" width="124" height="128" rx="10"/>
+  <text class="t" x="408" y="244">Shortlist</text><text class="t" x="408" y="265">gate</text>
+  <text class="s" x="408" y="292">re-opens each</text><text class="s" x="408" y="310">page, checks</text><text class="s" x="408" y="328">every limit</text>
+  <rect class="box" x="540" y="216" width="124" height="128" rx="10"/>
+  <text class="t" x="552" y="244">Verified</text><text class="t" x="552" y="265">shortlist</text>
+  <text class="s" x="552" y="292">rows written</text><text class="s" x="552" y="310">by code, not</text><text class="s" x="552" y="328">the model</text>
+  <rect class="box out" x="692" y="0" width="176" height="400" rx="12"/>
+  <text class="zlabel" x="708" y="24">INTERFACE</text>
+  <text class="t big" x="708" y="58">Web page</text>
+  <text class="s" x="708" y="82">map, shortlist,</text><text class="s" x="708" y="100">near misses, limits</text>
+  <line class="rule" x1="708" y1="122" x2="852" y2="122"/>
+  <text class="k" x="708" y="160">Every total and</text><text class="k" x="708" y="184">commute shown</text><text class="k" x="708" y="208">was re-checked</text><text class="k" x="708" y="232">by code.</text>
+  <text class="k" x="708" y="292">Failures stay</text><text class="k" x="708" y="316">visible as near</text><text class="k" x="708" y="340">misses, with</text><text class="k" x="708" y="364">the reason.</text>
+  <line class="fwd" x1="86" y1="280" x2="106" y2="280"/>
+  <line class="fwd" x1="232" y1="280" x2="250" y2="280"/>
+  <line class="fwd" x1="376" y1="280" x2="394" y2="280"/>
+  <line class="fwd" x1="520" y1="280" x2="538" y2="280"/>
+  <line class="fwd" x1="664" y1="280" x2="690" y2="280"/>
+  <line class="fwd" x1="170" y1="216" x2="170" y2="120"/>
+  <text class="a" x="178" y="162">limits +</text><text class="a" x="178" y="180">message</text>
+  <line class="fwd" x1="282" y1="118" x2="282" y2="214"/>
+  <text class="a" x="290" y="162">reply</text>
+  <line class="back" x1="346" y1="216" x2="346" y2="120"/>
+  <text class="b" x="354" y="160">bad format:</text><text class="b" x="354" y="178">fix it, 1 retry</text>
+  <line class="back" x1="490" y1="216" x2="490" y2="120"/>
+  <text class="b" x="498" y="152">under 3 pass:</text><text class="b" x="498" y="169">reasons back,</text><text class="b" x="498" y="186">up to 2 rounds</text>
+</svg>
 
 <!--
-This is Controls.turn() in base/harness/controls.py. The agent's own notes (why a place fits, tradeoffs) are kept; any dollar or minute figure in them that no source backs is dropped.
+This is Controls.turn() in base/harness/controls.py (proposed-agent branch); the numbers are agents/proposed/harness.json.
+The user's message goes to the criteria store first: the hard limits are re-extracted from every user message (a later message wins), and the agent gets them attached to the message.
+Format gate: if the reply's SHORTLIST block is malformed, or it recommends a listing it never opened with listings show, the agent is asked to fix it once (format_retries = 1). The user never sees the rejected draft.
+Shortlist gate: code re-opens each proposed listing and checks total (rent + required fees), commute, beds, move-in and must-haves. If fewer than 3 listings pass (min_matches), the pass/fail reasons go back to the agent to find more, up to 2 rounds (revise_rounds).
+Then code writes the shortlist rows and the near-miss list. The agent's own notes (why a place fits, tradeoffs) are kept; any dollar or minute figure in them that no source backs is dropped.
+Model vs code, if asked: the agent is the only part that searches and decides. The criteria extraction and the must-have judge use the same base model with structured output (the judge's quote must appear on the page word for word); every limit comparison and all the math is code.
 -->
 
 <style>
-.flow { position: relative; width: 868px; height: 262px; margin-top: 26px; }
-.node { position: absolute; top: 26px; width: 124px; height: 124px; overflow: hidden; border: 2px solid var(--line); border-radius: 10px; background: #fff; padding: 9px 9px; display: flex; flex-direction: column; gap: 6px; }
-.node b { font-size: 16px; line-height: 1.2; }
-.node span { font-size: 13.5px; line-height: 1.3; color: var(--muted); }
-.node.gate { border-color: var(--accent); background: var(--accent-soft); }
-.node.gate b { color: var(--accent); }
-.node.out { border-color: var(--accent); background: var(--accent); }
-.node.out b, .node.out span { color: #fff; }
-.arrow { position: absolute; top: 87px; width: 25px; height: 2px; background: var(--muted); }
-.arrow::after { content: ''; position: absolute; right: -1px; top: -5px; border: 6px solid transparent; border-left: 8px solid var(--muted); border-right: 0; }
-.kicker { position: absolute; top: 0; left: 0; font-size: 14px; color: var(--muted); }
-.loop { position: absolute; top: 150px; border: 2px dashed var(--accent); border-top: 0; border-radius: 0 0 10px 10px; }
-.loop::before { content: ''; position: absolute; left: -7px; top: -2px; border: 6px solid transparent; border-bottom: 8px solid var(--accent); border-top: 0; }
-.loop span { position: absolute; left: 16px; top: calc(100% + 5px); white-space: nowrap; line-height: 1.2; font-size: 14.5px; font-weight: 600; color: var(--accent); }
+.turn { display: block; width: 100%; height: auto; margin-top: -2px; font-family: var(--font); }
+.turn .zone { fill: #f5f7fa; stroke: var(--line); stroke-width: 1.5; }
+.turn .zlabel { font-size: 13px; font-weight: 700; letter-spacing: 0.07em; fill: var(--accent); }
+.turn .box { fill: #fff; stroke: #aeb8c6; stroke-width: 1.5; }
+.turn .box.user { stroke: var(--ink); stroke-width: 2; }
+.turn .box.out { stroke: var(--accent); stroke-width: 2.5; }
+.turn .t { font-size: 17.5px; font-weight: 650; fill: var(--ink); }
+.turn .t.big { font-size: 21px; }
+.turn .c { text-anchor: middle; }
+.turn .u { font-size: 15.5px; }
+.turn .s { font-size: 14.5px; fill: var(--ink); }
+.turn .k { font-size: 16.5px; font-weight: 650; fill: var(--ink); }
+.turn .rule { stroke: var(--line); stroke-width: 1.5; }
+.turn .fwd { stroke: #3b4350; stroke-width: 2; marker-end: url(#ah); }
+.turn .back { stroke: var(--accent); stroke-width: 2.2; stroke-dasharray: 6 4; marker-end: url(#ahb); }
+.turn .a { font-size: 14px; font-weight: 600; fill: #3b4350; }
+.turn .b { font-size: 14.5px; font-weight: 650; fill: var(--accent); }
 </style>
 
 ---
 
 # What the user sees
 
-<div class="grid grid-cols-[1.75fr_1fr] gap-7 items-start">
-<div>
-  <div class="shot-label">Web mode, case 01, before the first message</div>
+<div class="ui-wrap">
   <div class="ui-shot">
-    <img src="/agent-web-ui.png" alt="The proposed agent's web page: map, shortlist table, 'Your hard limits' panel, chat, and an I'm done button" />
+    <img src="/agent-web-ui.png" alt="The proposed agent's web page in web mode, case 01, before the first message: map, shortlist table, 'Your hard limits' panel, chat, and an I'm done button" />
     <i class="pin" style="left:93%; top:8.5%">1</i>
     <i class="pin" style="left:38%; top:43.5%">2</i>
     <i class="pin" style="left:24%; top:61%">3</i>
     <i class="pin" style="left:77%; top:58%">4</i>
   </div>
-</div>
-<div>
   <ol class="callouts">
-    <li><b>Your hard limits.</b> Editable. An edit overrides the chat and re-checks every listing.</li>
-    <li><b>Map pins:</b> meets every limit · can't confirm a must-have · breaks a limit.</li>
-    <li><b>Shortlist.</b> Totals and commutes come from the page. Misses keep their reason.</li>
-    <li><b>Chat</b> with the agent: its judgement, with no unchecked numbers.</li>
+    <li><b>Your hard limits</b></li>
+    <li><b>Map pins</b></li>
+    <li><b>Shortlist</b></li>
+    <li><b>Chat</b></li>
   </ol>
 </div>
-</div>
 
 <!--
+Web mode, case 01, before the first message.
 base/ui on the proposed-agent branch, served by base/harness/web.py: ./run.sh <case> web <run> proposed, then http://localhost:8080. The baseline gets the same page with the chat only.
 Screenshot from the build smoke test. The demo shows it filled in.
+1 Your hard limits: editable; an edit overrides the chat and re-checks every listing.
+2 Map pins: meets every limit / can't confirm a must-have / breaks a limit.
+3 Shortlist: totals and commutes come from the page; misses keep their reason.
+4 Chat: the agent's judgement, with no unchecked numbers.
 -->
 
 <style>
-.ui-shot { position: relative; }
-.ui-shot img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 4px; }
-.pin { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-style: normal; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #fff; }
-.callouts { list-style: none; counter-reset: c; padding: 0 !important; margin-top: 22px !important; }
-.callouts li { counter-increment: c; position: relative; padding-left: 38px !important; margin-bottom: 16px !important; font-size: 18px; line-height: 1.35; }
-.callouts li::before { content: counter(c); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
-</style>
-
----
-
-# Generic, not hardcoded
-
-<div class="grid grid-cols-[1.1fr_1fr] gap-10 items-start">
-<div>
-  <h3>What the checks can read</h3>
-  <div class="sides">
-    <div class="side yes">
-      <div class="side-head">Same as the agent</div>
-      <div><code>listings show &lt;ID&gt;</code> page text</div>
-      <div><code>commute &lt;ID&gt;</code> transit time</div>
-      <div>the user's own messages</div>
-    </div>
-    <div class="side no">
-      <div class="side-head">Never</div>
-      <div><s>the listing pool file</s></div>
-      <div><s>the case files and answer key</s></div>
-      <div><s>the grader</s></div>
-    </div>
-  </div>
-</div>
-<div>
-  <h3>Why it carries over</h3>
-  <ul class="why">
-    <li>Checks read the <strong>page's structure</strong> (“Rent:”, “Required monthly fees:”), like real listing fine print</li>
-    <li><strong>No listing IDs, addresses or case names</strong> in the prompt or the checks</li>
-    <li><strong>Same model and tools</strong> as the baseline. Each change is a switch in <code>harness.json</code></li>
-  </ul>
-</div>
-</div>
-
-<div class="panel mt-6 text-center"><strong>Any renter's limits work the same way:</strong> say them in chat or type them into the panel, and every listing is checked against them.</div>
-
-<!--
-The checks call the same listing site the agent's tools use (controls.py read_listing: /show/<ID> and /commute/<ID>), tagged so the grader doesn't count them as the agent opening a page. The case files, the pool and the grader are chmod 700 in the container.
-Hardcoding grep over agents/proposed and controls.py: the only hits are a code comment and "office at Bryant Park" in the commute tool's description, which the baseline prompt has too.
--->
-
-<style>
-.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 8px; border-radius: 10px; overflow: hidden; border: 2px solid var(--line); }
-.side { padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; font-size: 17px; line-height: 1.3; }
-.side.yes { background: var(--accent-soft); }
-.side.no { background: #f5f6f8; color: var(--muted); border-left: 3px solid var(--ink); }
-.side-head { font-size: 14px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
-.side.no .side-head { color: var(--ink); }
-.side code { font-size: 0.82em; background: #fff; }
-.why li { font-size: 19px; margin-bottom: 12px; line-height: 1.35; }
-.why code { font-size: 0.8em; }
+.ui-wrap { display: grid; grid-template-columns: 632px 1fr; gap: 24px; height: 395px; margin-top: -4px; }
+.ui-shot { position: relative; height: 395px; }
+.ui-shot img { display: block; height: 100%; width: 100%; object-fit: contain; object-position: left top; border: 1px solid var(--line); border-radius: 4px; }
+.pin { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-style: normal; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #fff; }
+.callouts { list-style: none; counter-reset: c; padding: 0 !important; margin: 0 !important; display: flex; flex-direction: column; justify-content: space-around; height: 100%; }
+.callouts li { counter-increment: c; position: relative; padding-left: 44px !important; margin: 0 !important; font-size: 22px; white-space: nowrap; line-height: 1.25; }
+.callouts li::before { content: counter(c); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center; }
 </style>
 
 ---
