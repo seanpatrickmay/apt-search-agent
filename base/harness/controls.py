@@ -425,11 +425,26 @@ SEPARATOR = re.compile(r"\s*\|[\s:|-]+\|?\s*")  # the |---|---| line under a tab
 ROW_TEMPLATE = "<ID> | $<total monthly cost> | <N> min | <your note: why it fits, and any tradeoffs, in a few words>"
 
 
+def looks_like_recommendation(reply):
+    """Does the reply put listings forward? Yes if it has a SHORTLIST line, a pipe row that starts with a listing ID,
+    or a listing ID with a figure ($ amount or "N min") on its line or the next three (a header line like
+    "**TOP PICK:** L03" with the price and commute in the bullets under it). Listing IDs that only appear in
+    running prose ("start with L08 or L13", in an answer to "what's the next step?") do not make it a recommendation."""
+    lines = reply.splitlines()
+    for i, line in enumerate(lines):
+        if START_MARK.match(line) or ROW_LINE.search(line):
+            return True
+        if ID_RE.search(line) and any(MONEY_FIELD.search(l) or MINUTES_FIELD.search(l) for l in lines[i:i + 4]):
+            return True
+    return False
+
+
 def format_problems(reply):
     """What is wrong with the shape of a reply that recommends listings; [] when it is fine.
 
-    A reply that names no listing (a clarifying question, "nothing found") has nothing to format and passes."""
-    if not ID_RE.search(reply):
+    A reply that names no listing, or only mentions one in passing (a clarifying question, "nothing found", advice
+    on next steps), has nothing to format and passes."""
+    if not ID_RE.search(reply) or not looks_like_recommendation(reply):
         return []
     lines = reply.splitlines()
     start = next((i for i, l in enumerate(lines) if START_MARK.match(l)), None)
@@ -488,6 +503,7 @@ def unopened(reply, opened):
 
 
 NOTE_HINT = "<your note: why it fits, and any tradeoffs, in a few words>"
+NOTE_MORE = "<add a few words on why it fits>"
 
 
 def suggested_rows(reply, limit=6):
@@ -500,8 +516,13 @@ def suggested_rows(reply, limit=6):
         line = next((l for l in reply.splitlines() if lid in ID_RE.findall(l) and "|" in l), "")
         money = re.search(r"\$\s?([\d,]{4,6})", line)
         mins = re.search(r"(\d{1,3})\s*min", line)
+        note = notes.get(lid)
+        if not note:
+            note = NOTE_HINT
+        elif not is_wordy(note):  # e.g. a 3-word quote: the gate would reject it, so it must not be handed back as "ready"
+            note = f"{note} {NOTE_MORE}"
         rows.append(" | ".join([lid, f"${money_to_int(money.group(1)):,}" if money else "$<total monthly cost>",
-                                f"{mins.group(1)} min" if mins else "<N> min", notes.get(lid) or NOTE_HINT]))
+                                f"{mins.group(1)} min" if mins else "<N> min", note]))
     return rows
 
 
@@ -520,8 +541,9 @@ def format_feedback(problems, not_opened=(), rows=()):
     out += ("Then send your reply again, with the same text as before, but end it with a block in exactly this shape: "
             "the word SHORTLIST alone on a line, one row per apartment, then END SHORTLIST alone on a line.\n\n"
             "Here are your own rows, already in the right shape. "
-            + ("Send them as they are, changing a row only if a page you just opened contradicts it:\n\n" if not_opened
-               else "Send them as they are:\n\n"))
+            + ("Send them as they are, changing a row only if a page you just opened contradicts it. Replace any <...> "
+               "part with real words:\n\n" if not_opened
+               else "Send them as they are. Replace any <...> part with real words:\n\n"))
     return out + "SHORTLIST\n" + "\n".join(rows or [ROW_TEMPLATE]) + "\nEND SHORTLIST"
 
 
@@ -741,7 +763,10 @@ class Controls:
         return reply
 
     def reply_problems(self, reply):
-        """(format problems, recommended listings the agent never opened) for one reply."""
+        """(format problems, recommended listings the agent never opened) for one reply. A reply that is not
+        recommending anything (see looks_like_recommendation) has neither."""
+        if not looks_like_recommendation(reply):
+            return [], []
         not_opened = unopened(reply, opened_ids(self.out)) if self.cfg.get("require_show", True) else []
         return format_problems(reply), not_opened[: self.cfg.get("max_checks_per_round", 8)]
 
