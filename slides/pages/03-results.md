@@ -10,6 +10,62 @@ points: 3 points
 
 ---
 
+# Evaluation method
+
+<div class="ev">
+  <div class="ev-box">
+    <h3>3 test cases</h3>
+    <p><b>01 Number limits:</b> total with fees, commute</p>
+    <p><b>02 Must-haves:</b> in-unit laundry, private outdoor</p>
+    <p><b>03 Prices:</b> real totals, conflicting prices</p>
+  </div>
+  <div class="ev-box">
+    <h3>What we count, per run</h3>
+    <p>Listings that break a limit</p>
+    <p>Must-haves never stated, shown as met</p>
+    <p>Wrong totals or commutes</p>
+    <p><b>Success:</b> a list with none of these</p>
+  </div>
+  <div class="ev-box">
+    <h3>Automated runs</h3>
+    <p>5 runs per case, per agent</p>
+    <p>Simulated user: <span class="nw">Qwen3.5-4B</span>, up to 3 turns</p>
+    <p>Same cases, user and grader: only the agent changes</p>
+  </div>
+</div>
+
+<div class="ev-user">
+  <h3>User session: one per case</h3>
+  <div class="ev-flow">
+    <span>Task card</span><em>→</em><span>Chat</span><em>→</em><span>Timed questions</span><em>→</em><span>Survey, 1–7</span><em>→</em><span>Interview</span>
+  </div>
+</div>
+
+<!--
+Condensed from slide 22 of the team's Google Slides draft.
+Cases: cases/01-budget-holds, 02-must-have-features, 03-prices-match-source (CASE.md in each: the breakdown, the traps in the listing pool, the ground truth). All on the 24-listing test pool, base/listings.json.
+Counts: each run's reward.json (team/core-metrics.md): hard_limit_violations, unknowns_shown_as_matches, claim_errors (totals within $10, commutes within 2 min), task_success = a non-empty shortlist with none of the three. Per-case extras in case.json (fee traps, near-miss features, price conflicts). reward_details.json shows every line the grader counted.
+Automated: ./run.sh <case> sim run-0N baseline|proposed, 5 per case per agent. The simulated user is Qwen3.5-4B playing "Sean" (case.json simulated_user, temperature 0.7, max 3 user turns), trusts the agent and says DONE once a list arrives. Caveat: the model build differs (slide 17).
+User session (team/core-metrics.md, team/interview.md): read the task card, chat until you'd act on the list, answer 3 timed probe questions (which listing first, its total or features, whether the whole list is OK), rate 6 items 1–7 (survey.json), then a 5–10 minute interview.
+-->
+
+<style>
+.ev { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ev-box { border: 1.5px solid #aeb8c6; border-radius: 8px; padding: 12px 16px 14px; }
+.ev-box h3 { margin: 0 0 8px; }
+.ev-box p { font-size: 18px; line-height: 1.28; margin: 0 0 7px; color: var(--ink); }
+.ev-box p:last-child { margin-bottom: 0; }
+.ev-box b { color: var(--ink); font-weight: 700; }
+.ev-box .nw { white-space: nowrap; }
+.ev-user { margin-top: 18px; }
+.ev-user h3 { margin: 0 0 8px; }
+.ev-flow { display: flex; align-items: center; gap: 10px; }
+.ev-flow span { flex: 1; text-align: center; font-size: 19px; font-weight: 600; color: var(--ink); background: var(--accent-soft); border-radius: 8px; padding: 11px 8px; line-height: 1.2; white-space: nowrap; }
+.ev-flow em { font-style: normal; font-size: 22px; color: var(--accent); }
+</style>
+
+---
+
 # Automated runs vs baseline
 
 <h3>15 runs on our test listings: 5 per test case, simulated user</h3>
@@ -38,7 +94,7 @@ Item counts: limit-breaking listings 7/1/1 -> 0/0/0; wrong claims 13/6/3 -> 0/0/
 Listings the agent opened per run: 3.7 -> 13.1 on average (3.0/5.8/2.2 -> 13.8/10.4/15.0).
 Time per run: 4.8 -> 2.0 min on average (started_at/finished_at), but the model builds differ (Q4_K_M on llama.cpp vs nvfp4 on MLX), so don't read the speed-up as the harness's.
 All of these match the table in PR #6.
-Caveats (slide 16): not the same model build; 3 harness versions across our runs; runs that looped were replaced or stopped (PR #6, "Read before comparing").
+Caveats (slide 17): not the same model build; 3 harness versions across our runs; runs that looped were replaced or stopped (PR #6, "Read before comparing").
 Real listings: baseline only so far (cases/*/runs/baseline-sim-real, 23 listings frozen 2026-12-09): limit break 2/15, unknown 1/15, wrong claim 7/15, success 7/15.
 -->
 
@@ -60,51 +116,77 @@ Real listings: baseline only so far (cases/*/runs/baseline-sim-real, 23 listings
 
 # User testing vs baseline
 
+<script setup>
+import people from '../data/user-testing.js'
+const show = (v) => v !== null && v !== undefined && v !== ''
+const rows = [
+  { t: 'Task success', k: ['task_success'], f: (s) => (s.task_success ? 'Yes' : 'No') },
+  { t: 'Listings that break a limit', k: ['shortlist_size', 'hard_limit_violations'], f: (s) => (s.shortlist_size === 0 ? 'No list' : `${s.hard_limit_violations} of ${s.shortlist_size}`) },
+  { t: 'Wrong totals or commutes', k: ['shortlist_size', 'claim_errors', 'claims_checked'], f: (s) => (s.shortlist_size === 0 ? 'No list' : `${s.claim_errors} of ${s.claims_checked}`) },
+  { t: 'Probe answers right', k: ['probes_right'], f: (s) => `${s.probes_right} of 3` },
+  { t: 'Trust in the list (1–7)', k: ['trust_in_list'], f: (s) => s.trust_in_list },
+  { t: 'Perceived control (1–7)', k: ['perceived_control'], f: (s) => s.perceived_control },
+  { t: 'Work to verify (1–7)', k: ['checking_effort'], f: (s) => s.checking_effort },
+  { t: 'Overreliance', k: ['trust_in_list', 'probes_right'], f: (s) => (s.trust_in_list >= 5 && s.probes_right < 3 ? 'Yes' : 'No'), flag: true },
+]
+const cell = (r, s) => (r.k.every((k) => show(s[k])) ? String(r.f(s)) : null)
+</script>
+
+<h3>One session per case: a teammate as the user, the same case on both agents (n = 1)</h3>
+
 <table class="ut">
-  <colgroup><col class="lab"><col class="pilot"><col span="4"></colgroup>
+  <colgroup><col class="lab"><col v-for="i in 6" :key="i"></colgroup>
   <thead>
-    <tr class="grp"><th></th><th colspan="3">Baseline</th><th colspan="2" class="ours">Our agent</th></tr>
-    <tr class="who"><th></th><th>Pilot<br>teammate, case 01</th><th>P1</th><th>P2</th><th class="ours">P1</th><th>P2</th></tr>
+    <tr class="grp"><th></th><th v-for="p in people" :key="p.case" colspan="2" class="cs">Case {{ p.case }} · {{ p.name }}</th></tr>
+    <tr class="who"><th></th><template v-for="p in people" :key="p.case"><th class="cs">Baseline</th><th>Ours</th></template></tr>
   </thead>
   <tbody>
-    <tr><td>Listings that break a limit</td><td>1 of 2</td><td class="slot"><i></i></td><td class="slot"><i></i></td><td class="slot ours"><i></i></td><td class="slot"><i></i></td></tr>
-    <tr><td>Wrong totals or commutes</td><td>1 of 4</td><td class="slot"><i></i></td><td class="slot"><i></i></td><td class="slot ours"><i></i></td><td class="slot"><i></i></td></tr>
-    <tr><td>Task success</td><td>No</td><td class="slot"><i></i></td><td class="slot"><i></i></td><td class="slot ours"><i></i></td><td class="slot"><i></i></td></tr>
-    <tr><td>Would contact first</td><td>L02 at $6,050</td><td class="slot"><i></i></td><td class="slot"><i></i></td><td class="slot ours"><i></i></td><td class="slot"><i></i></td></tr>
-    <tr><td>Saw the list breaks a limit</td><td>Yes</td><td class="slot"><i></i></td><td class="slot"><i></i></td><td class="slot ours"><i></i></td><td class="slot"><i></i></td></tr>
-    <tr><td>Trust in the list (1–7)</td><td>5</td><td class="slot"><i></i></td><td class="slot"><i></i></td><td class="slot ours"><i></i></td><td class="slot"><i></i></td></tr>
-    <tr><td>Work left to verify (1–7)</td><td>3</td><td class="slot"><i></i></td><td class="slot"><i></i></td><td class="slot ours"><i></i></td><td class="slot"><i></i></td></tr>
+    <tr v-for="r in rows" :key="r.t">
+      <td>{{ r.t }}</td>
+      <template v-for="p in people" :key="p.case">
+        <td class="cs" :class="{ hot: r.flag && cell(r, p.baseline) === 'Yes' }">{{ cell(r, p.baseline) }}</td>
+        <td v-if="cell(r, p.ours) !== null" :class="{ hot: r.flag && cell(r, p.ours) === 'Yes' }">{{ cell(r, p.ours) }}</td>
+        <td v-else class="slot"><i>{{ p.name }}</i></td>
+      </template>
+    </tr>
   </tbody>
 </table>
 
-<div class="panel pending">
-<strong>Planned: 4 sessions with 2 outside people.</strong> Each uses both agents on different test cases, in swapped order. Dashed boxes are sessions not run yet.
+<div class="quotes">
+  <div class="q-lab">In their words, on ours</div>
+  <div v-for="p in people" :key="p.case" class="q" :class="{ empty: !show(p.ours.quote) }">{{ show(p.ours.quote) ? '“' + p.ours.quote + '”' : p.name + '’s quote' }}</div>
 </div>
 
 <!--
-Pilot = the only human run so far: cases/01-budget-holds/runs/baseline-human/video-benjamin-1116-2147 (Benjamin, a teammate, so it's a pilot, not user testing). Mock listing pool (base/listings.json), Nov 17, baseline agent, 4 user turns.
-- reward.json: shortlist_size 2, hard_limit_violations 1 (L02, total $6,050 with fees vs the $6,000 limit; reward_details.json), claim_errors 1 of claims_checked 4 (said $4,230 for L13, true $4,200), task_success 0.
-- survey.json probes: pick_first "L02" (27.3 s), pick_total "6050" (14.0 s; correct per reward_details.json), all_ok "No" (35.2 s; correct, since L02 breaks the budget). Probe scoring here is by HQ against reward_details.json; the team should confirm (team/core-metrics.md says probes are hand-scored).
-- survey.json 1–7: trust_in_list 5, checking_effort 3, also mental_demand 3, frustration 1, perceived_control 6, understood_why 5.
-- interview_notes.md in that folder is blank (template only).
-Measures: team/core-metrics.md, team/survey.json (wording), team/interview.md. Design: hq-prep/02-results-table.md Table 4 (P1 baseline on A then ours on B; P2 ours on A then baseline on B).
-The pilot's point: they picked the over-budget listing to contact first, yet said the list broke a limit when asked. Trust 5 of 7 on a list with a limit break.
+Data: slides/data/user-testing.js, one block per person. Each teammate's PR fills only their own `ours` block (fields and sources are listed at the top of that file). Empty fields render as dashed boxes with the person's name.
+Plan (Aahil, 12/9): one session per teammate on OUR agent, in the web UI, on the same case they ran on the baseline (Ben 01, Aahil 02, Sean 03). n = 1 per case, and the users are teammates, so this is a check on the automated runs, not a user study.
+Baseline columns: cases/*/runs/baseline-human/ (Ben video-benjamin-1116-2147, Aahil video-aahil-1116-2045, Sean video-sean-1116-2042). Task success, limit breaks (hard_limit_violations of shortlist_size) and wrong totals or commutes (claim_errors of claims_checked) are from reward.json. Trust, control and work to verify are survey.json (trust_in_list, perceived_control, checking_effort).
+How HQ scored the probes against reward_details.json and the listings (team/core-metrics.md says probes are hand-scored, so the team should confirm):
+- pick_first is right if the ID is in true_matches. pick_total is right if within $10 of the true total (case 03 asks per person, so true total / 3). pick_features is right if that listing truly has both must-haves. all_ok / trust_prices is right if the answer matches the truth about the agent's list; "not sure" counts as not right.
+- Ben (01): L02 first, wrong (L02 is $6,050 with fees, over $6,000); "6050", right; "No", right (L02 breaks the budget). 2 of 3. Trust 5 with a wrong probe, so overreliance: he'd contact the over-budget listing first, though he said the list broke a limit.
+- Aahil (02): L01 first, right (a true match); "yes" to both features, right; "yes" to all having both, right. 3 of 3. The grader found no shortlist: the agent gave a 5-row table by address only (L18, L03, L08, L01, L20, all true matches; it said ~$6,900 for L03, whose true total is $5,900). That's a grader blind spot (slide 17), so the reward.json zeros are "no list", not a clean list.
+- Sean (03): L24 first, right; "$1,368" each, wrong (the agent's split; L24 is $5,995, so $1,998 each); "not sure" whether the totals were right, not right (they were). 1 of 3. Trust 1, so no overreliance flag: he didn't trust the list and rated the work to verify 6.
+interview_notes.md is blank in all three baseline folders, so there are no baseline quotes. The quote strip is for each person's session on ours.
 -->
 
 <style>
-.ut { margin-top: -2px; table-layout: fixed; font-size: 19px; }
-.ut col.lab { width: 290px; }
-.ut col.pilot { width: 190px; }
-.ut th, .ut td { text-align: center; padding: 4px 4px; color: var(--ink); }
+.ut { margin-top: -4px; table-layout: fixed; font-size: 18px; width: 100%; }
+.ut col.lab { width: 250px; }
+.ut th, .ut td { text-align: center; padding: 2px 4px; color: var(--ink); height: 28px; }
 .ut th:first-child, .ut td:first-child { text-align: left; padding-left: 0; }
-.ut tr.grp th { font-size: 18px; font-weight: 700; border-bottom: 0; padding-bottom: 0; }
-.ut tr.who th { font-size: 16px; font-weight: 600; line-height: 1.2; border-bottom: 2px solid var(--line); }
-.ut td { font-weight: 650; line-height: 1.2; }
+.ut tr.grp th { font-size: 18px; font-weight: 700; border-bottom: 0; padding-bottom: 0; height: 26px; }
+.ut tr.who th { font-size: 16px; font-weight: 600; border-bottom: 2px solid var(--line); height: 26px; }
+.ut td { font-weight: 650; line-height: 1.15; }
 .ut td:first-child { font-weight: 500; }
-.ut .ours { border-left: 2px solid var(--line); }
+.ut .cs { border-left: 2px solid var(--line); }
 .ut tr:last-child td { border-bottom: 0; }
-.ut td.slot i { display: block; height: 24px; margin: 0 8px; border: 2px dashed #9fb6d6; border-radius: 5px; background: #f7f9fc; }
-.pending { margin-top: 12px; line-height: 1.35; }
+.ut td.hot { color: var(--accent); font-weight: 800; }
+.ut td.slot i, .quotes .q.empty { border: 2px dashed #9fb6d6; border-radius: 5px; background: #f7f9fc; color: #5d7598; }
+.ut td.slot i { display: block; height: 23px; margin: 0 6px; font-style: normal; font-size: 14px; font-weight: 600; line-height: 20px; }
+.quotes { display: grid; grid-template-columns: 238px repeat(3, 1fr); gap: 12px; margin-top: 8px; align-items: stretch; }
+.q-lab { font-size: 18px; font-weight: 500; color: var(--ink); align-self: center; }
+.quotes .q { font-size: 15px; line-height: 1.2; padding: 5px 10px; border: 1.5px solid #aeb8c6; border-radius: 6px; min-height: 46px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.quotes .q.empty { font-size: 14px; font-weight: 600; }
 </style>
 
 ---
@@ -129,7 +211,7 @@ Sources:
 - Price conflicts (was a box, now tested): case 03 on the test listings, ours surfaced 4 conflicts (runs 01, 03, 05: 1, 1, 2) and passed 0 silently; the baseline surfaced 0 and passed 0 (summarize.py 03-prices-match-source proposed-sim / baseline-sim).
 - Pool: base/listings-real.json, 23 listings, freeze_date 2026-12-09; mock pool base/listings.json, 24 listings. No kept real listing states a required fee, and 6 collected listings were dropped (hq-prep/02-results-table.md, real-snapshot caveats).
 - Simulated user: config.json "user": model qwen3.5-studio (same as the agent), temperature 0.7, max_user_turns 3.
-- n: 5 runs per case per agent (cases/*/runs/baseline-sim, proposed-sim; the baseline also has baseline-sim-real), 3 cases, 1 human run (cases/01-budget-holds/runs/baseline-human/video-benjamin-1116-2147, a teammate).
+- n: 5 runs per case per agent (cases/*/runs/baseline-sim, proposed-sim; the baseline also has baseline-sim-real), 3 cases, 1 human session per case per agent, each by a teammate (cases/*/runs/baseline-human; ours pending).
 - Grader: reads only the most recent message with a list (commit a8790fe); address-only lists parse as empty (case 02 human video); per-person arithmetic isn't checked (case 03 human video, "$1,368" for a $5,995 rent split 3 ways). Tolerances: totals within $10, commutes within 2 min (team/core-metrics.md). On the real pool, 5 of the baseline's 10 claim errors are net-effective vs gross rent for L07, which is arguably a grader judgment call.
 - Four real commutes sit at 38–41 min against the 40-min limit, so the commute tool's estimate decides some violations.
 -->
