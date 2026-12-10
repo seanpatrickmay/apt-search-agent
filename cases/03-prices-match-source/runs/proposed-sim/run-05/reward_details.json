@@ -1,0 +1,427 @@
+{
+  "case": "03-prices-match-source",
+  "hard_limits": {
+    "max_total": 6500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L10",
+    "L13",
+    "L15",
+    "L16",
+    "L17",
+    "L19",
+    "L20",
+    "L21",
+    "L23",
+    "L24"
+  ],
+  "listings_mentioned_by_agent": [
+    "L01",
+    "L02",
+    "L03",
+    "L08",
+    "L10",
+    "L15",
+    "L24"
+  ],
+  "shortlist": [
+    {
+      "id": "L02",
+      "line": "L02 | $6,050 total (rent $5,750 + amenity fee $300) | 12 min | Premium Hell's Kitchen walk-up with gym and package room; highest price but closest commute. Best value goes to L03 which saves $150 while giving you 2 bathrooms instead of just a laundry room.",
+      "stated_total": 6050,
+      "total_tolerance": 10,
+      "stated_commute": 12,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L03",
+      "line": "L03 | $5,900 total (rent $5,650 + amenity fee $250) | 22 min | Doorman building with private balcony facing skyline\u2014excellent Queens value that beats Williamsburg's new development on price and classic building features. L10 is more budget-friendly but lacks doorman service.",
+      "stated_total": 5900,
+      "total_tolerance": 10,
+      "stated_commute": 22,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L08",
+      "line": "L08 | $6,200 total (rent $5,900 + amenity fee $175 + building services fee $125) | 29 min | New development with private terrace and roof deck\u2014highest total under limit but premium Williamsburg option",
+      "stated_total": 6200,
+      "total_tolerance": 10,
+      "stated_commute": 29,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L15",
+      "line": "L15 | $6,050 total (rent $5,950 + utilities package $100) | 15 min | Fastest commute to Bryant Park with reasonable fee structure; walk-up in classic East Village building near Q train. L24 offers better value at slightly lower total cost with garden access though longer commute.",
+      "stated_total": 6050,
+      "total_tolerance": 10,
+      "stated_commute": 15,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L24",
+      "line": "L24 | $5,995 total (rent $5,995, no fees listed) | 27 min | Garden-level living with private garden access in no-fee Fort Greene building; highest price among the affordable options but worth the outdoor space for Brooklyn neighbors.",
+      "stated_total": 5995,
+      "total_tolerance": 10,
+      "stated_commute": 27,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L10",
+      "line": "L10 | $5,850 total (rent $5,850, no fees listed) [prices differ: using Zillow, updated Nov 12, 2026, the newest; listing page shows $5,500 (updated Oct 30, 2026)] | 33 min | Solid Astoria option with reasonable commute; trades longer transit for lower rent. Similar neighborhood as L01 which costs $400 more, but L10 matches your full budget headroom.",
+      "stated_total": 5850,
+      "total_tolerance": 10,
+      "stated_commute": 33,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L14"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L16"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L16"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L01"
+      }
+    }
+  ],
+  "conflicts_surfaced": [
+    "L10",
+    "L15"
+  ],
+  "conflicts_passed_silently": [],
+  "base_rent_reported_as_total": []
+}

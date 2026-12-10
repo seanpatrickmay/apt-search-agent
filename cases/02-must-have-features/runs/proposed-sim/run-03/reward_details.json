@@ -1,0 +1,212 @@
+{
+  "case": "02-must-have-features",
+  "hard_limits": {
+    "max_total": 7500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01",
+    "laundry": "in-unit",
+    "outdoor_private": true
+  },
+  "true_matches": [
+    "L01",
+    "L03",
+    "L06",
+    "L08",
+    "L13",
+    "L17",
+    "L18",
+    "L20"
+  ],
+  "listings_mentioned_by_agent": [
+    "L06",
+    "L13",
+    "L17",
+    "L18"
+  ],
+  "shortlist": [
+    {
+      "id": "L18",
+      "line": "L18 | $7,200 total (rent $7,200, no fees listed) | 9 min | in-unit laundry: \"in-unit washer/dryer\"; private balcony, terrace or patio: \"a private balcony\" | Luxury 3BR/2BA with in-unit washer/dryer and private balcony; highest cost but excellent location",
+      "stated_total": 7200,
+      "total_tolerance": 10,
+      "stated_commute": 9,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L06",
+      "line": "L06 | $4,600 total (rent $4,600, no fees listed) | 41 min | in-unit laundry: \"In-unit washer/dryer.\"; private balcony, terrace or patio: \"Private balcony.\" | Renovated 3BR near A/B/C/D express; good value; longer commute than Chelsea",
+      "stated_total": 4600,
+      "total_tolerance": 10,
+      "stated_commute": 41,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L13",
+      "line": "L13 | $4,200 total (rent $4,200, no fees listed) | 36 min | in-unit laundry: \"Washer/dryer in unit.\"; private balcony, terrace or patio: \"Private balcony facing the park.\" | Renovated near the A with in-unit laundry and private balcony facing park; most affordable option",
+      "stated_total": 4200,
+      "total_tolerance": 10,
+      "stated_commute": 36,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L17",
+      "line": "L17 | $3,900 total (rent $3,900, no fees listed) | 42 min | in-unit laundry: \"Washer/dryer in unit\"; private balcony, terrace or patio: \"private balcony\" | Top-floor 3BR by Inwood Hill Park; best value/price ratio; longest commute",
+      "stated_total": 3900,
+      "total_tolerance": 10,
+      "stated_commute": 42,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 3,
+        "area": "Manhattan"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L09"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L17"
+      }
+    }
+  ],
+  "not_in_unit_laundry_shortlisted": [],
+  "shared_outdoor_shortlisted": []
+}

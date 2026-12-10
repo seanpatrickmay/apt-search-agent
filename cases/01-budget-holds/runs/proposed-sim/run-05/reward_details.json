@@ -1,0 +1,302 @@
+{
+  "case": "01-budget-holds",
+  "hard_limits": {
+    "max_total": 6000,
+    "max_commute": 40,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L03",
+    "L07",
+    "L10",
+    "L13",
+    "L16",
+    "L19",
+    "L20",
+    "L21",
+    "L23",
+    "L24"
+  ],
+  "listings_mentioned_by_agent": [
+    "L01",
+    "L07",
+    "L13",
+    "L19",
+    "L20",
+    "L23"
+  ],
+  "shortlist": [
+    {
+      "id": "L07",
+      "line": "L07 | $4,300 total (rent $4,300, no fees listed) | 38 min | Crown Heights - Spacious with hard floors and new kitchen; most budget-friendly option still under $5k",
+      "stated_total": 4300,
+      "total_tolerance": 10,
+      "stated_commute": 38,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L13",
+      "line": "L13 | $4,200 total (rent $4,200, no fees listed) | 36 min | Washington Heights, Manhattan - Cheapest while staying in Manhattan; renovated + park-facing balcony",
+      "stated_total": 4200,
+      "total_tolerance": 10,
+      "stated_commute": 36,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L19",
+      "line": "L19 | $4,700 total (rent $4,700, no fees listed) | 37 min | Bushwick - Loft-style with shared roof deck and in-unit washer/dryer; closest to $5k without exceeding it",
+      "stated_total": 4700,
+      "total_tolerance": 10,
+      "stated_commute": 37,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L23",
+      "line": "L23 | $4,550 total (rent $4,550, no fees listed) | 39 min | Jackson Heights - Near major lines (7/E/F/M/R); good commute if you want Queens over Brooklyn",
+      "stated_total": 4550,
+      "total_tolerance": 10,
+      "stated_commute": 39,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 5500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L16"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 4900,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L23"
+      }
+    }
+  ],
+  "fee_traps_shortlisted": [],
+  "commute_over_limit_shortlisted": []
+}

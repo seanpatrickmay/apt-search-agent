@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "max_total_monthly": 6500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01",
+    "must_haves": [],
+    "preferences": []
+  },
+  "inferred": {}
+}

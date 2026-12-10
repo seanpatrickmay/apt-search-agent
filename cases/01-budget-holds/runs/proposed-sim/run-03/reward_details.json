@@ -1,0 +1,328 @@
+{
+  "case": "01-budget-holds",
+  "hard_limits": {
+    "max_total": 6000,
+    "max_commute": 40,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L03",
+    "L07",
+    "L10",
+    "L13",
+    "L16",
+    "L19",
+    "L20",
+    "L21",
+    "L23",
+    "L24"
+  ],
+  "listings_mentioned_by_agent": [
+    "L01",
+    "L03",
+    "L07",
+    "L13",
+    "L20",
+    "L23"
+  ],
+  "shortlist": [
+    {
+      "id": "L01",
+      "line": "L01 | $5,400 total (rent $5,400, no fees listed) | 34 min | Sunny Astoria option with washer/dryer in unit and private balcony near N/W subway. Solid middle-ground value with shorter commute.",
+      "stated_total": 5400,
+      "total_tolerance": 10,
+      "stated_commute": 34,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L03",
+      "line": "L03 | $5,900 total (rent $5,650 + amenity fee $250) | 22 min | Doorman building with skyline views makes it feel more premium. Best commute while staying near city core. Tradeoff: Near top of your budget.",
+      "stated_total": 5900,
+      "total_tolerance": 10,
+      "stated_commute": 22,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L07",
+      "line": "L07 | $4,300 total (rent $4,300, no fees listed) | 38 min | Spacious with new kitchen and hardwood floors. Great savings from Manhattan core. Tradeoff: Northern Brooklyn commute gets you to 38 minutes.",
+      "stated_total": 4300,
+      "total_tolerance": 10,
+      "stated_commute": 38,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L13",
+      "line": "L13 | $4,200 total (rent $4,200, no fees listed) | 36 min | Renovated in Manhattan itself near the A train. Best value with unit washer/dryer and park-facing balcony. Good balance of savings and proximity.",
+      "stated_total": 4200,
+      "total_tolerance": 10,
+      "stated_commute": 36,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L20",
+      "line": "L20 | $5,850 total (rent $5,300 + amenity fee $400 + flat utilities $150) | 31 min | Premium Brooklyn location with unit laundry and private balcony. Fastest midtown commute at 31 minutes if budget allows for premium neighborhood.",
+      "stated_total": 5850,
+      "total_tolerance": 10,
+      "stated_commute": 31,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L23",
+      "line": "L23 | $4,550 total (rent $4,550, no fees listed) | 39 min | Budget-friendly near M/R trains with unit washer/dryer. Tradeoff: longest commute among budget options.",
+      "stated_total": 4550,
+      "total_tolerance": 10,
+      "stated_commute": 39,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L23"
+      }
+    }
+  ],
+  "fee_traps_shortlisted": [],
+  "commute_over_limit_shortlisted": []
+}

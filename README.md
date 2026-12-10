@@ -19,6 +19,7 @@ The team's shared metrics, survey and interview are in `team/core-metrics.md`. E
 | Team core metrics (objective and subjective), survey and interview questions | [`team/core-metrics.md`](team/core-metrics.md), [`team/survey.json`](team/survey.json), [`team/interview.md`](team/interview.md) |
 | Who created and who tested each case, and the video links | [`team/core-metrics.md`](team/core-metrics.md), last table |
 | 5 baseline runs per case (simulated user) | `cases/<case>/runs/baseline-sim/run-01` … `run-05` |
+| 5 proposed-agent runs per case (simulated user) | `cases/<case>/runs/proposed-sim/run-01` … `run-05` |
 | Video runs (teammate reproducing the case) | `cases/<case>/runs/baseline-sim/video-*` and `cases/<case>/runs/baseline-human/video-*` |
 | Simulated-user persona and task for each case | `cases/<case>/case.json` |
 | Environment build | `Dockerfile`, `base/` |
