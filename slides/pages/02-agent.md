@@ -52,7 +52,7 @@ points: 2 points + demo 1 point
 <!--
 Breakdowns = the Problem slides (Dots search, Oct 2026) and the baseline runs: 4 of 5 case-01 runs opened no listing page at all.
 Code: base/harness/controls.py on the proposed-agent branch (PR #1); format gate and listings-show rule from Aahil's PR #2. Prompt: agents/proposed/system-prompt.md. Every switch is in agents/proposed/harness.json.
-If asked whether it's overfit: the checks read only what the agent reads (listings show / commute pages, the user's messages), never the pool, case files, answer key or grader (chmod 700 in the container). No listing IDs, addresses or case names in the prompt or checks. Same model and tools as the baseline.
+If asked whether it's overfit: the checks read only what the agent reads (listings show / commute pages, the user's messages), never the pool, case files, answer key or grader (chmod 700 in the container). No listing IDs, addresses or case names in the prompt or checks. Same model (Qwen3.5-4B) and tools as the baseline, but not the same build: the baseline ran Q4_K_M on llama.cpp, ours nvfp4 on MLX (see Limitations).
 -->
 
 <style>
@@ -126,7 +126,7 @@ If asked whether it's overfit: the checks read only what the agent reads (listin
 <!--
 This is Controls.turn() in base/harness/controls.py (proposed-agent branch); the numbers are agents/proposed/harness.json.
 The user's message goes to the criteria store first: the hard limits are re-extracted from every user message (a later message wins), and the agent gets them attached to the message.
-Format gate: if the reply's SHORTLIST block is malformed, or it recommends a listing it never opened with listings show, the agent is asked to fix it once (format_retries = 1). The user never sees the rejected draft.
+Format gate: if the reply's SHORTLIST block is malformed, or it recommends a listing it never opened with listings show, the agent is asked to fix it once (format_retries = 1), with a 90 s time limit on that retry (retry_timeout_s; on a timeout the turn carries on with the earlier reply). The gate only checks replies that recommend listings (looks_like_recommendation(), PR #5): a SHORTLIST line, a pipe row starting with a listing ID, or an ID with a $ amount or "N min" within three lines. Answers like "what's the next step?" are left alone. The user never sees the rejected draft.
 Shortlist gate: code re-opens each proposed listing and checks total (rent + required fees), commute, beds, move-in and must-haves. If fewer than 3 listings pass (min_matches), the pass/fail reasons go back to the agent to find more, up to 2 rounds (revise_rounds).
 Then code writes the shortlist rows and the near-miss list. The agent's own notes (why a place fits, tradeoffs) are kept; any dollar or minute figure in them that no source backs is dropped.
 Model vs code, if asked: the agent is the only part that searches and decides. The criteria extraction and the must-have judge use the same base model with structured output (the judge's quote must appear on the page word for word); every limit comparison and all the math is code.

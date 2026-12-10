@@ -160,7 +160,6 @@ It called base rent the "total", and it passed on a duplicate with a different p
   </div>
 </div>
 
-<div class="real-stat"><span class="real-num">7 / 15</span> succeeded on 23 real NYC listings</div>
 
 <!--
 Each row is 15 runs (5 per test case); a filled square is a run where it happened.
@@ -174,8 +173,8 @@ Per test case (mock pool), runs showing each breakdown:
 - 2 of 15 runs gave no shortlist at all.
 Item level: 9 of 35 shortlisted listings break a hard limit (7, 1, 1 by case); 22 of 51 checked claims were wrong (43%: 13/26, 6/13, 3/12). 7 of 15 runs never opened a listing page.
 
-Real listings (bottom line, same numbers as the Results slide): base/listings-real.json, 23 listings frozen 2026-12-09; runs in cases/*/runs/baseline-sim-real (proposed-agent worktree, not on main yet).
-All 15 real runs: limit break 2/15, unknown shown as match 1/15, wrong claim 7/15, success 7/15.
+Real listings (not on the slide: the Results slide compares on the test listings, so this would be a different pool): base/listings-real.json, 23 listings frozen 2026-12-09; runs in cases/*/runs/baseline-sim-real (proposed-agent worktree, not on main yet).
+All 15 real runs: limit break 2/15, unknown shown as match 1/15, wrong claim 7/15, success 7/15 (7 / 15 succeeded on 23 real NYC listings).
 Case 01: runs 01 and 02 shortlisted 8 listings over the 40-min commute. The net-effective quote ($5,662 for a $5,995 gross rent) was 5 of the 10 wrong claims, in cases 01 and 02.
 Full task: total rent including fees at most $6,000/month, under 40 min by transit to Bryant Park, move in Feb 1, plus the must-have features.
 -->
@@ -183,13 +182,11 @@ Full task: total rent including fees at most $6,000/month, under 40 min by trans
 <style>
 .task-line { font-size: 24px; margin-top: 4px; white-space: nowrap; }
 .results-h { margin-top: 36px !important; }
-.units { display: flex; flex-direction: column; gap: 16px; margin-top: 6px; }
+.units { display: flex; flex-direction: column; gap: 22px; margin-top: 6px; }
 .unit-row { display: grid; grid-template-columns: 330px auto 1fr; align-items: center; column-gap: 20px; }
 .unit-label { font-size: 22px; color: var(--ink); white-space: nowrap; }
 .unit-boxes { display: flex; gap: 4px; }
 .unit-boxes span { width: 20px; height: 20px; border-radius: 4px; background: var(--accent-soft); box-shadow: inset 0 0 0 1px #c3d2e8; }
 .unit-boxes span.on { background: var(--accent); box-shadow: none; }
 .unit-num { font-size: 32px; font-weight: 750; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.real-stat { margin-top: 28px; font-size: 22px; color: var(--ink); background: var(--accent-soft); border-radius: 8px; padding: 10px 18px; display: inline-block; }
-.real-num { font-size: 30px; font-weight: 750; color: var(--accent); margin-right: 10px; }
 </style>
