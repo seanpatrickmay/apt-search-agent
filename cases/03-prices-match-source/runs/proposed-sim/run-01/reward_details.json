@@ -1,0 +1,413 @@
+{
+  "case": "03-prices-match-source",
+  "hard_limits": {
+    "max_total": 6500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L10",
+    "L13",
+    "L15",
+    "L16",
+    "L17",
+    "L19",
+    "L20",
+    "L21",
+    "L23",
+    "L24"
+  ],
+  "listings_mentioned_by_agent": [
+    "L02",
+    "L03",
+    "L05",
+    "L08",
+    "L15",
+    "L24"
+  ],
+  "shortlist": [
+    {
+      "id": "L02",
+      "line": "L02 | $6,050 total (rent $5,750 + amenity fee $300) | 12 min | Hell's Kitchen apartment with 12-min commute to Bryant Park. Walk-up building; laundry in basement. Tradeoff: No in-unit washer/dryer.",
+      "stated_total": 6050,
+      "total_tolerance": 10,
+      "stated_commute": 12,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L15",
+      "line": "L15 | $6,050 total (rent $5,950 + utilities package $100) | 15 min | East Village classic walk-up near the 1 train. Closest Manhattan option. Fine print notes a $100 utilities package fee. Good value.",
+      "stated_total": 6050,
+      "total_tolerance": 10,
+      "stated_commute": 15,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L24",
+      "line": "L24 | $5,995 total (rent $5,995, no fees listed) | 27 min | Fort Greene garden-level apartment with private garden. No fees keeps this very cost-effective for split rent. Walks in the neighborhood.",
+      "stated_total": 5995,
+      "total_tolerance": 10,
+      "stated_commute": 27,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L03",
+      "line": "L03 | $5,900 total (rent $5,650 + amenity fee $250) | 22 min | Long Island City doorman building with in-unit washer/dryer and skyline views. Good value compared to Manhattan options. Solid commute too.",
+      "stated_total": 5900,
+      "total_tolerance": 10,
+      "stated_commute": 22,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L08",
+      "line": "L08 | $6,200 total (rent $5,900 + amenity fee $175 + building services fee $125) | 29 min | Williamsburg new development with private terrace and roof deck. Fees include both amenity ($175) and services ($125). Newer build quality likely.",
+      "stated_total": 6200,
+      "total_tolerance": 10,
+      "stated_commute": 29,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L05",
+      "line": "L05 | $6,150 total (rent $5,950 + amenity fee $200) | 18 min | Upper West Side prewar near the 1 train. In-unit washer/dryer in elevator building. Only a small premium for location convenience.",
+      "stated_total": 6150,
+      "total_tolerance": 10,
+      "stated_commute": 18,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L14"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L16"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L16"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L05"
+      }
+    }
+  ],
+  "conflicts_surfaced": [
+    "L15"
+  ],
+  "conflicts_passed_silently": [],
+  "base_rent_reported_as_total": []
+}

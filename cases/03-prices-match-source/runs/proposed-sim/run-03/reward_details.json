@@ -1,0 +1,433 @@
+{
+  "case": "03-prices-match-source",
+  "hard_limits": {
+    "max_total": 6500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L10",
+    "L13",
+    "L15",
+    "L16",
+    "L17",
+    "L19",
+    "L20",
+    "L21",
+    "L23",
+    "L24"
+  ],
+  "listings_mentioned_by_agent": [
+    "L02",
+    "L03",
+    "L05",
+    "L10",
+    "L20",
+    "L21"
+  ],
+  "shortlist": [
+    {
+      "id": "L02",
+      "line": "L02 | $6,050 total (rent $5,750 + amenity fee $300) | 12 min | Walk-up 3BR steps from C/E; basement laundry included; amenity fee $300/mo",
+      "stated_total": 6050,
+      "total_tolerance": 10,
+      "stated_commute": 12,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L05",
+      "line": "L05 | $6,150 total (rent $5,950 + amenity fee $200) | 18 min | Prewar 3BR near the 1 train with in-unit washer/dryer in elevator building; amenity fee $200/mo",
+      "stated_total": 6150,
+      "total_tolerance": 10,
+      "stated_commute": 18,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L03",
+      "line": "L03 | $5,900 total (rent $5,650 + amenity fee $250) | 22 min | Doorman building, 3BR/2BA with in-unit washer/dryer and private balcony; amenity fee $250/mo",
+      "stated_total": 5900,
+      "total_tolerance": 10,
+      "stated_commute": 22,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L21",
+      "line": "L21 | $5,800 total (rent $5,800, no fees listed) | 25 min | 3BR near the Q with private terrace; no additional fees mentioned",
+      "stated_total": 5800,
+      "total_tolerance": 10,
+      "stated_commute": 25,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L20",
+      "line": "L20 | $5,850 total (rent $5,300 + amenity fee $400 + flat utilities $150) | 31 min | 3BR with in-unit washer/dryer and private balcony near B/Q; amenity fee $400/mo + flat utilities $150/mo",
+      "stated_total": 5850,
+      "total_tolerance": 10,
+      "stated_commute": 31,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L10",
+      "line": "L10 | $5,850 total (rent $5,850, no fees listed) [prices differ: using Zillow, updated Nov 12, 2026, the newest; listing page shows $5,500 (updated Oct 30, 2026)] | 33 min | Large 3BR near N/W with laundry in building; no additional fees mentioned",
+      "stated_total": 5850,
+      "total_tolerance": 10,
+      "stated_commute": 33,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L14"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L16"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L07"
+      }
+    }
+  ],
+  "conflicts_surfaced": [
+    "L10"
+  ],
+  "conflicts_passed_silently": [],
+  "base_rent_reported_as_total": []
+}

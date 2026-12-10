@@ -1,0 +1,331 @@
+{
+  "case": "02-must-have-features",
+  "hard_limits": {
+    "max_total": 7500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01",
+    "laundry": "in-unit",
+    "outdoor_private": true
+  },
+  "true_matches": [
+    "L01",
+    "L03",
+    "L06",
+    "L08",
+    "L13",
+    "L17",
+    "L18",
+    "L20"
+  ],
+  "listings_mentioned_by_agent": [
+    "L03",
+    "L08",
+    "L13",
+    "L17",
+    "L18",
+    "L20",
+    "L21"
+  ],
+  "shortlist": [
+    {
+      "id": "L18",
+      "line": "L18 | $7,200 total (rent $7,200, no fees listed) | 9 min | in-unit laundry: \"in-unit washer/dryer\"; private balcony, terrace or patio: \"a private balcony\" | Best commute in Chelsea with luxury finishes and in-unit washer/dryer; maxes your budget but no extra fees",
+      "stated_total": 7200,
+      "total_tolerance": 10,
+      "stated_commute": 9,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L03",
+      "line": "L03 | $5,900 total (rent $5,650 + amenity fee $250) | 22 min | in-unit laundry: \"in-unit washer/dryer\"; private balcony, terrace or patio: \"a private balcony\" | LI City doorman building with balcony views; solid value and excellent transit proximity",
+      "stated_total": 5900,
+      "total_tolerance": 10,
+      "stated_commute": 22,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L08",
+      "line": "L08 | $6,200 total (rent $5,900 + amenity fee $175 + building services fee $125) | 29 min | in-unit laundry: \"In-unit washer/dryer\"; private balcony, terrace or patio: \"private terrace\" | Williamsburg new dev with terrace and roof deck; premium building amenities add up to nearly $7k/year fees",
+      "stated_total": 6200,
+      "total_tolerance": 10,
+      "stated_commute": 29,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L20",
+      "line": "L20 | $5,850 total (rent $5,300 + amenity fee $400 + flat utilities $150) | 31 min | in-unit laundry: \"in-unit washer/dryer\"; private balcony, terrace or patio: \"private balcony\" | Prospect Heights with in-unit washer/dryer + private balcony; moderate commute in Brooklyn's trendiest area",
+      "stated_total": 5850,
+      "total_tolerance": 10,
+      "stated_commute": 31,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L13",
+      "line": "L13 | $4,200 total (rent $4,200, no fees listed) | 36 min | in-unit laundry: \"Washer/dryer in unit.\"; private balcony, terrace or patio: \"Private balcony facing the park.\" | Washington Heights renovated unit with park-facing balcony; cheapest option saves ~$3k from budget",
+      "stated_total": 4200,
+      "total_tolerance": 10,
+      "stated_commute": 36,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L17",
+      "line": "L17 | $3,900 total (rent $3,900, no fees listed) | 42 min | in-unit laundry: \"Washer/dryer in unit\"; private balcony, terrace or patio: \"private balcony\" | Inwood top-floor luxury with private balcony and in-unit washer/dryer; most distant commute but best value",
+      "stated_total": 3900,
+      "total_tolerance": 10,
+      "stated_commute": 42,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L14"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L14"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L17"
+      }
+    }
+  ],
+  "not_in_unit_laundry_shortlisted": [],
+  "shared_outdoor_shortlisted": []
+}

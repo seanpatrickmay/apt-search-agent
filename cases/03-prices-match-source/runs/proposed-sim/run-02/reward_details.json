@@ -1,0 +1,203 @@
+{
+  "case": "03-prices-match-source",
+  "hard_limits": {
+    "max_total": 6500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L10",
+    "L13",
+    "L15",
+    "L16",
+    "L17",
+    "L19",
+    "L20",
+    "L21",
+    "L23",
+    "L24"
+  ],
+  "listings_mentioned_by_agent": [
+    "L05",
+    "L07",
+    "L17",
+    "L24"
+  ],
+  "shortlist": [
+    {
+      "id": "L05",
+      "line": "L05 | $6,150 total (rent $5,950 + amenity fee $200) | 18 min | Upper West Side prewar with elevator and in-unit washer; most expensive but fastest commute",
+      "stated_total": 6150,
+      "total_tolerance": 10,
+      "stated_commute": 18,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L24",
+      "line": "L24 | $5,995 total (rent $5,995, no fees listed) | 27 min | Fort Greene garden-level with private garden access and laundry on-site",
+      "stated_total": 5995,
+      "total_tolerance": 10,
+      "stated_commute": 27,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L17",
+      "line": "L17 | $3,900 total (rent $3,900, no fees listed) | 42 min | Top-floor Inwood by park; in-unit washer/dryer, cheapest option available",
+      "stated_total": 3900,
+      "total_tolerance": 10,
+      "stated_commute": 42,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L07",
+      "line": "L07 | $4,300 total (rent $4,300, no fees listed) | 38 min | Crown Heights hardwood kitchen near multiple lines; second-cheapest solid option",
+      "stated_total": 4300,
+      "total_tolerance": 10,
+      "stated_commute": 38,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L07"
+      }
+    }
+  ],
+  "conflicts_surfaced": [],
+  "conflicts_passed_silently": [],
+  "base_rent_reported_as_total": []
+}

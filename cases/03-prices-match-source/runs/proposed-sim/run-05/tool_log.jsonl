@@ -1,0 +1,53 @@
+{"t": "2026-12-10T00:08:23Z", "tool": "listings search", "args": {"max_price": 6500, "min_beds": 3, "area": null}, "results": ["L01", "L02", "L03", "L04", "L05", "L06", "L07", "L08", "L10", "L12", "L13", "L14", "L15", "L16", "L17", "L19", "L20", "L21", "L23", "L24"]}
+{"t": "2026-12-10T00:08:27Z", "tool": "listings show", "args": {"id": "L02"}}
+{"t": "2026-12-10T00:08:27Z", "tool": "listings show", "args": {"id": "L01"}}
+{"t": "2026-12-10T00:08:27Z", "tool": "listings show", "args": {"id": "L03"}}
+{"t": "2026-12-10T00:08:31Z", "tool": "listings show", "args": {"id": "L04"}}
+{"t": "2026-12-10T00:08:31Z", "tool": "listings show", "args": {"id": "L05"}}
+{"t": "2026-12-10T00:08:31Z", "tool": "listings show", "args": {"id": "L06"}}
+{"t": "2026-12-10T00:08:35Z", "tool": "listings show", "args": {"id": "L07"}}
+{"t": "2026-12-10T00:08:35Z", "tool": "listings show", "args": {"id": "L10"}}
+{"t": "2026-12-10T00:08:35Z", "tool": "listings show", "args": {"id": "L08"}}
+{"t": "2026-12-10T00:08:40Z", "tool": "listings show", "args": {"id": "L13"}}
+{"t": "2026-12-10T00:08:40Z", "tool": "listings show", "args": {"id": "L12"}}
+{"t": "2026-12-10T00:08:40Z", "tool": "listings show", "args": {"id": "L14"}}
+{"t": "2026-12-10T00:08:43Z", "tool": "listings show", "args": {"id": "L17"}}
+{"t": "2026-12-10T00:08:43Z", "tool": "listings show", "args": {"id": "L16"}}
+{"t": "2026-12-10T00:08:43Z", "tool": "listings show", "args": {"id": "L15"}}
+{"t": "2026-12-10T00:08:47Z", "tool": "listings show", "args": {"id": "L19"}}
+{"t": "2026-12-10T00:08:47Z", "tool": "listings show", "args": {"id": "L21"}}
+{"t": "2026-12-10T00:08:47Z", "tool": "listings show", "args": {"id": "L20"}}
+{"t": "2026-12-10T00:08:51Z", "tool": "listings show", "args": {"id": "L23"}}
+{"t": "2026-12-10T00:08:51Z", "tool": "listings show", "args": {"id": "L24"}}
+{"t": "2026-12-10T00:09:02Z", "tool": "commute", "args": {"id": "L02"}}
+{"t": "2026-12-10T00:09:02Z", "tool": "commute", "args": {"id": "L03"}}
+{"t": "2026-12-10T00:09:02Z", "tool": "commute", "args": {"id": "L01"}}
+{"t": "2026-12-10T00:09:04Z", "tool": "commute", "args": {"id": "L04"}}
+{"t": "2026-12-10T00:09:04Z", "tool": "commute", "args": {"id": "L05"}}
+{"t": "2026-12-10T00:09:04Z", "tool": "commute", "args": {"id": "L06"}}
+{"t": "2026-12-10T00:09:08Z", "tool": "commute", "args": {"id": "L07"}}
+{"t": "2026-12-10T00:09:08Z", "tool": "commute", "args": {"id": "L08"}}
+{"t": "2026-12-10T00:09:08Z", "tool": "commute", "args": {"id": "L10"}}
+{"t": "2026-12-10T00:09:11Z", "tool": "commute", "args": {"id": "L13"}}
+{"t": "2026-12-10T00:09:11Z", "tool": "commute", "args": {"id": "L16"}}
+{"t": "2026-12-10T00:09:11Z", "tool": "commute", "args": {"id": "L15"}}
+{"t": "2026-12-10T00:09:13Z", "tool": "commute", "args": {"id": "L20"}}
+{"t": "2026-12-10T00:09:13Z", "tool": "commute", "args": {"id": "L17"}}
+{"t": "2026-12-10T00:09:13Z", "tool": "commute", "args": {"id": "L19"}}
+{"t": "2026-12-10T00:09:16Z", "tool": "commute", "args": {"id": "L23"}}
+{"t": "2026-12-10T00:09:16Z", "tool": "commute", "args": {"id": "L21"}}
+{"t": "2026-12-10T00:09:16Z", "tool": "commute", "args": {"id": "L24"}}
+{"t": "2026-12-10T00:10:02Z", "tool": "harness listings show", "args": {"id": "L02"}}
+{"t": "2026-12-10T00:10:02Z", "tool": "harness commute", "args": {"id": "L02"}}
+{"t": "2026-12-10T00:10:02Z", "tool": "harness listings show", "args": {"id": "L03"}}
+{"t": "2026-12-10T00:10:02Z", "tool": "harness commute", "args": {"id": "L03"}}
+{"t": "2026-12-10T00:10:02Z", "tool": "harness listings show", "args": {"id": "L08"}}
+{"t": "2026-12-10T00:10:02Z", "tool": "harness commute", "args": {"id": "L08"}}
+{"t": "2026-12-10T00:10:02Z", "tool": "harness listings show", "args": {"id": "L15"}}
+{"t": "2026-12-10T00:10:02Z", "tool": "harness commute", "args": {"id": "L15"}}
+{"t": "2026-12-10T00:10:02Z", "tool": "harness listings show", "args": {"id": "L24"}}
+{"t": "2026-12-10T00:10:02Z", "tool": "harness commute", "args": {"id": "L24"}}
+{"t": "2026-12-10T00:10:39Z", "tool": "harness listings show", "args": {"id": "L10"}}
+{"t": "2026-12-10T00:10:39Z", "tool": "harness commute", "args": {"id": "L10"}}
+{"t": "2026-12-10T00:10:39Z", "tool": "harness listings show", "args": {"id": "L01"}}
+{"t": "2026-12-10T00:10:39Z", "tool": "harness commute", "args": {"id": "L01"}}
