@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-png/
+.slidev/
+*.local
+rent-agent-final.pdf
