@@ -1,5 +1,6 @@
 ---
 layout: rubric
+hide: true
 section: Your agent + demo
 points: 2 points + demo 1 point
 ---
@@ -12,23 +13,23 @@ points: 2 points + demo 1 point
 
 ---
 
-# Each breakdown → one change
+# Eight breakdowns
 
 <div class="board">
   <div class="col">
     <div class="group">
       <div class="ghead">Model</div>
       <div class="notes one">
-      <div class="note"><span>Rounded rents, guessed fees</span><b>Model judges; code does the math</b></div>
+        <div class="note">Rounded rents, guessed fees</div>
       </div>
     </div>
     <div class="group">
       <div class="ghead">Harness</div>
       <div class="notes two">
-      <div class="note"><span>“Under 6k” drifted upward</span><b>Limits re-read every message</b></div>
-      <div class="note"><span>Base rent sent as the total</span><b>Code re-checks every listing</b></div>
-      <div class="note"><span>Unverified must-haves sent</span><b>Must-haves need a quote from the page</b></div>
-      <div class="note"><span>Recommended unopened listings</span><b>Every listing must be opened</b></div>
+        <div class="note">“Under 6k” drifted upward</div>
+        <div class="note">Base rent sent as the total</div>
+        <div class="note">Unverified must&#8209;haves sent</div>
+        <div class="note">Recommended unopened listings</div>
       </div>
     </div>
   </div>
@@ -36,14 +37,14 @@ points: 2 points + demo 1 point
     <div class="group">
       <div class="ghead">Interface</div>
       <div class="notes one">
-      <div class="note"><span>One unit, two prices</span><b>Shortlist written by code</b></div>
-      <div class="note"><span>111 messages, no overview</span><b>Web page: map, shortlist, limits</b></div>
+        <div class="note">One unit, two prices</div>
+        <div class="note">111 messages, no overview</div>
       </div>
     </div>
     <div class="group">
       <div class="ghead">Governance</div>
       <div class="notes one">
-      <div class="note"><span>Limits quietly relaxed</span><b>Only the user relaxes a limit</b></div>
+        <div class="note">Limits quietly relaxed</div>
       </div>
     </div>
   </div>
@@ -51,22 +52,105 @@ points: 2 points + demo 1 point
 
 <!--
 Breakdowns = the Problem slides (Dots search, Oct 2026) and the baseline runs: 4 of 5 case-01 runs opened no listing page at all.
+Grouped by the four control-plane layers (Model, Harness, Interface, Governance) so each breakdown maps directly to the layer that can fix it.
+-->
+
+<style>
+.board { display: grid; grid-template-columns: 1.55fr 1fr; gap: 30px; margin-top: 4px; }
+.board .col { display: flex; flex-direction: column; gap: 24px; }
+.ghead { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); margin-bottom: 10px; line-height: 1.2; }
+.notes { display: grid; gap: 16px; grid-auto-rows: 98px; }
+.notes.two { grid-template-columns: 1fr 1fr; }
+.note {
+  background: #fff6c9;
+  border-radius: 3px;
+  padding: 14px 18px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.13), 0 4px 10px rgba(0,0,0,.07);
+  display: flex;
+  align-items: center;
+  font-size: 21px;
+  font-weight: 650;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.note:nth-child(odd) { transform: rotate(-0.6deg); }
+.note:nth-child(even) { transform: rotate(0.5deg); }
+</style>
+
+---
+
+# Each breakdown → one change
+
+<div class="board">
+  <div class="col">
+    <div class="group">
+      <div class="ghead">Model</div>
+      <div class="notes one">
+        <div class="change"><b>Model judges; code does the math</b></div>
+      </div>
+    </div>
+    <div class="group">
+      <div class="ghead">Harness</div>
+      <div class="notes two">
+        <div class="change"><b>Limits re-read every message</b></div>
+        <div class="change"><b>Code re-checks every listing</b></div>
+        <div class="change"><b>Must-haves need a quote from the&nbsp;page</b></div>
+        <div class="change"><b>Every listing must be opened</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="group">
+      <div class="ghead">Interface</div>
+      <div class="notes one">
+        <div class="change"><b>Shortlist written by code</b></div>
+        <div class="change"><b>Web page: map, shortlist,&nbsp;limits</b></div>
+      </div>
+    </div>
+    <div class="group">
+      <div class="ghead">Governance</div>
+      <div class="notes one">
+        <div class="change"><b>Only the user relaxes a&nbsp;limit</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--
 Code: base/harness/controls.py on the proposed-agent branch (PR #1); format gate and listings-show rule from Aahil's PR #2. Prompt: agents/proposed/system-prompt.md. Every switch is in agents/proposed/harness.json.
 If asked whether it's overfit: the checks read only what the agent reads (listings show / commute pages, the user's messages), never the pool, case files, answer key or grader (chmod 700 in the container). No listing IDs, addresses or case names in the prompt or checks. Same model (Qwen3.5-4B) and tools as the baseline, but not the same build: the baseline ran Q4_K_M on llama.cpp, ours nvfp4 on MLX (see Limitations).
 -->
 
 <style>
-.board { display: grid; grid-template-columns: 1.55fr 1fr; gap: 30px; margin-top: 0; }
-.board .col { display: flex; flex-direction: column; gap: 22px; }
-.ghead { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); margin-bottom: 8px; }
-.notes { display: grid; gap: 16px; }
+.board { display: grid; grid-template-columns: 1.55fr 1fr; gap: 30px; margin-top: 4px; }
+.board .col { display: flex; flex-direction: column; gap: 24px; }
+.ghead { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); margin-bottom: 10px; line-height: 1.2; }
+.notes { display: grid; gap: 16px; grid-auto-rows: 98px; }
 .notes.two { grid-template-columns: 1fr 1fr; }
-.note { background: #fff6c9; border-radius: 3px; padding: 14px 16px 15px; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 3px 8px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 6px; line-height: 1.25; }
-.note:nth-child(odd) { transform: rotate(-0.6deg); }
-.note:nth-child(even) { transform: rotate(0.5deg); }
-.note span { font-size: 15px; color: #6b6248; }
-.note b { font-size: 18.5px; color: var(--ink); }
-.note b::before { content: '→ '; color: var(--accent); }
+.change {
+  background: var(--accent-soft);
+  border: 1px solid #c9daf2;
+  border-left: 4px solid var(--accent);
+  border-radius: 5px;
+  padding: 14px 18px 14px 16px;
+  box-shadow: 0 1px 2px rgba(23,87,172,.08), 0 3px 8px rgba(23,87,172,.05);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.24;
+}
+.change::before {
+  content: '→';
+  color: var(--accent);
+  font-size: 21px;
+  font-weight: 700;
+  flex: none;
+}
+.change b {
+  font-size: 20.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
 </style>
 
 ---
@@ -158,11 +242,11 @@ Model vs code, if asked: the agent is the only part that searches and decides. T
 
 <div class="ui-wrap">
   <div class="ui-shot">
-    <img src="/agent-web-ui.png" alt="The proposed agent's web page in web mode, case 01, before the first message: map, shortlist table, 'Your hard limits' panel, chat, and an I'm done button" />
-    <i class="pin" style="left:93%; top:8.5%">1</i>
-    <i class="pin" style="left:38%; top:43.5%">2</i>
-    <i class="pin" style="left:24%; top:61%">3</i>
-    <i class="pin" style="left:77%; top:58%">4</i>
+    <img src="/agent-web-ui.png" alt="The proposed agent's simplified web UI in web mode, case 03: map with pass and office pins, Verified Shortlist with rent and fee breakdowns and resolved price conflict, Hard Limits panel, quiet tool activity bar, and chat" />
+    <i class="pin" style="left:71.5%; top:2.2%">1</i>
+    <i class="pin" style="left:33.5%; top:18%">2</i>
+    <i class="pin" style="left:33%; top:31.5%">3</i>
+    <i class="pin" style="left:60%; top:41%">4</i>
   </div>
   <ol class="callouts">
     <li><b>Your hard limits</b></li>
@@ -173,9 +257,8 @@ Model vs code, if asked: the agent is the only part that searches and decides. T
 </div>
 
 <!--
-Web mode, case 01, before the first message.
-base/ui on the proposed-agent branch, served by base/harness/web.py: ./run.sh <case> web <run> proposed, then http://localhost:8080. The baseline gets the same page with the chat only.
-Screenshot from the build smoke test. The demo shows it filled in.
+Web mode, case 03, after the first search on the simplified web UI (base/ui).
+Served by base/harness/web.py: ./run.sh <case> web <run> proposed, then http://localhost:8080. The baseline gets the same page with the chat only.
 1 Your hard limits: editable; an edit overrides the chat and re-checks every listing.
 2 Map pins: meets every limit / can't confirm a must-have / breaks a limit.
 3 Shortlist: totals and commutes come from the page; misses keep their reason.
@@ -193,22 +276,23 @@ Screenshot from the build smoke test. The demo shows it filled in.
 </style>
 
 ---
-layout: placeholder
-section: Your agent
-hint: "Recorded clip: our agent on one test case (slides/public/demo.mp4)"
----
 
 # Demo
 
+<video src="/demo.mp4" controls poster="/demo-still.png" class="block mx-auto h-[370px] rounded-[10px] shadow-lg" />
+
+<p class="text-center text-[18px] opacity-70 mt-2">Our agent on test case 03 (prices match the source) · waits sped up 41×</p>
+
 <!--
-How to embed the demo. Put the clip at slides/public/demo.mp4, delete the hint: line above,
-and uncomment one of these (they render in place of the dashed box):
-
-<video src="/demo.mp4" controls class="w-full h-[380px] rounded" />
-
-<iframe src="https://www.youtube.com/embed/VIDEO_ID" class="w-full h-[380px]" />
+Clip is in public/demo.mp4 (75.8 s, H.264 1440x900, recorded 2026-12-11 on the simplified web UI with Case 03: <= $6,000/mo total incl. fees, < 40 min commute to Bryant Park, 3+ BR, Feb 1, plus live budget edit $6,000 -> $5,500). Old instructions kept for reference:
+1. Save the clip as slides/public/demo.mp4 and a frame from it as slides/public/demo-still.png.
+2. Add src="/demo-still.png" to the DemoFrame above, so the PDF shows the real frame under the play button.
+3. For the live talk, swap the DemoFrame for the clip (same size):
+   <video src="/demo.mp4" controls poster="/demo-still.png" class="block mx-auto h-[360px] rounded-[10px]" />
+   or a YouTube embed: <iframe src="https://www.youtube.com/embed/VIDEO_ID" class="block mx-auto w-[640px] h-[360px]" />
+Then change the caption to the case it shows (01, 02 or 03).
 -->
 
 <!--
-Video doesn't play in the PDF export. For the PDF, keep a still frame and a link to the clip on this slide.
+Demo: our agent on one test case (rubric: a recorded video is fine, no partial credit; it must show the agent working on a test case). Video doesn't play in the PDF export, so the PDF shows the still frame; keep a link to the clip handy.
 -->

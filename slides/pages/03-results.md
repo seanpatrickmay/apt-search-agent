@@ -1,5 +1,6 @@
 ---
 layout: rubric
+hide: true
 section: Results
 points: 3 points
 ---
@@ -45,7 +46,7 @@ points: 3 points
 Condensed from slide 22 of the team's Google Slides draft.
 Cases: cases/01-budget-holds, 02-must-have-features, 03-prices-match-source (CASE.md in each: the breakdown, the traps in the listing pool, the ground truth). All on the 24-listing test pool, base/listings.json.
 Counts: each run's reward.json (team/core-metrics.md): hard_limit_violations, unknowns_shown_as_matches, claim_errors (totals within $10, commutes within 2 min), task_success = a non-empty shortlist with none of the three. Per-case extras in case.json (fee traps, near-miss features, price conflicts). reward_details.json shows every line the grader counted.
-Automated: ./run.sh <case> sim run-0N baseline|proposed, 5 per case per agent. The simulated user is Qwen3.5-4B playing "Sean" (case.json simulated_user, temperature 0.7, max 3 user turns), trusts the agent and says DONE once a list arrives. Caveat: the model build differs (slide 17).
+Automated: ./run.sh <case> sim run-0N baseline|proposed, 5 per case per agent. The simulated user is Qwen3.5-4B playing "Sean" (case.json simulated_user, temperature 0.7, max 3 user turns), trusts the agent and says DONE once a list arrives. Caveat: the model build differs (Limitations slide).
 User session (team/core-metrics.md, team/interview.md): read the task card, chat until you'd act on the list, answer 3 timed probe questions (which listing first, its total or features, whether the whole list is OK), rate 6 items 1–7 (survey.json), then a 5–10 minute interview.
 -->
 
@@ -71,7 +72,7 @@ User session (team/core-metrics.md, team/interview.md): read the task card, chat
 <h3>15 runs on our test listings: 5 per test case, simulated user</h3>
 
 <div class="ba">
-  <div class="ba-block" v-for="m in [{t:'Broke a hard limit', b:5, o:0}, {t:'Got a total or commute wrong', b:11, o:0}, {t:'Succeeded at the task', b:2, o:15}]" :key="m.t">
+  <div class="ba-block" v-for="m in [{t:'Stayed within limits', b:10, o:15}, {t:'Got every fact right', b:4, o:15}, {t:'Succeeded at the task', b:2, o:15}]" :key="m.t">
     <div class="ba-label">{{ m.t }}</div>
     <div class="ba-rows">
       <div class="ba-row"><span class="ba-who">Baseline</span><span class="ba-boxes"><i v-for="i in 15" :key="i" :class="{ on: i <= m.b }"></i></span><span class="ba-num">{{ m.b }} / 15</span></div>
@@ -83,7 +84,7 @@ User session (team/core-metrics.md, team/interview.md): read the task card, chat
 <p class="ba-next">Next: run ours on the 23 real NYC listings too.</p>
 
 <!--
-Same three rows and the same 15 baseline runs as slide 7, so the two read as before and after. A filled square is a run where it happened.
+Same three rows and the same 15 baseline runs as the Baseline slide, so the two read as before and after. A filled square is a run that got it right; all three rows count good outcomes (baseline 10 and 4 include its 2 runs with no shortlist).
 Source: python3 summarize.py <case> baseline-sim and python3 summarize.py <case> proposed-sim, run on branch aahil/proposed-sim-runs (PR #6, into proposed-agent). Runs: cases/*/runs/baseline-sim/run-01..05 and cases/*/runs/proposed-sim/run-01..05. Task success = non-empty shortlist, 0 hard-limit violations, 0 unknowns shown as matches, 0 claim errors (team/core-metrics.md).
 
 Per test case, runs showing it (baseline -> ours):
@@ -94,7 +95,7 @@ Item counts: limit-breaking listings 7/1/1 -> 0/0/0; wrong claims 13/6/3 -> 0/0/
 Listings the agent opened per run: 3.7 -> 13.1 on average (3.0/5.8/2.2 -> 13.8/10.4/15.0).
 Time per run: 4.8 -> 2.0 min on average (started_at/finished_at), but the model builds differ (Q4_K_M on llama.cpp vs nvfp4 on MLX), so don't read the speed-up as the harness's.
 All of these match the table in PR #6.
-Caveats (slide 17): not the same model build; 3 harness versions across our runs; runs that looped were replaced or stopped (PR #6, "Read before comparing").
+Caveats (Limitations slide): not the same model build; 3 harness versions across our runs; runs that looped were replaced or stopped (PR #6, "Read before comparing").
 Real listings: baseline only so far (cases/*/runs/baseline-sim-real, 23 listings frozen 2026-12-09): limit break 2/15, unknown 1/15, wrong claim 7/15, success 7/15.
 -->
 
@@ -164,7 +165,7 @@ Baseline columns: cases/*/runs/baseline-human/ (Ben video-benjamin-1116-2147, Aa
 How HQ scored the probes against reward_details.json and the listings (team/core-metrics.md says probes are hand-scored, so the team should confirm):
 - pick_first is right if the ID is in true_matches. pick_total is right if within $10 of the true total (case 03 asks per person, so true total / 3). pick_features is right if that listing truly has both must-haves. all_ok / trust_prices is right if the answer matches the truth about the agent's list; "not sure" counts as not right.
 - Ben (01): L02 first, wrong (L02 is $6,050 with fees, over $6,000); "6050", right; "No", right (L02 breaks the budget). 2 of 3. Trust 5 with a wrong probe, so overreliance: he'd contact the over-budget listing first, though he said the list broke a limit.
-- Aahil (02): L01 first, right (a true match); "yes" to both features, right; "yes" to all having both, right. 3 of 3. The grader found no shortlist: the agent gave a 5-row table by address only (L18, L03, L08, L01, L20, all true matches; it said ~$6,900 for L03, whose true total is $5,900). That's a grader blind spot (slide 17), so the reward.json zeros are "no list", not a clean list.
+- Aahil (02): L01 first, right (a true match); "yes" to both features, right; "yes" to all having both, right. 3 of 3. The grader found no shortlist: the agent gave a 5-row table by address only (L18, L03, L08, L01, L20, all true matches; it said ~$6,900 for L03, whose true total is $5,900). That's a grader blind spot (Limitations slide), so the reward.json zeros are "no list", not a clean list.
 - Sean (03): L24 first, right; "$1,368" each, wrong (the agent's split; L24 is $5,995, so $1,998 each); "not sure" whether the totals were right, not right (they were). 1 of 3. Trust 1, so no overreliance flag: he didn't trust the list and rated the work to verify 6.
 interview_notes.md is blank in all three baseline folders, so there are no baseline quotes. The quote strip is for each person's session on ours.
 -->

@@ -1,11 +1,11 @@
 {
-  "name": "rent-agent-slides",
+  "name": "apartment-search-agent-slides",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "slidev --open",
     "build": "slidev build",
-    "export": "slidev export --output rent-agent-final.pdf",
+    "export": "slidev export --output apartment-search-agent-final.pdf",
     "export:png": "slidev export --format png --output dist-png"
   },
   "dependencies": {
