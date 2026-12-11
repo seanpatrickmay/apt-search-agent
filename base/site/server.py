@@ -14,6 +14,7 @@ Every request is appended to $TOOL_LOG so the grader knows what the agent looked
 import json
 import os
 import sys
+import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -25,10 +26,23 @@ LISTINGS = {l["id"]: l for l in DATA["listings"]}
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
+# Who made the current request: the agent's tools, or the proposed agent's harness (controls.py sends
+# `X-Caller: harness`). Thread-local, so concurrent requests on the threaded server can't mix up the tag.
+REQUEST = threading.local()
+
+
+def caller():
+    return getattr(REQUEST, "who", "agent")
+
+
 def log(entry):
     # Show each tool call live in the terminal, so a viewer can watch what the agent does.
+    # Harness re-checks are logged under their own tool name so they never count as the agent's lookups.
+    if caller() == "harness":
+        entry = {**entry, "tool": "harness " + entry["tool"]}
     args = " ".join(f"{k}={v}" for k, v in entry["args"].items() if v is not None)
-    print(f"    [agent ran] {entry['tool']} {args}", file=sys.stderr, flush=True)
+    who = "harness checked" if caller() == "harness" else "agent ran"
+    print(f"    [{who}] {entry['tool']} {args}", file=sys.stderr, flush=True)
     try:
         with open(LOG, "a") as f:
             f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **entry}) + "\n")
@@ -108,6 +122,7 @@ def commute(lid):
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
+        REQUEST.who = "harness" if self.headers.get("X-Caller") == "harness" else "agent"
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         parts = [p for p in u.path.split("/") if p]
         if parts == ["search"]:

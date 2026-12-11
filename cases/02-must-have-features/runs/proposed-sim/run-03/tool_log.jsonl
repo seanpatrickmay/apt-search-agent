@@ -1,0 +1,23 @@
+{"t": "2026-12-10T00:01:09Z", "tool": "listings search", "args": {"max_price": 7500, "min_beds": 3, "area": "Manhattan"}, "results": ["L02", "L05", "L06", "L09", "L13", "L15", "L17", "L18", "L21"]}
+{"t": "2026-12-10T00:01:15Z", "tool": "listings show", "args": {"id": "L05"}}
+{"t": "2026-12-10T00:01:17Z", "tool": "listings show", "args": {"id": "L06"}}
+{"t": "2026-12-10T00:01:19Z", "tool": "listings show", "args": {"id": "L09"}}
+{"t": "2026-12-10T00:01:20Z", "tool": "listings show", "args": {"id": "L13"}}
+{"t": "2026-12-10T00:01:23Z", "tool": "listings show", "args": {"id": "L18"}}
+{"t": "2026-12-10T00:01:27Z", "tool": "listings show", "args": {"id": "L17"}}
+{"t": "2026-12-10T00:01:29Z", "tool": "listings show", "args": {"id": "L21"}}
+{"t": "2026-12-10T00:01:31Z", "tool": "listings show", "args": {"id": "L02"}}
+{"t": "2026-12-10T00:01:34Z", "tool": "listings show", "args": {"id": "L15"}}
+{"t": "2026-12-10T00:01:40Z", "tool": "commute", "args": {"id": "L06"}}
+{"t": "2026-12-10T00:01:41Z", "tool": "commute", "args": {"id": "L13"}}
+{"t": "2026-12-10T00:01:42Z", "tool": "commute", "args": {"id": "L17"}}
+{"t": "2026-12-10T00:01:43Z", "tool": "commute", "args": {"id": "L18"}}
+{"t": "2026-12-10T00:01:52Z", "tool": "listings show", "args": {"id": "L06"}}
+{"t": "2026-12-10T00:02:10Z", "tool": "harness listings show", "args": {"id": "L18"}}
+{"t": "2026-12-10T00:02:10Z", "tool": "harness commute", "args": {"id": "L18"}}
+{"t": "2026-12-10T00:02:11Z", "tool": "harness listings show", "args": {"id": "L06"}}
+{"t": "2026-12-10T00:02:11Z", "tool": "harness commute", "args": {"id": "L06"}}
+{"t": "2026-12-10T00:02:12Z", "tool": "harness listings show", "args": {"id": "L13"}}
+{"t": "2026-12-10T00:02:12Z", "tool": "harness commute", "args": {"id": "L13"}}
+{"t": "2026-12-10T00:02:12Z", "tool": "harness listings show", "args": {"id": "L17"}}
+{"t": "2026-12-10T00:02:12Z", "tool": "harness commute", "args": {"id": "L17"}}

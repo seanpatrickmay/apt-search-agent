@@ -19,7 +19,11 @@ COPY base/bin/ /usr/local/bin/
 # the case configs (hard limits, simulated-user persona), and the survey.
 COPY base/site/ /task/site/
 COPY base/listings.json /task/site/listings.json
+# Real-listings snapshot (frozen 2026-12-09). Not used unless a run sets -e LISTINGS_POOL=/task/site/listings-real.json.
+COPY base/listings-real.json /task/site/listings-real.json
 COPY base/harness/ /task/harness/
+# The web page for user testing (MODE=web), served by the harness on port 8080.
+COPY base/ui/ /task/ui/
 COPY cases/ /task/cases/
 COPY team/survey.json team/interview.md /task/team/
 # Readable by the agent: its system prompts.
@@ -29,7 +33,8 @@ COPY agents/ /task/agents/
 RUN mkdir -p /task/workspace \
  && chown -R agent:agent /task/workspace /home/agent \
  && chmod 755 /usr/local/bin/listings /usr/local/bin/commute \
- && chmod 700 /task/site /task/harness /task/cases /task/team \
+ && chmod 700 /task/site /task/harness /task/cases /task/team /task/ui \
  && chmod -R a+rX /task/agents
 WORKDIR /task/workspace
+EXPOSE 8080
 CMD ["python3", "/task/harness/chat.py"]

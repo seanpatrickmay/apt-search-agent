@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apartment search</title>
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Apartment search</h1>
+    <details id="task">
+      <summary>Your task</summary>
+      <pre id="task-text"></pre>
+    </details>
+    <button id="done-btn" type="button">I'm done</button>
+  </header>
+
+  <main id="layout">
+    <!-- Left: map and the verified shortlist (proposed agent only) -->
+    <section id="left" class="controls-only">
+      <div id="map-wrap">
+        <div id="map" aria-label="Map of checked listings"></div>
+        <div id="legend">
+          <span><i class="dot pass"></i>Meets every limit</span>
+          <span><i class="dot unknown"></i>Can't confirm a must-have</span>
+          <span><i class="dot fail"></i>Breaks a limit</span>
+          <span><i class="dot office"></i>Office</span>
+          <em>Pins are approximate (neighborhood).</em>
+        </div>
+      </div>
+      <div id="list-wrap">
+        <h2>Shortlist <small id="list-count"></small></h2>
+        <p class="hint">Totals, commutes and must-haves were re-checked against each listing page and transit
+          directions. The note is the assistant's own opinion.</p>
+        <table id="shortlist">
+          <thead><tr><th>ID</th><th>Address</th><th>Total / month</th><th>Commute</th><th>Must-haves</th><th>Assistant's note</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="empty-list" class="hint">No listings yet. Ask the assistant to search.</p>
+        <details id="near-wrap">
+          <summary>Near misses <small id="near-count"></small></summary>
+          <ul id="near"></ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- Right: criteria panel (proposed agent only) and the chat -->
+    <section id="right">
+      <form id="criteria" class="controls-only" autocomplete="off">
+        <h2>Your hard limits</h2>
+        <p class="hint">Every listing is checked against these. Edit them here or just tell the assistant.</p>
+        <div class="grid">
+          <label>Total ≤ $<input type="number" name="max_total_monthly" min="0" step="50" placeholder="no limit"> /mo incl. fees<span class="badge" data-for="max_total_monthly"></span></label>
+          <label>Commute ≤ <input type="number" name="max_commute_min" min="0" step="1" placeholder="no limit"> min<span class="badge" data-for="max_commute_min"></span></label>
+          <label>Bedrooms ≥ <input type="number" name="min_beds" min="0" step="1" placeholder="any"><span class="badge" data-for="min_beds"></span></label>
+          <label>Move in by <input type="date" name="move_in_by"><span class="badge" data-for="move_in_by"></span></label>
+        </div>
+        <div class="chips-field">
+          <span class="label">Must-haves</span>
+          <div class="chips" data-list="must_haves"></div>
+          <input type="text" class="add" data-list="must_haves" placeholder="Add a must-have, then Enter">
+        </div>
+        <div class="chips-field">
+          <span class="label">Preferences <small>(used for ranking, not checked)</small></span>
+          <div class="chips" data-list="preferences"></div>
+          <input type="text" class="add" data-list="preferences" placeholder="Add a preference, then Enter">
+        </div>
+        <div class="actions">
+          <button type="submit" id="apply" disabled>Apply changes</button>
+          <button type="button" id="reset" disabled>Undo edits</button>
+          <span id="crit-status"></span>
+        </div>
+      </form>
+
+      <div id="chat">
+        <div id="messages" aria-live="polite"></div>
+        <div id="busy" hidden><span class="spinner"></span><span id="busy-text"></span><ul id="tools"></ul></div>
+        <p id="error" hidden></p>
+        <form id="composer">
+          <textarea id="input" rows="2" placeholder="Message the assistant"></textarea>
+          <button type="submit" id="send">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="finished" hidden>
+    <div>
+      <h2>Thanks, you're done here.</h2>
+      <p>Go back to the terminal window to answer a few questions and the short survey.</p>
+    </div>
+  </div>
+
+  <script src="/static/vendor/leaflet/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
