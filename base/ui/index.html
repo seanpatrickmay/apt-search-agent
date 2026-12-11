@@ -3,91 +3,179 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apartment search</title>
+  <title>Apartment Search</title>
   <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <header>
-    <h1>Apartment search</h1>
-    <details id="task">
-      <summary>Your task</summary>
-      <pre id="task-text"></pre>
-    </details>
-    <button id="done-btn" type="button">I'm done</button>
+    <div class="header-left">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5.5 9.5V20h13V9.5"></path>
+            <path d="M9.5 20v-6h5v6"></path>
+          </svg>
+        </span>
+        <h1>Apartment Search</h1>
+      </div>
+
+      <details id="task">
+        <summary>Your task</summary>
+        <div class="task-popover">
+          <div class="task-popover-head">Task brief</div>
+          <pre id="task-text"></pre>
+        </div>
+      </details>
+    </div>
+
+    <div class="header-right">
+      <div id="summary-stats" class="controls-only" aria-live="polite"></div>
+      <button id="done-btn" type="button">I'm done</button>
+    </div>
   </header>
 
   <main id="layout">
-    <!-- Left: map and the verified shortlist (proposed agent only) -->
+    <!-- Left: map, verified shortlist, and near misses (proposed agent only) -->
     <section id="left" class="controls-only">
       <div id="map-wrap">
-        <div id="map" aria-label="Map of checked listings"></div>
-        <div id="legend">
-          <span><i class="dot pass"></i>Meets every limit</span>
-          <span><i class="dot unknown"></i>Can't confirm a must-have</span>
-          <span><i class="dot fail"></i>Breaks a limit</span>
-          <span><i class="dot office"></i>Office</span>
-          <em>Pins are approximate (neighborhood).</em>
+        <div class="map-frame">
+          <div id="map" aria-label="Map of checked listings"></div>
+          <div id="legend" title="Pins show approximate neighborhood">
+            <span><i class="dot pass"></i>Pass</span>
+            <span><i class="dot unknown"></i>Unconfirmed</span>
+            <span><i class="dot fail"></i>Missed</span>
+            <span><i class="dot office"></i>Office</span>
+          </div>
         </div>
       </div>
-      <div id="list-wrap">
-        <h2>Shortlist <small id="list-count"></small></h2>
-        <p class="hint">Totals, commutes and must-haves were re-checked against each listing page and transit
-          directions. The note is the assistant's own opinion.</p>
-        <table id="shortlist">
-          <thead><tr><th>ID</th><th>Address</th><th>Total / month</th><th>Commute</th><th>Must-haves</th><th>Assistant's note</th></tr></thead>
-          <tbody></tbody>
-        </table>
-        <p id="empty-list" class="hint">No listings yet. Ask the assistant to search.</p>
-        <details id="near-wrap">
-          <summary>Near misses <small id="near-count"></small></summary>
-          <ul id="near"></ul>
+
+      <div id="results-scroll">
+        <div id="list-wrap">
+          <div class="section-head">
+            <div class="section-title-group">
+              <h2>Verified Shortlist</h2>
+              <span id="list-count" class="section-count pass" hidden></span>
+            </div>
+            <span class="section-meta">Verified against listing pages &amp; transit</span>
+          </div>
+          <div id="shortlist" class="card-list" role="list"></div>
+          <p id="empty-list" class="empty-state">No verified listings yet. Send a request to search.</p>
+        </div>
+
+        <details id="near-wrap" open>
+          <summary class="section-head near-summary">
+            <span class="section-title-group">
+              <span class="disclosure-arrow" aria-hidden="true"></span>
+              <span class="section-title">Near Misses</span>
+              <span id="near-count" class="section-count muted" hidden></span>
+            </span>
+            <span class="section-meta">Missed a limit or unconfirmed</span>
+          </summary>
+          <ul id="near" class="near-list"></ul>
+          <p id="empty-near" class="empty-state compact">None yet — over-limit or unconfirmed listings appear here.</p>
         </details>
       </div>
     </section>
 
-    <!-- Right: criteria panel (proposed agent only) and the chat -->
+    <!-- Right: streamlined hard limits, quiet tool activity bar, and generous chat -->
     <section id="right">
       <form id="criteria" class="controls-only" autocomplete="off">
-        <h2>Your hard limits</h2>
-        <p class="hint">Every listing is checked against these. Edit them here or just tell the assistant.</p>
-        <div class="grid">
-          <label>Total ≤ $<input type="number" name="max_total_monthly" min="0" step="50" placeholder="no limit"> /mo incl. fees<span class="badge" data-for="max_total_monthly"></span></label>
-          <label>Commute ≤ <input type="number" name="max_commute_min" min="0" step="1" placeholder="no limit"> min<span class="badge" data-for="max_commute_min"></span></label>
-          <label>Bedrooms ≥ <input type="number" name="min_beds" min="0" step="1" placeholder="any"><span class="badge" data-for="min_beds"></span></label>
-          <label>Move in by <input type="date" name="move_in_by"><span class="badge" data-for="move_in_by"></span></label>
+        <div class="limits-head">
+          <div class="limits-title-group">
+            <h2>Hard Limits</h2>
+            <span id="crit-status" class="crit-status"></span>
+          </div>
+          <div class="limits-actions">
+            <button type="button" id="reset" disabled>Undo</button>
+            <button type="submit" id="apply" disabled>Apply changes</button>
+          </div>
         </div>
-        <div class="chips-field">
-          <span class="label">Must-haves</span>
-          <div class="chips" data-list="must_haves"></div>
-          <input type="text" class="add" data-list="must_haves" placeholder="Add a must-have, then Enter">
+
+        <div class="limits-grid">
+          <label class="field-box" data-field="max_total_monthly" title="Monthly total including fees">
+            <span class="field-label">Max / mo <small>incl. fees</small></span>
+            <span class="field-input">
+              <span class="unit">$</span>
+              <input type="number" name="max_total_monthly" min="0" step="50" placeholder="no limit">
+            </span>
+            <span class="badge" data-for="max_total_monthly"></span>
+          </label>
+          <label class="field-box" data-field="max_commute_min">
+            <span class="field-label">Commute</span>
+            <span class="field-input">
+              <input type="number" name="max_commute_min" min="0" step="1" placeholder="no limit">
+              <span class="unit">min</span>
+            </span>
+            <span class="badge" data-for="max_commute_min"></span>
+          </label>
+          <label class="field-box" data-field="min_beds">
+            <span class="field-label">Beds</span>
+            <span class="field-input">
+              <input type="number" name="min_beds" min="0" step="1" placeholder="any">
+              <span class="unit">+</span>
+            </span>
+            <span class="badge" data-for="min_beds"></span>
+          </label>
+          <label class="field-box" data-field="move_in_by">
+            <span class="field-label">Move-in by</span>
+            <span class="field-input">
+              <input type="date" name="move_in_by">
+            </span>
+            <span class="badge" data-for="move_in_by"></span>
+          </label>
         </div>
-        <div class="chips-field">
-          <span class="label">Preferences <small>(used for ranking, not checked)</small></span>
-          <div class="chips" data-list="preferences"></div>
-          <input type="text" class="add" data-list="preferences" placeholder="Add a preference, then Enter">
-        </div>
-        <div class="actions">
-          <button type="submit" id="apply" disabled>Apply changes</button>
-          <button type="button" id="reset" disabled>Undo edits</button>
-          <span id="crit-status"></span>
+
+        <div class="chips-row">
+          <div class="chips-field">
+            <span class="field-label">Must-haves</span>
+            <div class="chips-input-wrap">
+              <div class="chips" data-list="must_haves"></div>
+              <input type="text" class="add" data-list="must_haves" placeholder="Add must-have, Enter">
+            </div>
+          </div>
+          <div class="chips-field">
+            <span class="field-label">Preferences <small>ranking</small></span>
+            <div class="chips-input-wrap">
+              <div class="chips" data-list="preferences"></div>
+              <input type="text" class="add" data-list="preferences" placeholder="Add preference, Enter">
+            </div>
+          </div>
         </div>
       </form>
 
+      <div id="activity-panel">
+        <div class="activity-bar">
+          <div id="busy">
+            <span class="spinner" id="busy-spinner" hidden></span>
+            <span class="activity-dot" id="activity-dot"></span>
+            <span id="busy-text">Ready — live checks appear here while searching.</span>
+          </div>
+          <div class="activity-right">
+            <span id="activity-badge" class="activity-badge" hidden></span>
+            <button type="button" id="activity-toggle" class="activity-toggle" aria-expanded="false" hidden>Details</button>
+          </div>
+        </div>
+        <ul id="tools" hidden></ul>
+      </div>
+
       <div id="chat">
         <div id="messages" aria-live="polite"></div>
-        <div id="busy" hidden><span class="spinner"></span><span id="busy-text"></span><ul id="tools"></ul></div>
         <p id="error" hidden></p>
         <form id="composer">
-          <textarea id="input" rows="2" placeholder="Message the assistant"></textarea>
-          <button type="submit" id="send">Send</button>
+          <div class="composer-box">
+            <textarea id="input" rows="2" placeholder="Message the assistant…"></textarea>
+            <button type="submit" id="send">Send</button>
+          </div>
         </form>
       </div>
     </section>
   </main>
 
   <div id="finished" hidden>
-    <div>
+    <div class="finished-card">
+      <div class="finished-check" aria-hidden="true">✓</div>
       <h2>Thanks, you're done here.</h2>
       <p>Go back to the terminal window to answer a few questions and the short survey.</p>
     </div>
