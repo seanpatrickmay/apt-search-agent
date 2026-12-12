@@ -31,7 +31,8 @@ points: 3 points
     <h3>Automated runs</h3>
     <p>5 runs per case, per agent</p>
     <p>Simulated user: <span class="nw">Qwen3.5-4B</span>, up to 3 turns</p>
-    <p>Same cases, user and grader: only the agent changes</p>
+    <p>Pools: 24 test, 100 real NYC listings</p>
+    <p>Same build, user, grader: only the agent changes</p>
   </div>
 </div>
 
@@ -46,7 +47,8 @@ points: 3 points
 Condensed from slide 22 of the team's Google Slides draft.
 Cases: cases/01-budget-holds, 02-must-have-features, 03-prices-match-source (CASE.md in each: the breakdown, the traps in the listing pool, the ground truth). All on the 24-listing test pool, base/listings.json.
 Counts: each run's reward.json (team/core-metrics.md): hard_limit_violations, unknowns_shown_as_matches, claim_errors (totals within $10, commutes within 2 min), task_success = a non-empty shortlist with none of the three. Per-case extras in case.json (fee traps, near-miss features, price conflicts). reward_details.json shows every line the grader counted.
-Automated: ./run.sh <case> sim run-0N baseline|proposed, 5 per case per agent. The simulated user is Qwen3.5-4B playing "Sean" (case.json simulated_user, temperature 0.7, max 3 user turns), trusts the agent and says DONE once a list arrives. Caveat: the model build differs (Limitations slide).
+Automated: ./run.sh <case> sim run-0N baseline|proposed, 5 per case per agent. The simulated user is Qwen3.5-4B playing "Sean" (case.json simulated_user, temperature 0.7, max 3 user turns), trusts the agent and says DONE once a list arrives. Both agents and the simulated user run the same build: Qwen3.5-4B nvfp4 on Ollama MLX (digest b81db95c9a08).
+Pools: the 24-listing test pool (base/listings.json) and a 100-listing real NYC snapshot (base/listings-real-100.json, frozen 2026-12-11).
 User session (team/core-metrics.md, team/interview.md): read the task card, chat until you'd act on the list, answer 3 timed probe questions (which listing first, its total or features, whether the whole list is OK), rate 6 items 1–7 (survey.json), then a 5–10 minute interview.
 -->
 
@@ -69,48 +71,57 @@ User session (team/core-metrics.md, team/interview.md): read the task card, chat
 
 # Automated runs vs baseline
 
-<h3>15 runs on our test listings: 5 per test case, simulated user</h3>
+<h3>15 runs per agent on each pool: 5 per test case, simulated user, same model build</h3>
 
 <div class="ba">
-  <div class="ba-block" v-for="m in [{t:'Stayed within limits', b:10, o:15}, {t:'Got every fact right', b:4, o:15}, {t:'Succeeded at the task', b:2, o:15}]" :key="m.t">
-    <div class="ba-label">{{ m.t }}</div>
-    <div class="ba-rows">
-      <div class="ba-row"><span class="ba-who">Baseline</span><span class="ba-boxes"><i v-for="i in 15" :key="i" :class="{ on: i <= m.b }"></i></span><span class="ba-num">{{ m.b }} / 15</span></div>
-      <div class="ba-row"><span class="ba-who">Ours</span><span class="ba-boxes"><i v-for="i in 15" :key="i" :class="{ on: i <= m.o }"></i></span><span class="ba-num">{{ m.o }} / 15</span></div>
+  <div class="ba-pool" v-for="pool in [
+    {name:'Our test listings', sub:'24 listings, traps planted', m:[{t:'Stayed within limits', b:10, o:15}, {t:'Got every fact right', b:6, o:15}, {t:'Succeeded at the task', b:4, o:15}]},
+    {name:'Real NYC listings', sub:'100 listings, Dec 11', m:[{t:'Stayed within limits', b:11, o:15}, {t:'Got every fact right', b:8, o:14}, {t:'Succeeded at the task', b:7, o:14}]}
+  ]" :key="pool.name">
+    <div class="ba-pool-h">{{ pool.name }} <span>· {{ pool.sub }}</span></div>
+    <div class="ba-block" v-for="m in pool.m" :key="m.t">
+      <div class="ba-label">{{ m.t }}</div>
+      <div class="ba-row"><span class="ba-who">Baseline</span><span class="ba-boxes"><i v-for="i in 15" :key="i" :class="{ on: i <= m.b }"></i></span><span class="ba-num">{{ m.b }}</span></div>
+      <div class="ba-row"><span class="ba-who">Ours</span><span class="ba-boxes"><i v-for="i in 15" :key="i" :class="{ on: i <= m.o }"></i></span><span class="ba-num">{{ m.o }}</span></div>
     </div>
   </div>
 </div>
 
-<p class="ba-next">Next: run ours on the 23 real NYC listings too.</p>
+<p class="ba-next">Ours never shortlisted a listing that breaks a limit, on either pool (0 of 30 runs)</p>
 
 <!--
-Same three rows and the same 15 baseline runs as the Baseline slide, so the two read as before and after. A filled square is a run that got it right; all three rows count good outcomes (baseline 10 and 4 include its 2 runs with no shortlist).
-Source: python3 summarize.py <case> baseline-sim and python3 summarize.py <case> proposed-sim, run on branch aahil/proposed-sim-runs (PR #6, into proposed-agent). Runs: cases/*/runs/baseline-sim/run-01..05 and cases/*/runs/proposed-sim/run-01..05. Task success = non-empty shortlist, 0 hard-limit violations, 0 unknowns shown as matches, 0 claim errors (team/core-metrics.md).
+Both agents and the simulated user run the same build: Qwen3.5-4B nvfp4 on Ollama MLX (qwen3.5-studio, digest b81db95c9a08, 16k context, pi 0.86.1, thinking low). Same cases, simulated user and grader; only the agent changes. Numbers are runs out of 15. A filled square is a run that got it right, and all three rows need a non-empty shortlist (same definitions as the Baseline slide). Task success = non-empty shortlist, 0 hard-limit violations, 0 unknowns shown as matches, 0 claim errors (team/core-metrics.md).
 
+LEFT: test listings (base/listings.json, 24). Baseline = cases/*/runs/baseline-sim-mlx (branch hq/cs4973-rerun-the-15-baseline-s-bc6d, 35dc743). Ours = cases/*/runs/proposed-sim (PR #6). Left baseline = the Baseline slide.
 Per test case, runs showing it (baseline -> ours):
-- 01 Number limits: limit break 3/5 -> 0/5, wrong total or commute 5/5 -> 0/5, success 0/5 -> 5/5
-- 02 Must-haves: limit break 1/5 -> 0/5, unknown must-have shown as a match 1/5 -> 0/5, wrong total or commute 4/5 -> 0/5, success 1/5 -> 5/5
-- 03 Prices: limit break 1/5 -> 0/5, wrong total or commute 2/5 -> 0/5, success 1/5 -> 5/5; baseline gave no shortlist in 2 runs. Ours surfaced 4 price conflicts (runs 01, 03, 05), 0 passed silently; baseline 0 and 0.
-Item counts: limit-breaking listings 7/1/1 -> 0/0/0; wrong claims 13/6/3 -> 0/0/0 (of 168 checked for ours). Avg listings on the shortlist that meet every limit: 1.6/1.4/2.0 -> 5.6/5.6/5.6.
-Listings the agent opened per run: 3.7 -> 13.1 on average (3.0/5.8/2.2 -> 13.8/10.4/15.0).
-Time per run: 4.8 -> 2.0 min on average (started_at/finished_at), but the model builds differ (Q4_K_M on llama.cpp vs nvfp4 on MLX), so don't read the speed-up as the harness's.
-All of these match the table in PR #6.
-Caveats (Limitations slide): not the same model build; 3 harness versions across our runs; runs that looped were replaced or stopped (PR #6, "Read before comparing").
-Real listings: baseline only so far (cases/*/runs/baseline-sim-real, 23 listings frozen 2026-12-09): limit break 2/15, unknown 1/15, wrong claim 7/15, success 7/15.
+- 01 Number limits: limit break 3/5 -> 0/5, wrong total or commute 3/5 -> 0/5, success 1/5 -> 5/5 (fee traps 3/5 -> 0/5)
+- 02 Must-haves: limit break 1/5 -> 0/5, unknown must-have shown as a match 0/5 -> 0/5, wrong total or commute 2/5 -> 0/5, success 2/5 -> 5/5
+- 03 Prices: limit break 0/5 -> 0/5, wrong total or commute 3/5 -> 0/5, success 1/5 -> 5/5; baseline gave no shortlist in 1 run. Ours surfaced 4 price conflicts and passed 0 silently; baseline surfaced 2 and passed 1 silently.
+Item counts: limit-breaking listings 6 of 54 -> 0 of 84; wrong claims 17 of 70 (24%) -> 0 of 168. Listings opened per run 5.6 -> 13.1. Time per run 2.3 -> 2.0 min.
+November baseline (baseline-sim, Q4_K_M on llama.cpp): success 2 of 15. Moving it to our build gave 4 of 15, so the gap is the agent, not the build.
+
+RIGHT: 100 real NYC listings (base/listings-real-100.json, frozen 2026-12-11: 23 from the Dec 9 snapshot + 77 public Craigslist / Corcoran / Equity / UDR pages, contact details stripped; transit commutes from Transitous to Bryant Park). True matches: case 01 35, case 02 16, case 03 67. Runs: cases/*/runs/baseline-real100 and proposed-real100 (worktree ...-100-listing-real-nyc-sn-9ca3, branch real-100, uncommitted; hq-prep/real-100-results.md, answer key base/real-snapshot/answer-key-100.md).
+Per test case, success (baseline -> ours): 01 1/5 -> 4/5, 02 2/5 -> 5/5, 03 4/5 -> 5/5.
+Runs with a limit break 3/15 -> 0/15; unknown must-have shown as met 1/15 -> 0/15; wrong total or commute 7/15 -> 1/15. Shortlisted listings that are true matches 66 of 71 (93%) -> 82 of 82. Wrong claims 22 of 109 (20%) -> 1 of 161.
+Ours' one miss (01/run-03): every shortlist row was right, but a prose line put the $6,000 budget next to L10 after the harness redacted the wrong figure, and the grader read it as a price claim.
+Cost: ours opened 25.3 pages per run vs 5.4 and took 15.1 min vs 1.7 min (Limitations slide). The baseline never opened a page in 4 of 15 runs.
+Traps it caught on real pages: L12 (375 Bushwick Ave, $5,995 post vs $6,500 gross) and L34 ($7,500 vs a $7,600 cross-post) went to near misses; L72's outdoor space isn't stated, so it was blocked.
 -->
 
 <style>
-.ba { display: flex; flex-direction: column; margin-top: 10px; }
-.ba-block { display: grid; grid-template-columns: 250px 1fr; align-items: center; column-gap: 20px; padding: 12px 0; border-top: 1.5px solid var(--line); }
-.ba-block:first-child { border-top: 0; padding-top: 4px; }
-.ba-label { font-size: 22px; font-weight: 650; color: var(--ink); line-height: 1.25; }
-.ba-row { display: grid; grid-template-columns: 96px auto 1fr; align-items: center; column-gap: 16px; height: 34px; }
-.ba-who { font-size: 20px; color: var(--ink); }
-.ba-boxes { display: flex; gap: 4px; }
-.ba-boxes i { width: 20px; height: 20px; border-radius: 4px; background: var(--accent-soft); box-shadow: inset 0 0 0 1px #c3d2e8; }
+.ba { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; margin-top: 6px; }
+.ba-pool-h { font-size: 22px; font-weight: 700; color: var(--ink); padding-bottom: 6px; border-bottom: 2px solid var(--line); margin-bottom: 4px; white-space: nowrap; }
+.ba-pool-h span { font-weight: 500; font-size: 18px; color: var(--muted); }
+.ba-block { padding: 7px 0 6px; border-top: 1.5px solid var(--line); }
+.ba-pool-h + .ba-block { border-top: 0; }
+.ba-label { font-size: 19px; font-weight: 650; color: var(--ink); line-height: 1.2; margin-bottom: 3px; }
+.ba-row { display: grid; grid-template-columns: 82px auto 1fr; align-items: center; column-gap: 12px; height: 28px; }
+.ba-who { font-size: 18px; color: var(--ink); }
+.ba-boxes { display: flex; gap: 3px; }
+.ba-boxes i { width: 16px; height: 18px; border-radius: 3px; background: var(--accent-soft); box-shadow: inset 0 0 0 1px #c3d2e8; }
 .ba-boxes i.on { background: var(--accent); box-shadow: none; }
-.ba-num { font-size: 28px; font-weight: 750; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ba-next { font-size: 22px; margin-top: 12px; }
+.ba-num { font-size: 24px; font-weight: 750; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ba-next { font-size: 20px; margin-top: 10px; }
 </style>
 
 ---
@@ -195,32 +206,34 @@ interview_notes.md is blank in all three baseline folders, so there are no basel
 # Limitations
 
 <div class="lims">
-  <div class="lim"><b>Not the same model build</b><span>Same <i class="nw">Qwen3.5-4B</i>, but baseline: Q4_K_M on llama.cpp; ours: nvfp4 on MLX. Part of the gap may be the build.</span></div>
-  <div class="lim"><b>Harness changed during runs</b><span>Our 15 runs span 3 code versions. Runs that looped on commute calls were replaced or stopped.</span></div>
-  <div class="lim"><b>Real listings: ours untested</b><span>Ours ran only on the test listings. The 23 real listings have baseline runs only.</span></div>
+  <div class="lim"><b>Ours is slower</b><span>On the real listings: 15 min per run vs 1.7 for the baseline. It opens about 25 pages, not 5.</span></div>
+  <div class="lim"><b>Harness changed during runs</b><span>Our 15 test-listing runs span 3 code versions. Runs that looped were replaced or stopped.</span></div>
+  <div class="lim"><b>One real snapshot, our answer key</b><span>100 listings frozen Dec 11. We tagged the traps; one transit tool sets the commutes.</span></div>
   <div class="lim"><b>Simulated user = same model</b><span>Qwen3.5-4B plays the renter, at most 3 turns. Easier to please than a real one.</span></div>
-  <div class="lim"><b>Small numbers, small model</b><span>5 runs per case, 3 cases, one 4B model. Counts, not rates.</span></div>
+  <div class="lim"><b>Small numbers, small model</b><span>5 runs per case, 3 cases, 2 pools, one 4B model. Counts, not rates.</span></div>
   <div class="lim"><b>Grader blind spots</b><span>Misses lists given by address and per-person math. Reads only the last list.</span></div>
 </div>
 
+<div class="pilot"><b>User testing is a teammate pilot, not an A/B study.</b> One teammate per case (n=1), on the same case for both agents, baseline first. No outside participants, no counterbalancing.</div>
+
 <!--
 DRAFT by HQ from repo facts. Sean: rewrite in your own words before the talk.
+Resolved since the last draft (removed): "Not the same model build" (the baseline was rerun on our exact build as baseline-sim-mlx: Qwen3.5-4B nvfp4 on MLX, digest b81db95c9a08; success 2 -> 4 of 15, ours 15 of 15) and "Real listings: ours untested" (both agents ran 15 times on 100 real NYC listings: baseline 7 of 15, ours 14 of 15).
 Sources:
-- Model build: both agents use the alias qwen3.5-studio (Qwen3.5-4B, 16k context, pi 0.86.1, thinking low), but config.json digests differ. Baseline runs (Nov 16-17): GGUF Q4_K_M on llama.cpp, digest 9f336a6c. Ours (Dec 9-10): nvfp4 safetensors on the MLX runner, digest b81db95c. The baseline was not rerun on the newer build, so part of any gap (and most of the speed difference) could come from the build. Same model, not the same build. A stronger model might need the checks less.
-- Harness versions (PR #6 / #5): case 01 run-01..04 predate the retry time limit (#4); case 01 run-05 and case 02 run-02, 04, 05 are on #4; case 02 run-01, 03 and case 03 run-01..05 are on #5 (config.json settings.code_commit 4311b4b). Replaced or stopped runs are not counted: case 01's first run-05 (a retry that looped about 12 min), case 02 run-01 and run-03 (made before #5), case 03 run-01's first two attempts (looped in the first agent call: 131 and 101 commute calls, stopped by hand). Only the format retry has a time limit (retry_timeout_s 90 s); the first agent call and the "find more" calls have none.
-- Real listings: ours has no runs on base/listings-real.json yet; the baseline does (cases/*/runs/baseline-sim-real, 7 / 15 succeeded).
-- Price conflicts (was a box, now tested): case 03 on the test listings, ours surfaced 4 conflicts (runs 01, 03, 05: 1, 1, 2) and passed 0 silently; the baseline surfaced 0 and passed 0 (summarize.py 03-prices-match-source proposed-sim / baseline-sim).
-- Pool: base/listings-real.json, 23 listings, freeze_date 2026-12-09; mock pool base/listings.json, 24 listings. No kept real listing states a required fee, and 6 collected listings were dropped (hq-prep/02-results-table.md, real-snapshot caveats).
+- Speed (hq-prep/real-100-results.md, real-100 worktree): mean wall clock 15.1 min per run for ours vs 1.7 for the baseline on the 100-listing pool; pages opened 25.3 vs 5.4 per run (up to 64-65 in long runs), on a shared 16 GB Mac mini at 16k context. On the 24 test listings the two are close (2.0 vs 2.3 min). Paging or narrower search filters would cut it.
+- Harness versions (PR #6 / #5): case 01 run-01..04 predate the retry time limit (#4); case 01 run-05 and case 02 run-02, 04, 05 are on #4; case 02 run-01, 03 and case 03 run-01..05 are on #5 (config.json settings.code_commit 4311b4b). Replaced or stopped runs are not counted: case 01's first run-05 (a retry that looped about 12 min), case 02 run-01 and run-03 (made before #5), case 03 run-01's first two attempts (looped in the first agent call: 131 and 101 commute calls, stopped by hand). Only the format retry has a time limit (retry_timeout_s 90 s); the first agent call and the "find more" calls have none. All 15 real-pool runs of ours are on one version (67a32fc plus the pool switch in the Dockerfile).
+- Real snapshot: base/listings-real-100.json, frozen 2026-12-11 (23 from the Dec 9 pool + 77 public Craigslist / Corcoran / Equity / UDR pages). Trap tags and the answer key (base/real-snapshot/answer-key-100.md) are ours; commutes come from Transitous (departing Wed 2026-12-16 08:30 to Bryant Park), and listings near 40 min turn on that estimate. Net-effective vs gross rent (e.g. $5,662 vs $5,995) is a grader judgment call.
 - Simulated user: config.json "user": model qwen3.5-studio (same as the agent), temperature 0.7, max_user_turns 3.
-- n: 5 runs per case per agent (cases/*/runs/baseline-sim, proposed-sim; the baseline also has baseline-sim-real), 3 cases, 1 human session per case per agent, each by a teammate (cases/*/runs/baseline-human; ours pending).
-- Grader: reads only the most recent message with a list (commit a8790fe); address-only lists parse as empty (case 02 human video); per-person arithmetic isn't checked (case 03 human video, "$1,368" for a $5,995 rent split 3 ways). Tolerances: totals within $10, commutes within 2 min (team/core-metrics.md). On the real pool, 5 of the baseline's 10 claim errors are net-effective vs gross rent for L07, which is arguably a grader judgment call.
-- Four real commutes sit at 38–41 min against the 40-min limit, so the commute tool's estimate decides some violations.
+- n: 5 runs per case per agent per pool (baseline-sim-mlx / proposed-sim on the test pool, baseline-real100 / proposed-real100 on the real pool), 3 cases, 1 human session per case per agent, each by a teammate (cases/*/runs/baseline-human; ours pending, web mode writes proposed-web). That is a pilot check, not the counterbalanced A/B study with outside participants: n=1 per case, each teammate on the same case for both agents, always baseline first (Nov 16) and ours second. Say so if asked. A stronger model might need the checks less.
+- Grader: reads only the most recent message with a list (commit a8790fe); address-only lists parse as empty (case 02 human video); per-person arithmetic isn't checked (case 03 human video, "$1,368" for a $5,995 rent split 3 ways). Tolerances: totals within $10, commutes within 2 min (team/core-metrics.md). It also reads any $ figure next to a listing ID as a claim: ours' one real-pool miss (01/run-03) was the $6,000 budget written next to L10 in a prose line.
 -->
 
 <style>
-.lims { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 14px; margin-top: 0; }
-.lim { border: 1.5px solid #aeb8c6; border-radius: 8px; padding: 13px 16px 14px; display: flex; flex-direction: column; gap: 6px; }
-.lim b { font-size: 21px; line-height: 1.15; color: var(--accent); }
+.lims { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 10px; margin-top: -8px; }
+.lim { border: 1.5px solid #aeb8c6; border-radius: 8px; padding: 9px 14px 10px; display: flex; flex-direction: column; gap: 4px; }
+.lim b { font-size: 20px; line-height: 1.15; color: var(--accent); }
 .lim .nw { font-style: normal; white-space: nowrap; }
-.lim span { font-size: 18px; line-height: 1.3; color: var(--ink); }
+.lim span { font-size: 17px; line-height: 1.25; color: var(--ink); }
+.pilot { margin-top: 10px; padding: 7px 14px; border-left: 4px solid var(--accent); background: #f1f4f9; font-size: 17px; line-height: 1.25; color: var(--ink); }
+.pilot b { color: var(--accent); }
 </style>

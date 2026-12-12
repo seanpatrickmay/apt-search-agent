@@ -51,7 +51,7 @@ points: 2 points + demo 1 point
 </div>
 
 <!--
-Breakdowns = the Problem slides (Dots search, Oct 2026) and the baseline runs: 4 of 5 case-01 runs opened no listing page at all.
+Breakdowns = the Problem slides (Dots search, Oct 2026) and the baseline runs: 4 of 5 case-01 runs opened at most one listing page (baseline-sim-mlx; the November baseline-sim opened none in 4 of 5).
 Grouped by the four control-plane layers (Model, Harness, Interface, Governance) so each breakdown maps directly to the layer that can fix it.
 -->
 
@@ -118,7 +118,7 @@ Grouped by the four control-plane layers (Model, Harness, Interface, Governance)
 
 <!--
 Code: base/harness/controls.py on the proposed-agent branch (PR #1); format gate and listings-show rule from Aahil's PR #2. Prompt: agents/proposed/system-prompt.md. Every switch is in agents/proposed/harness.json.
-If asked whether it's overfit: the checks read only what the agent reads (listings show / commute pages, the user's messages), never the pool, case files, answer key or grader (chmod 700 in the container). No listing IDs, addresses or case names in the prompt or checks. Same model (Qwen3.5-4B) and tools as the baseline, but not the same build: the baseline ran Q4_K_M on llama.cpp, ours nvfp4 on MLX (see Limitations).
+If asked whether it's overfit: the checks read only what the agent reads (listings show / commute pages, the user's messages), never the pool, case files, answer key or grader (chmod 700 in the container). No listing IDs, addresses or case names in the prompt or checks. Same model, same build (Qwen3.5-4B nvfp4 on MLX, digest b81db95c9a08) and same tools as the baseline (baseline-sim-mlx).
 -->
 
 <style>
@@ -238,50 +238,97 @@ Model vs code, if asked: the agent is the only part that searches and decides. T
 
 ---
 
-# What the user sees
+# The model’s prose slipped; the checked shortlist didn’t
 
 <div class="ui-wrap">
   <div class="ui-shot">
-    <img src="/agent-web-ui.png" alt="The proposed agent's simplified web UI in web mode, case 03: map with pass and office pins, Verified Shortlist with rent and fee breakdowns and resolved price conflict, Hard Limits panel, quiet tool activity bar, and chat" />
-    <i class="pin" style="left:71.5%; top:2.2%">1</i>
-    <i class="pin" style="left:33.5%; top:18%">2</i>
-    <i class="pin" style="left:33%; top:31.5%">3</i>
-    <i class="pin" style="left:60%; top:41%">4</i>
+    <img src="/agent-web-ui.png" alt="Case 03 web UI: Verified Shortlist on the left shows L21 at $5,800 (Upper East Side, $200 under budget) and L24 at $5,995 (Fort Greene, Brooklyn, $5 under budget) among 5 verified units; chat prose on the right wrongly calls L21 and L24 slightly over budget and implies Manhattan" />
+    <div class="hl hl-bad" style="left:57.7%; top:76.9%; width:38.4%; height:7.7%">
+      <i class="badge bad">1</i>
+    </div>
+    <div class="hl hl-ok" style="left:1.0%; top:44.8%; width:54.8%; height:20.5%">
+      <i class="badge ok">2</i>
+    </div>
   </div>
-  <ol class="callouts">
-    <li><b>Your hard limits</b></li>
-    <li><b>Map pins</b></li>
-    <li><b>Shortlist</b></li>
-    <li><b>Chat</b></li>
-  </ol>
+  <div class="ui-notes">
+    <div class="cmp-card bad">
+      <div class="cmp-head"><i class="badge bad">1</i><span>Model’s chat prose</span></div>
+      <p class="cmp-quote">“…true Manhattan proximity despite being slightly over your budget threshold, L21 and L24…”</p>
+      <ul class="cmp-list">
+        <li>Calls L21 &amp; L24 <b>over budget</b></li>
+        <li>Lumps <b>L24</b> into Manhattan</li>
+        <li>Mentions only <b>3 of 5</b> units</li>
+      </ul>
+    </div>
+    <div class="cmp-card ok">
+      <div class="cmp-head"><i class="badge ok">2</i><span>Code-checked shortlist</span></div>
+      <div class="cmp-rows">
+        <div class="cmp-row"><b>L21</b><span>Upper East Side, Manhattan<br/><b>$5,800</b> · <em>$200 under budget</em></span></div>
+        <div class="cmp-row"><b>L24</b><span>Fort Greene, <b>Brooklyn</b><br/><b>$5,995</b> · <em>$5 under budget</em></span></div>
+      </div>
+      <div class="cmp-foot">All <b>5</b> verified units, fees &amp; commutes</div>
+    </div>
+  </div>
 </div>
 
+<p class="ui-truth"><b>The code-checked shortlist is the source of truth</b> — numbers and locations come from code, not the model.</p>
+
 <!--
-Web mode, case 03, after the first search on the simplified web UI (base/ui).
-Served by base/harness/web.py: ./run.sh <case> web <run> proposed, then http://localhost:8080. The baseline gets the same page with the chat only.
-1 Your hard limits: editable; an edit overrides the chat and re-checks every listing.
-2 Map pins: meets every limit / can't confirm a must-have / breaks a limit.
-3 Shortlist: totals and commutes come from the page; misses keep their reason.
-4 Chat: the agent's judgement, with no unchecked numbers.
+Web mode, case 03 (<= $6,000/mo total incl. fees, < 40 min to Bryant Park, 3+ BR, Feb 1), after the first search on the simplified web UI (base/ui, served by base/harness/web.py). The page puts editable hard limits, map pins, the code-checked Verified Shortlist, and chat side by side.
+Even in this real case-03 run, the 4B model's closing chat line slipped: it calls L21 and L24 "slightly over your budget threshold" and implies Manhattan proximity for both, while mentioning only 3 of the 5 shortlisted units (leaving out L10 and L20).
+Right beside it, the Verified Shortlist written by code has the facts straight: L21 is $5,800/mo ($200 under the $6,000 limit, Upper East Side, Manhattan) and L24 is $5,995/mo ($5 under, Fort Greene, Brooklyn), alongside all 5 verified matches with their fee breakdowns, commutes, and resolved price conflict on L10.
+Why this matters: the harness strips unbacked dollar and minute figures from chat prose, but it can't stop qualitative prose slips ("over your budget threshold", wrong borough, omitting units). That is the point of the harness and UI: numbers, locations, and limit checks come from code reading the listing pages, so the code-checked shortlist is the source of truth and the chat is just commentary.
 -->
 
 <style>
-.ui-wrap { display: grid; grid-template-columns: 632px 1fr; gap: 24px; height: 395px; margin-top: -4px; }
-.ui-shot { position: relative; height: 395px; }
-.ui-shot img { display: block; height: 100%; width: 100%; object-fit: contain; object-position: left top; border: 1px solid var(--line); border-radius: 4px; }
-.pin { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-style: normal; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #fff; }
-.callouts { list-style: none; counter-reset: c; padding: 0 !important; margin: 0 !important; display: flex; flex-direction: column; justify-content: space-around; height: 100%; }
-.callouts li { counter-increment: c; position: relative; padding-left: 44px !important; margin: 0 !important; font-size: 22px; white-space: nowrap; line-height: 1.25; }
-.callouts li::before { content: counter(c); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+h1 { font-size: 32px !important; margin-bottom: 14px !important; white-space: nowrap; }
+.ui-wrap { display: grid; grid-template-columns: 576px 1fr; gap: 18px; height: 360px; align-items: stretch; }
+.ui-shot { position: relative; width: 576px; height: 360px; }
+.ui-shot img { display: block; width: 100%; height: 100%; object-fit: fill; border: 1px solid var(--line); border-radius: 5px; }
+.hl { position: absolute; border-radius: 4px; pointer-events: none; box-sizing: border-box; }
+.hl-bad { border: 2.5px solid #b42318; background: rgba(180, 35, 24, 0.12); }
+.hl-ok { border: 2.5px solid var(--accent); background: rgba(23, 87, 172, 0.08); }
+.badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; font-style: normal; font-size: 13px; font-weight: 750; color: #fff; flex: none; }
+.badge.bad { background: #b42318; }
+.badge.ok { background: var(--accent); }
+.hl .badge { position: absolute; box-shadow: 0 0 0 2px #fff; }
+.hl-bad .badge { right: 10px; bottom: -17px; }
+.hl-ok .badge { left: 72.5%; top: -11px; }
+.ui-notes { display: flex; flex-direction: column; gap: 10px; height: 360px; min-width: 0; }
+.cmp-card { border-radius: 9px; padding: 9px 12px; display: flex; flex-direction: column; justify-content: center; gap: 6px; box-sizing: border-box; }
+.cmp-card.bad { background: #fdf2f2; border: 1.5px solid #f0b7b2; flex: 1; }
+.cmp-card.ok { background: var(--accent-soft); border: 1.5px solid #c3d6f0; flex: 1; }
+.cmp-head { display: flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 700; line-height: 1.2; }
+.cmp-card.bad .cmp-head { color: #9c2017; }
+.cmp-card.ok .cmp-head { color: var(--accent); }
+.cmp-quote { font-size: 11.8px; line-height: 1.28; color: #7a271f; font-style: italic; margin: 0 !important; background: #fff; border: 1px solid #f5c9c6; border-radius: 6px; padding: 5px 8px; }
+.cmp-list { margin: 0 !important; padding-left: 1.1em !important; }
+.cmp-list li { font-size: 13.5px; line-height: 1.28; margin: 0 0 2px !important; color: var(--ink); }
+.cmp-list li:last-child { margin-bottom: 0 !important; }
+.cmp-list li::marker { color: #b42318; }
+.cmp-rows { display: flex; flex-direction: column; gap: 5px; }
+.cmp-row { display: grid; grid-template-columns: 30px 1fr; gap: 6px; align-items: baseline; background: #fff; border: 1px solid #cedcf0; border-radius: 6px; padding: 5px 8px; font-size: 12.5px; line-height: 1.3; color: var(--ink); }
+.cmp-row > b { color: var(--accent); font-weight: 750; }
+.cmp-row em { font-style: normal; color: #166534; font-weight: 650; white-space: nowrap; }
+.cmp-foot { font-size: 12.5px; line-height: 1.2; color: var(--ink); }
+.ui-truth { margin: 14px 0 0 !important; padding: 9px 14px; background: #f5f7fa; border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; font-size: 15.5px; line-height: 1.3; color: var(--ink); white-space: nowrap; }
 </style>
 
 ---
 
 # Demo
 
-<video src="/demo.mp4" controls poster="/demo-still.png" class="block mx-auto h-[370px] rounded-[10px] shadow-lg" />
+<!-- Live talk plays the clip; the PDF export gets the still frame (linked to the clip) so no player spinner is baked in. -->
+<RenderWhen context="print">
+  <a href="https://github.com/seanpatrickmay/apt-search-test-cases/blob/main/slides/public/demo.mp4"><DemoFrame src="/demo-still.png" :height="330" /></a>
+  <template #fallback>
+    <video src="/demo.mp4" controls poster="/demo-still.png" class="block mx-auto h-[330px] rounded-[10px] shadow-lg" />
+  </template>
+</RenderWhen>
 
-<p class="text-center text-[18px] opacity-70 mt-2">Our agent on test case 03 (prices match the source) · waits sped up 41×</p>
+<p class="text-center text-[18px] opacity-70 mt-2 mb-0">Our agent on test case 03 (prices match the source) · waits sped up 41×</p>
+
+<p class="text-center text-[17px] mt-1 mb-0">▶ <a href="https://github.com/seanpatrickmay/apt-search-test-cases/blob/main/slides/public/demo.mp4">Watch the clip on GitHub</a> (repo: slides/public/demo.mp4)</p>
 
 <!--
 Clip is in public/demo.mp4 (75.8 s, H.264 1440x900, recorded 2026-12-11 on the simplified web UI with Case 03: <= $6,000/mo total incl. fees, < 40 min commute to Bryant Park, 3+ BR, Feb 1, plus live budget edit $6,000 -> $5,500). Old instructions kept for reference:
@@ -294,5 +341,5 @@ Then change the caption to the case it shows (01, 02 or 03).
 -->
 
 <!--
-Demo: our agent on one test case (rubric: a recorded video is fine, no partial credit; it must show the agent working on a test case). Video doesn't play in the PDF export, so the PDF shows the still frame; keep a link to the clip handy.
+Demo: our agent on one test case (rubric: a recorded video is fine, no partial credit; it must show the agent working on a test case). Video doesn't play in the PDF export, so the PDF shows the still frame and the link under it. The link goes to the same file on main (the repo is private, so it opens only for people with repo access; swap in an unlisted YouTube/Drive URL for graders).
 -->

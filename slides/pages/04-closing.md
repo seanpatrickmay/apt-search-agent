@@ -20,7 +20,7 @@ Hidden (hide: true): the rubric dividers are for us while editing and don't show
 <div class="tk">
   <div class="tk-row">
     <div class="tk-n">1</div>
-    <div><b>The baseline bent our limits and got numbers wrong</b><span>5 of 15 runs broke a hard limit; 11 of 15 got a total or commute wrong</span></div>
+    <div><b>The baseline bent our limits and got numbers wrong</b><span>4 of 15 runs broke a hard limit; 8 of 15 got a total or commute wrong</span></div>
   </div>
   <div class="tk-row">
     <div class="tk-n">2</div>
@@ -28,15 +28,15 @@ Hidden (hide: true): the rubric dividers are for us while editing and don't show
   </div>
   <div class="tk-row">
     <div class="tk-n">3</div>
-    <div><b>Task success went from 2 of 15 runs to 15 of 15</b><span>On our test listings: 0 limit breaks, 0 wrong numbers. Next: the 23 real listings</span></div>
+    <div><b>Task success: 4 → 15 of 15 runs on our test listings</b><span>And 7 → 14 of 15 on 100 real NYC listings. 0 limit breaks on either</span></div>
   </div>
 </div>
 
 <!--
 One line each, then go to questions.
-1 = the Baseline slide (cases/*/runs/baseline-sim, 15 runs on the test listings).
+1 = the Baseline slide (cases/*/runs/baseline-sim-mlx, 15 runs on the test listings, same model build as ours).
 2 = "Each breakdown → one change" and "One turn, end to end". The checks read only what the agent reads; no listing IDs or case names in the prompt or code.
-3 = "Automated runs vs baseline" (PR #6). Caveats if asked (Limitations slide): not the same model build (Q4_K_M on llama.cpp vs nvfp4 on MLX), 3 harness versions across our runs, simulated user is the same 4B model, and ours hasn't run on the real listings yet.
+3 = "Automated runs vs baseline" (test pool: baseline-sim-mlx vs proposed-sim, PR #6; real pool: baseline-real100 vs proposed-real100). Caveats if asked (Limitations slide): ours is slower on the real pool (15 vs 1.7 min per run), 3 harness versions across our test runs, one real snapshot with our own answer key, simulated user is the same 4B model, small n, grader blind spots.
 -->
 
 <style>

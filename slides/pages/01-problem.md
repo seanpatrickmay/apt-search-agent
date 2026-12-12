@@ -437,12 +437,12 @@ h1 { margin-bottom: 16px !important; }
 
 ---
 
-# The baseline succeeded in 2 of 15 runs
+# The baseline succeeded in 4 of 15 runs
 
 <h3 class="results-h">15 runs on our test listings · one square per run</h3>
 
 <div class="units">
-  <div class="unit-row" v-for="r in [{t:'Stayed within limits', n:10}, {t:'Got every fact right', n:4}, {t:'Succeeded at the task', n:2}]" :key="r.t">
+  <div class="unit-row" v-for="r in [{t:'Stayed within limits', n:10}, {t:'Got every fact right', n:6}, {t:'Succeeded at the task', n:4}]" :key="r.t">
     <div class="unit-label">{{ r.t }}</div>
     <div class="unit-boxes"><span v-for="i in 15" :key="i" :class="{ on: i <= r.n }"></span></div>
     <div class="unit-num">{{ r.n }} / 15</div>
@@ -451,20 +451,19 @@ h1 { margin-bottom: 16px !important; }
 
 
 <!--
-Each row is 15 runs (5 per test case); a filled square is a run that got it right. All three rows count good outcomes. Stayed within limits = 15 minus the 5 runs that shortlisted a listing breaking a hard limit; got every fact right = 15 minus the 11 runs with a wrong total or commute. Both include the 2 runs that gave no shortlist at all, which is why success (non-empty list, no breaks, no wrong facts, no unknowns shown as matches) is only 2.
-Source: cases/*/runs/baseline-sim/run-01..05/reward.json on main (python3 summarize.py <case> baseline-sim); hq-prep/02-results-table.md Tables 1-2.
-Task success = a non-empty shortlist with no hard-limit violations, no unknowns shown as matches and no claim errors.
+Each row is 15 runs (5 per test case); a filled square is a run that got it right. All three rows count good outcomes, and all three need a non-empty shortlist. Stayed within limits = a list with no listing breaking a hard limit and no unstated must-have shown as met (15 minus 4 limit-breaking runs minus 1 run with no list). Got every fact right = a list with no wrong total or commute (15 minus 8 runs with a wrong claim minus the empty run). Success = both at once.
+Baseline = baseline-sim-mlx: the 15 baseline runs redone on the exact model build ours uses (Qwen3.5-4B nvfp4 on Ollama MLX, qwen3.5-studio, digest b81db95c9a08, 16k context, pi 0.86.1, thinking low). Same test pool, simulated user and grader.
+Source: cases/*/runs/baseline-sim-mlx/run-01..05/reward.json (branch hq/cs4973-rerun-the-15-baseline-s-bc6d, commit 35dc743; python3 summarize.py <case> baseline-sim-mlx); hq-prep/baseline-rerun.md on that branch.
 
 Per test case (mock pool), runs showing each breakdown:
-- 01 Hard limits that are numbers: limit break 3/5, wrong claim 5/5, success 0/5
-- 02 Must-have features: limit break 1/5, unknown shown as match 1/5, wrong claim 4/5, success 1/5
-- 03 Prices that match the source: limit break 1/5, wrong claim 2/5, success 1/5
-- 2 of 15 runs gave no shortlist at all.
-Item level: 9 of 35 shortlisted listings break a hard limit (7, 1, 1 by case); 22 of 51 checked claims were wrong (43%: 13/26, 6/13, 3/12). 7 of 15 runs never opened a listing page.
+- 01 Hard limits that are numbers: limit break 3/5, wrong claim 3/5, success 1/5 (fee traps shortlisted 3/5)
+- 02 Must-have features: limit break 1/5, unknown shown as match 0/5, wrong claim 2/5, success 2/5
+- 03 Prices that match the source: limit break 0/5, wrong claim 3/5, price conflict passed silently 1/5, success 1/5
+- 1 of 15 runs gave no shortlist at all (03/run-01 listed addresses without listing IDs).
+Item level: 6 of 54 shortlisted listings break a hard limit (11%: 5, 1, 0 by case); 17 of 70 checked claims were wrong (24%: 7/40, 3/14, 7/16). 4 of 15 runs never opened a listing page.
 
-Real listings (not on the slide: the Results slide compares on the test listings, so this would be a different pool): base/listings-real.json, 23 listings frozen 2026-12-09; runs in cases/*/runs/baseline-sim-real (proposed-agent worktree, not on main yet).
-All 15 real runs: limit break 2/15, unknown shown as match 1/15, wrong claim 7/15, success 7/15 (7 / 15 succeeded on 23 real NYC listings).
-Case 01: runs 01 and 02 shortlisted 8 listings over the 40-min commute. The net-effective quote ($5,662 for a $5,995 gross rent) was 5 of the 10 wrong claims, in cases 01 and 02.
+If asked about the November runs: the original baseline (cases/*/runs/baseline-sim, Q4_K_M on llama.cpp, digest 9f336a6c) succeeded in 2 of 15 (limit break 5/15, wrong claim 11/15). Moving it to our build raised success to 4 of 15 and halved run time (4.8 -> 2.3 min), so the gap to ours is the agent, not the build.
+Real listings: see "Automated runs vs baseline" (100 real NYC listings, baseline 7 of 15).
 Full task: total rent including fees at most $6,000/month, under 40 min by transit to Bryant Park, move in Feb 1, plus the must-have features.
 -->
 

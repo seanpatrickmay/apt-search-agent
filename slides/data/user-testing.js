@@ -5,7 +5,8 @@
 // Run it as a human session on the same case you ran on the baseline (Ben 01, Aahil 02, Sean 03),
 // then take each field from your run folder, cases/<case>/runs/<your run>/:
 //
-//   run                    the run folder path, e.g. 'cases/01-budget-holds/runs/proposed-human/ben-1212'
+//   run                    the run folder path, e.g. 'cases/01-budget-holds/runs/proposed-web/ben-1212'
+//                          (web mode, as in the README, writes to proposed-web/; terminal mode writes to proposed-human/)
 //   task_success           reward.json  task_success           (0 or 1)
 //   shortlist_size         reward.json  shortlist_size         (0 shows "No list" in the two rows below)
 //   hard_limit_violations  reward.json  hard_limit_violations  (+ unknowns_shown_as_matches for case 02)
