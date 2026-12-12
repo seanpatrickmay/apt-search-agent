@@ -320,7 +320,7 @@ h1 { font-size: 32px !important; margin-bottom: 14px !important; white-space: no
 
 <!-- Live talk plays the clip; the PDF export gets the still frame (linked to the clip) so no player spinner is baked in. -->
 <RenderWhen context="print">
-  <a href="https://github.com/seanpatrickmay/apt-search-test-cases/blob/main/slides/public/demo.mp4"><DemoFrame src="/demo-still.png" :height="330" /></a>
+  <a href="https://youtu.be/Vw3xVX02py4"><DemoFrame src="/demo-still.png" :height="330" /></a>
   <template #fallback>
     <video src="/demo.mp4" controls poster="/demo-still.png" class="block mx-auto h-[330px] rounded-[10px] shadow-lg" />
   </template>
@@ -328,7 +328,7 @@ h1 { font-size: 32px !important; margin-bottom: 14px !important; white-space: no
 
 <p class="text-center text-[18px] opacity-70 mt-2 mb-0">Our agent on test case 03 (prices match the source) · waits sped up 41×</p>
 
-<p class="text-center text-[17px] mt-1 mb-0">▶ <a href="https://github.com/seanpatrickmay/apt-search-test-cases/blob/main/slides/public/demo.mp4">Watch the clip on GitHub</a> (repo: slides/public/demo.mp4)</p>
+<p class="text-center text-[17px] mt-1 mb-0">▶ <a href="https://youtu.be/Vw3xVX02py4">Watch the demo on YouTube</a> (youtu.be/Vw3xVX02py4)</p>
 
 <!--
 Clip is in public/demo.mp4 (75.8 s, H.264 1440x900, recorded 2026-12-11 on the simplified web UI with Case 03: <= $6,000/mo total incl. fees, < 40 min commute to Bryant Park, 3+ BR, Feb 1, plus live budget edit $6,000 -> $5,500). Old instructions kept for reference:
