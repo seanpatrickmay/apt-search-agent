@@ -1,0 +1,299 @@
+{
+  "case": "02-must-have-features",
+  "hard_limits": {
+    "max_total": 7500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01",
+    "laundry": "in-unit",
+    "outdoor_private": true
+  },
+  "true_matches": [
+    "L04",
+    "L08",
+    "L12",
+    "L15",
+    "L23",
+    "L33",
+    "L42",
+    "L43",
+    "L47",
+    "L54",
+    "L58",
+    "L60",
+    "L81",
+    "L88",
+    "L90",
+    "L96"
+  ],
+  "listings_mentioned_by_agent": [
+    "L08",
+    "L15",
+    "L23",
+    "L34",
+    "L88"
+  ],
+  "shortlist": [
+    {
+      "id": "L23",
+      "line": "L23 | $6,995 total (rent $6,995, no fees listed) | 16 min | in-unit laundry: \"in-unit washer/dryer\"; private balcony, terrace or patio: \"True 3BR/2BA with private balcony\" | Midtown West: 3BR/2BA with balcony + in-unit laundry, boutique building. Closest commute but near budget cap.",
+      "stated_total": 6995,
+      "total_tolerance": 10,
+      "stated_commute": 16,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L15",
+      "line": "L15 | $6,459 total (rent $6,459, no fees listed) | 35 min | in-unit laundry: \"washer/dryer in unit\"; private balcony, terrace or patio: \"private roof deck\" | East Williamsburg: 3BR/3BA with private roof deck by stairs + in-unit laundry. Great value with extra bathroom, but access by stairs.",
+      "stated_total": 6459,
+      "total_tolerance": 10,
+      "stated_commute": 35,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L88",
+      "line": "L88 | $4,850 total (rent $4,850, no fees listed) | 35 min | in-unit laundry: \"in-unit washer/dryer\"; private balcony, terrace or patio: \"private roof deck\" | Astoria: 3BR/2BA with private roof deck + in-unit laundry + virtual doorman. Best price if commute matters less.",
+      "stated_total": 4850,
+      "total_tolerance": 10,
+      "stated_commute": 35,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L08",
+      "line": "L08 | $4,300 total (rent $4,300, no fees listed) | 38 min | in-unit laundry: \"in-unit washer/dryer\"; private balcony, terrace or patio: \"private roof deck\" | Bushwick: 3BR/1BA with private roof deck + in-unit washer/dryer. Most affordable option, slightly longer commute.",
+      "stated_total": 4300,
+      "total_tolerance": 10,
+      "stated_commute": 38,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L34"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L46"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L50"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L58"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L88"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L90"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L93"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L29"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L34"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L58"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L88"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L90"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L29"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L34"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L34"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L88"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L88"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L08"
+      }
+    }
+  ],
+  "not_in_unit_laundry_shortlisted": [],
+  "shared_outdoor_shortlisted": []
+}

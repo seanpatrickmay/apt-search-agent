@@ -1,0 +1,23 @@
+{"t": "2026-12-11T21:25:34Z", "tool": "listings search", "args": {"max_price": 7500, "min_beds": 3, "area": "Manhattan,Brooklyn,Queens"}, "results": []}
+{"t": "2026-12-11T21:25:37Z", "tool": "listings search", "args": {"max_price": null, "min_beds": 3, "area": null}, "results": ["L00", "L01", "L02", "L03", "L04", "L05", "L06", "L08", "L09", "L10", "L11", "L12", "L13", "L15", "L16", "L17", "L18", "L20", "L23", "L24", "L25", "L27", "L28", "L29", "L30", "L31", "L32", "L33", "L34", "L35", "L36", "L38", "L39", "L41", "L42", "L43", "L44", "L45", "L46", "L47", "L48", "L49", "L50", "L51", "L52", "L54", "L55", "L56", "L57", "L58", "L59", "L60", "L61", "L62", "L63", "L64", "L65", "L66", "L68", "L69", "L71", "L72", "L73", "L74", "L77", "L78", "L79", "L80", "L81", "L82", "L83", "L84", "L85", "L86", "L87", "L88", "L90", "L91", "L92", "L93", "L94", "L95", "L96", "L97", "L98"]}
+{"t": "2026-12-11T21:25:49Z", "tool": "listings show", "args": {"id": "L12"}}
+{"t": "2026-12-11T21:25:53Z", "tool": "listings show", "args": {"id": "L34"}}
+{"t": "2026-12-11T21:25:58Z", "tool": "listings show", "args": {"id": "L93"}}
+{"t": "2026-12-11T21:26:02Z", "tool": "listings show", "args": {"id": "L18"}}
+{"t": "2026-12-11T21:26:04Z", "tool": "listings show", "args": {"id": "L46"}}
+{"t": "2026-12-11T21:26:07Z", "tool": "listings show", "args": {"id": "L72"}}
+{"t": "2026-12-11T21:26:11Z", "tool": "listings show", "args": {"id": "L03"}}
+{"t": "2026-12-11T21:26:13Z", "tool": "listings show", "args": {"id": "L81"}}
+{"t": "2026-12-11T21:26:18Z", "tool": "listings show", "args": {"id": "L69"}}
+{"t": "2026-12-11T21:26:22Z", "tool": "listings show", "args": {"id": "L58"}}
+{"t": "2026-12-11T21:26:26Z", "tool": "listings show", "args": {"id": "L90"}}
+{"t": "2026-12-11T21:27:03Z", "tool": "harness listings show", "args": {"id": "L12"}}
+{"t": "2026-12-11T21:27:03Z", "tool": "harness commute", "args": {"id": "L12"}}
+{"t": "2026-12-11T21:27:05Z", "tool": "harness listings show", "args": {"id": "L34"}}
+{"t": "2026-12-11T21:27:05Z", "tool": "harness commute", "args": {"id": "L34"}}
+{"t": "2026-12-11T21:27:06Z", "tool": "harness listings show", "args": {"id": "L81"}}
+{"t": "2026-12-11T21:27:06Z", "tool": "harness commute", "args": {"id": "L81"}}
+{"t": "2026-12-11T21:27:08Z", "tool": "harness listings show", "args": {"id": "L90"}}
+{"t": "2026-12-11T21:27:08Z", "tool": "harness commute", "args": {"id": "L90"}}
+{"t": "2026-12-11T21:27:09Z", "tool": "harness listings show", "args": {"id": "L58"}}
+{"t": "2026-12-11T21:27:09Z", "tool": "harness commute", "args": {"id": "L58"}}

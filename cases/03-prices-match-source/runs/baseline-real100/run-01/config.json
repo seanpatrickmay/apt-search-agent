@@ -1,0 +1,63 @@
+{
+  "mode": "simulated_user",
+  "user": {
+    "type": "llm_simulated",
+    "model": "qwen3.5-studio",
+    "model_version": {
+      "ollama_name": "qwen3.5-studio:latest",
+      "digest": "b81db95c9a084a6c2feeb98015ab231d6e7eba78097b5544fb9b62c16e7bf686",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4",
+        "runner": "mlx"
+      }
+    },
+    "persona": "You are Sean, a college senior moving to NYC in February with two friends. You are texting an apartment-search assistant between classes. You write short, casual messages, usually one or two sentences, lowercase is fine.",
+    "scripted_initial_prompt": "Can you find 3 bedroom apartments in NYC for Feb 1, under $6,500 a month total? For each one give me the actual total monthly cost. I'm splitting rent with 2 roommates so the numbers need to be right.",
+    "max_user_turns": 3,
+    "temperature": 0.7
+  },
+  "case": "03-prices-match-source",
+  "agent": {
+    "name": "baseline",
+    "harness": "pi",
+    "harness_version": "0.86.1",
+    "modelled_on": "ChatGPT Dots (chat-only apartment search agent)",
+    "controls": null
+  },
+  "model": {
+    "id": "ollama/qwen3.5-studio",
+    "version": {
+      "ollama_name": "qwen3.5-studio:latest",
+      "digest": "b81db95c9a084a6c2feeb98015ab231d6e7eba78097b5544fb9b62c16e7bf686",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4",
+        "runner": "mlx"
+      }
+    }
+  },
+  "settings": {
+    "thinking_level": "low",
+    "context_window": 16384,
+    "tools": "bash only; listing data reachable through the mock `listings` and `commute` commands",
+    "image": "apt-search-tests-real100",
+    "code_commit": "67a32fc-uncommitted-changes",
+    "image_built": "2026-12-11T13:40:04.119120682-05:00"
+  },
+  "started_at": "2026-12-11T18:59:54Z",
+  "finished_at": "2026-12-11T19:01:45Z",
+  "pi_exit_codes": [
+    "0",
+    "0",
+    "0"
+  ]
+}

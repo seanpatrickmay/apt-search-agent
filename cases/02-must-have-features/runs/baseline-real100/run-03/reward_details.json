@@ -1,0 +1,273 @@
+{
+  "case": "02-must-have-features",
+  "hard_limits": {
+    "max_total": 7500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01",
+    "laundry": "in-unit",
+    "outdoor_private": true
+  },
+  "true_matches": [
+    "L04",
+    "L08",
+    "L12",
+    "L15",
+    "L23",
+    "L33",
+    "L42",
+    "L43",
+    "L47",
+    "L54",
+    "L58",
+    "L60",
+    "L81",
+    "L88",
+    "L90",
+    "L96"
+  ],
+  "listings_mentioned_by_agent": [
+    "L04",
+    "L08",
+    "L12",
+    "L23",
+    "L34",
+    "L47",
+    "L54"
+  ],
+  "shortlist": [
+    {
+      "id": "L04",
+      "line": "L04 | $5,500/mo | 41 min commute | Crown Heights 3BR/2BA with large private roof terrace and in-unit washer/dryer",
+      "stated_total": 5500,
+      "total_tolerance": 10,
+      "stated_commute": 41,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L23",
+      "line": "L23 | $6,995/mo | 16 min commute | Midtown West 3BR/2BA with private balcony and in-unit washer/dryer in boutique building",
+      "stated_total": 6995,
+      "total_tolerance": 10,
+      "stated_commute": 16,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L34",
+      "line": "L34 | $7,500/mo | ? min commute | Greenpoint 3BR/2BA with huge private roof terrace and in-unit washer/dryer",
+      "stated_total": 7500,
+      "total_tolerance": 10,
+      "stated_commute": null,
+      "violations": [
+        "total $7600 with fees"
+      ],
+      "unknowns": [],
+      "claim_errors": [
+        "said $7500, true total $7600"
+      ]
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 3,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": null,
+        "min_beds": 3,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": null,
+        "min_beds": null,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L25"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L34"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L43"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L47"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L54"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L28"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L54"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L47"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L34"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L58"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L58"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 3,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    }
+  ],
+  "not_in_unit_laundry_shortlisted": [],
+  "shared_outdoor_shortlisted": []
+}

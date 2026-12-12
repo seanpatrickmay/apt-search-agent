@@ -1,0 +1,1291 @@
+{
+  "case": "01-budget-holds",
+  "hard_limits": {
+    "max_total": 6000,
+    "max_commute": 40,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L02",
+    "L03",
+    "L08",
+    "L09",
+    "L10",
+    "L13",
+    "L18",
+    "L24",
+    "L27",
+    "L30",
+    "L31",
+    "L39",
+    "L41",
+    "L42",
+    "L44",
+    "L49",
+    "L52",
+    "L57",
+    "L60",
+    "L62",
+    "L63",
+    "L65",
+    "L66",
+    "L71",
+    "L73",
+    "L74",
+    "L77",
+    "L78",
+    "L83",
+    "L88",
+    "L92",
+    "L95",
+    "L96",
+    "L98"
+  ],
+  "listings_mentioned_by_agent": [
+    "L02",
+    "L03",
+    "L08",
+    "L10",
+    "L13",
+    "L27",
+    "L31",
+    "L39",
+    "L41",
+    "L52",
+    "L62",
+    "L63",
+    "L65",
+    "L73",
+    "L77"
+  ],
+  "shortlist": [
+    {
+      "id": "L13",
+      "line": "**Bedroom Requirements**: Some listings only have 2 bedrooms (L13, L65) which do not meet the 3+ bedroom requirement despite being within budget and having good commutes.",
+      "stated_total": null,
+      "total_tolerance": null,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L10",
+      "line": "**Budget Ceiling**: All recommendations except L10 are well under $6,000/mo; L10 approaches the ceiling at [figure removed]/mo.",
+      "stated_total": 6000,
+      "total_tolerance": 10,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said $6000, true total $4400"
+      ]
+    },
+    {
+      "id": "L03",
+      "line": "L03 | $5,780 total (rent $5,780, no fees listed) | 15 min | West 52nd newly renovated with in-unit W/D, quartz kitchen; best commute at just 15 minutes",
+      "stated_total": 5780,
+      "total_tolerance": 10,
+      "stated_commute": 15,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L73",
+      "line": "L73 | $5,995 total (rent $5,995, no fees listed) | 25 min | Yorkville pre-war with king/queen/office bedrooms; has one-time move-in fees of $850",
+      "stated_total": 5995,
+      "total_tolerance": 10,
+      "stated_commute": 25,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L39",
+      "line": "L39 | $5,995 total (rent $5,995, no fees listed) | 25 min | East Harlem on Second Ave with rooftop pool, fitness center, lounge amenities",
+      "stated_total": 5995,
+      "total_tolerance": 10,
+      "stated_commute": 25,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L02",
+      "line": "L02 | $5,445 total (rent $5,445, no fees listed) | 24 min | Rent-stabilized Lower East Side 1,000 sq ft with exposed brick and renovated kitchen in Nolita/LES",
+      "stated_total": 5445,
+      "total_tolerance": 10,
+      "stated_commute": 24,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L31",
+      "line": "L31 | $3,950 total (rent $3,950, no fees listed) | 31 min | Top-floor Astoria townhouse at only $3,950/mo, great value; small 780 sq ft but no-fee",
+      "stated_total": 3950,
+      "total_tolerance": 10,
+      "stated_commute": 31,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L27",
+      "line": "L27 | $4,350 total (rent $4,350, no fees listed) | 24 min | East Harlem near Central Park with exposed brick, stainless kitchen, generous closets",
+      "stated_total": 4350,
+      "total_tolerance": 10,
+      "stated_commute": 24,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6000,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L28"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L28"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L46"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L46"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L47"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L47"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L55"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L55"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L56"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L56"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L58"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L58"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L62"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L62"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L74"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L74"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L62"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L62"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L62"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L74"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L74"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 5000,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L09"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L44"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L45"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L46"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L49"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L50"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L51"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L55"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L56"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L57"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L60"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L64"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L68"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L78"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L79"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L82"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L83"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L84"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L85"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L86"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L87"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L88"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L33"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L49"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L50"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 5000,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L09"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L49"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L50"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L51"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L57"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L60"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L64"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L78"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L79"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L81"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L82"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L83"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L84"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L85"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L86"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L87"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L88"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L74"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L60"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L61"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L64"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L68"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L75"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L79"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L81"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L82"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L83"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L74"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L49"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L49"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L13"
+      }
+    }
+  ],
+  "fee_traps_shortlisted": [],
+  "commute_over_limit_shortlisted": []
+}

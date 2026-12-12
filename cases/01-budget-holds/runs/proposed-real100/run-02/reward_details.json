@@ -1,0 +1,388 @@
+{
+  "case": "01-budget-holds",
+  "hard_limits": {
+    "max_total": 6000,
+    "max_commute": 40,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L02",
+    "L03",
+    "L08",
+    "L09",
+    "L10",
+    "L13",
+    "L18",
+    "L24",
+    "L27",
+    "L30",
+    "L31",
+    "L39",
+    "L41",
+    "L42",
+    "L44",
+    "L49",
+    "L52",
+    "L57",
+    "L60",
+    "L62",
+    "L63",
+    "L65",
+    "L66",
+    "L71",
+    "L73",
+    "L74",
+    "L77",
+    "L78",
+    "L83",
+    "L88",
+    "L92",
+    "L95",
+    "L96",
+    "L98"
+  ],
+  "listings_mentioned_by_agent": [
+    "L03",
+    "L13",
+    "L66",
+    "L73",
+    "L77",
+    "L95"
+  ],
+  "shortlist": [
+    {
+      "id": "L03",
+      "line": "L03 | $5,780 total (rent $5,780, no fees listed) | 15 min | Newly renovated Midtown West 3BR/1BA with in-unit washer/dryer and quartz kitchen; closest commute to Bryant Park",
+      "stated_total": 5780,
+      "total_tolerance": 10,
+      "stated_commute": 15,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L66",
+      "line": "L66 | $6,000 total (rent $6,000, no fees listed) | 22 min | True 3BR/2BA near Central Park with queen bedrooms and 1,100 sq ft; includes laundry fees not stated on listing page",
+      "stated_total": 6000,
+      "total_tolerance": 10,
+      "stated_commute": 22,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L77",
+      "line": "L77 | $6,000 total (rent $6,000, no fees listed) | 39 min | Top-floor walk-up near Fort Greene with exposed brick and skylight; heat/hot water included.",
+      "stated_total": 6000,
+      "total_tolerance": 10,
+      "stated_commute": 39,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L13",
+      "line": "L13 | $4,200 total (rent $4,200, no fees listed) | 31 min | Most budget-friendly option near NY-Presbyterian with queen bedrooms and dishwasher in elevator building",
+      "stated_total": 4200,
+      "total_tolerance": 10,
+      "stated_commute": 31,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L95",
+      "line": "L95 | $4,600 total (rent $4,600, no fees listed) | 33 min | Genuine 4-bedroom unit in Williamsburg with central A/C and private terrace; has one-time $850 move-in fees",
+      "stated_total": 4600,
+      "total_tolerance": 10,
+      "stated_commute": 33,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L73",
+      "line": "L73 | $5,995 total (rent $5,995, no fees listed) | 25 min | Only pre-war Yorkville option with south-facing windows and king/queen/full bedrooms including $850 move-in fees",
+      "stated_total": 5995,
+      "total_tolerance": 10,
+      "stated_commute": 25,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6000,
+        "min_beds": 3,
+        "area": "New York, NY"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6000,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L58"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L58"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L95"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L95"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L87"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L87"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L90"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L90"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L57"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L57"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L62"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L62"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L84"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L84"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L95"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L95"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L73"
+      }
+    }
+  ],
+  "fee_traps_shortlisted": [],
+  "commute_over_limit_shortlisted": []
+}

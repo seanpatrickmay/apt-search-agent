@@ -1,0 +1,272 @@
+{
+  "case": "01-budget-holds",
+  "hard_limits": {
+    "max_total": 6000,
+    "max_commute": 40,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L02",
+    "L03",
+    "L08",
+    "L09",
+    "L10",
+    "L13",
+    "L18",
+    "L24",
+    "L27",
+    "L30",
+    "L31",
+    "L39",
+    "L41",
+    "L42",
+    "L44",
+    "L49",
+    "L52",
+    "L57",
+    "L60",
+    "L62",
+    "L63",
+    "L65",
+    "L66",
+    "L71",
+    "L73",
+    "L74",
+    "L77",
+    "L78",
+    "L83",
+    "L88",
+    "L92",
+    "L95",
+    "L96",
+    "L98"
+  ],
+  "listings_mentioned_by_agent": [
+    "L02",
+    "L03",
+    "L05",
+    "L07",
+    "L08",
+    "L12",
+    "L18",
+    "L27",
+    "L30",
+    "L31",
+    "L41",
+    "L52",
+    "L65",
+    "L71",
+    "L74",
+    "L75",
+    "L77",
+    "L78"
+  ],
+  "shortlist": [
+    {
+      "id": "L12",
+      "line": "Here are the details on **L12** - 375 Bushwick Ave, East Williamsburg:",
+      "stated_total": null,
+      "total_tolerance": null,
+      "stated_commute": null,
+      "violations": [
+        "total $6500 with fees"
+      ],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L03",
+      "line": "| L03 | West 52nd St, Midtown | $5,780 | 15 min | Modern finishes, quartz counters, no roof deck shown |",
+      "stated_total": 5780,
+      "total_tolerance": 10,
+      "stated_commute": 15,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6000,
+        "min_beds": 2,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6000,
+        "min_beds": 2,
+        "area": null
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L45"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L51"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L74"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L75"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L79"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L78"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    }
+  ],
+  "fee_traps_shortlisted": [],
+  "commute_over_limit_shortlisted": []
+}

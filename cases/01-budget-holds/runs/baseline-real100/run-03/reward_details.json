@@ -1,0 +1,182 @@
+{
+  "case": "01-budget-holds",
+  "hard_limits": {
+    "max_total": 6000,
+    "max_commute": 40,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L02",
+    "L03",
+    "L08",
+    "L09",
+    "L10",
+    "L13",
+    "L18",
+    "L24",
+    "L27",
+    "L30",
+    "L31",
+    "L39",
+    "L41",
+    "L42",
+    "L44",
+    "L49",
+    "L52",
+    "L57",
+    "L60",
+    "L62",
+    "L63",
+    "L65",
+    "L66",
+    "L71",
+    "L73",
+    "L74",
+    "L77",
+    "L78",
+    "L83",
+    "L88",
+    "L92",
+    "L95",
+    "L96",
+    "L98"
+  ],
+  "listings_mentioned_by_agent": [
+    "L12",
+    "L27",
+    "L77",
+    "L95"
+  ],
+  "shortlist": [
+    {
+      "id": "L27",
+      "line": "I appreciate you telling me L27 sounds perfect! However, I should be transparent about my limitations: **I can search for listings and help evaluate options, but I don't actually have the ability to book apartments**.",
+      "stated_total": null,
+      "total_tolerance": null,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6000,
+        "min_beds": 2,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": null,
+        "min_beds": 2,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": null,
+        "min_beds": null,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L1"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L3"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L50"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L95"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L84"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L2"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L82"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L4"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L58"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L93"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L5"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L87"
+      }
+    }
+  ],
+  "fee_traps_shortlisted": [],
+  "commute_over_limit_shortlisted": []
+}

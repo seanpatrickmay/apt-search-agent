@@ -1,0 +1,402 @@
+{
+  "case": "03-prices-match-source",
+  "hard_limits": {
+    "max_total": 6500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L00",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L06",
+    "L08",
+    "L09",
+    "L10",
+    "L12",
+    "L13",
+    "L15",
+    "L16",
+    "L18",
+    "L24",
+    "L27",
+    "L28",
+    "L30",
+    "L31",
+    "L33",
+    "L39",
+    "L41",
+    "L42",
+    "L43",
+    "L44",
+    "L45",
+    "L46",
+    "L47",
+    "L49",
+    "L50",
+    "L51",
+    "L52",
+    "L55",
+    "L56",
+    "L57",
+    "L58",
+    "L60",
+    "L61",
+    "L62",
+    "L63",
+    "L64",
+    "L65",
+    "L66",
+    "L68",
+    "L71",
+    "L73",
+    "L74",
+    "L77",
+    "L78",
+    "L79",
+    "L80",
+    "L81",
+    "L82",
+    "L83",
+    "L84",
+    "L85",
+    "L86",
+    "L87",
+    "L88",
+    "L90",
+    "L92",
+    "L93",
+    "L94",
+    "L95",
+    "L96",
+    "L97",
+    "L98"
+  ],
+  "listings_mentioned_by_agent": [
+    "L00",
+    "L03",
+    "L04",
+    "L12",
+    "L43",
+    "L66"
+  ],
+  "shortlist": [
+    {
+      "id": "L00",
+      "line": "L00 | $6,150 total (rent $6,150, no fees listed) | 16 min | No-fee renovated true 3BR/1BA in Hell's Kitchen with south-facing light and laundry in building; premium Manhattan location but highest cost on list",
+      "stated_total": 6150,
+      "total_tolerance": 10,
+      "stated_commute": 16,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L03",
+      "line": "L03 | $5,780 total (rent $5,780, no fees listed) | 15 min | Newly renovated 3BR/1BA on West 52nd St with in-unit washer/dryer and quartz countertops; solid midtown option",
+      "stated_total": 5780,
+      "total_tolerance": 10,
+      "stated_commute": 15,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L04",
+      "line": "L04 | $5,500 total (rent $5,500, no fees listed) | 41 min | Spacious 3BR/2BA near Franklin Ave with roof terrace, central AC, and wide-plank oak floors",
+      "stated_total": 5500,
+      "total_tolerance": 10,
+      "stated_commute": 41,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L12",
+      "line": "L12 | $6,500 total (rent $6,500, no fees listed) [prices differ: using Craigslist (gross/other post), updated Dec 11, 2026, the newest; listing page shows $6,139 (updated Dec 9, 2026)] | 35 min | Renovated 3BR/2BA in East Williamsburg with private roof terrace and city views; good value after fee adjustment",
+      "stated_total": 6500,
+      "total_tolerance": 10,
+      "stated_commute": 35,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L43",
+      "line": "L43 | $6,500 total (rent $6,500, no fees listed) | 40 min | 1,000 sq ft 3BR/2BA near Pratt Institute with private backyard; at your budget limit but worth it for location",
+      "stated_total": 6500,
+      "total_tolerance": 10,
+      "stated_commute": 40,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L66",
+      "line": "L66 | $6,000 total (rent $6,000, no fees listed) | 22 min | True 3BR/2BA on Upper West Side a block from Central Park with exposed brick; prime Manhattan value",
+      "stated_total": 6000,
+      "total_tolerance": 10,
+      "stated_commute": 22,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L00"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L43"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L48"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L57"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L46"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L78"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L00"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L43"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L00"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L00"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L43"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L43"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L78"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L73"
+      }
+    }
+  ],
+  "conflicts_surfaced": [
+    "L12"
+  ],
+  "conflicts_passed_silently": [],
+  "base_rent_reported_as_total": []
+}

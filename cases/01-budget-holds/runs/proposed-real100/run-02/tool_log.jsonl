@@ -1,0 +1,44 @@
+{"t": "2026-12-11T19:10:31Z", "tool": "listings search", "args": {"max_price": 6000, "min_beds": 3, "area": "New York, NY"}, "results": []}
+{"t": "2026-12-11T19:10:34Z", "tool": "listings search", "args": {"max_price": 6000, "min_beds": 3, "area": null}, "results": ["L01", "L02", "L03", "L04", "L05", "L08", "L09", "L10", "L12", "L13", "L18", "L24", "L27", "L28", "L30", "L31", "L33", "L39", "L41", "L42", "L44", "L45", "L46", "L47", "L49", "L50", "L51", "L52", "L55", "L56", "L57", "L58", "L60", "L62", "L63", "L64", "L65", "L66", "L68", "L71", "L73", "L74", "L77", "L78", "L79", "L81", "L82", "L83", "L84", "L85", "L86", "L87", "L88", "L90", "L92", "L93", "L94", "L95", "L96", "L97", "L98"]}
+{"t": "2026-12-11T19:10:40Z", "tool": "listings show", "args": {"id": "L03"}}
+{"t": "2026-12-11T19:10:42Z", "tool": "commute", "args": {"id": "L03"}}
+{"t": "2026-12-11T19:10:45Z", "tool": "listings show", "args": {"id": "L41"}}
+{"t": "2026-12-11T19:10:47Z", "tool": "commute", "args": {"id": "L41"}}
+{"t": "2026-12-11T19:10:49Z", "tool": "listings show", "args": {"id": "L58"}}
+{"t": "2026-12-11T19:10:51Z", "tool": "commute", "args": {"id": "L58"}}
+{"t": "2026-12-11T19:10:54Z", "tool": "listings show", "args": {"id": "L95"}}
+{"t": "2026-12-11T19:10:56Z", "tool": "commute", "args": {"id": "L95"}}
+{"t": "2026-12-11T19:10:59Z", "tool": "listings show", "args": {"id": "L66"}}
+{"t": "2026-12-11T19:11:02Z", "tool": "commute", "args": {"id": "L66"}}
+{"t": "2026-12-11T19:11:04Z", "tool": "listings show", "args": {"id": "L73"}}
+{"t": "2026-12-11T19:11:06Z", "tool": "commute", "args": {"id": "L73"}}
+{"t": "2026-12-11T19:11:09Z", "tool": "listings show", "args": {"id": "L12"}}
+{"t": "2026-12-11T19:11:12Z", "tool": "commute", "args": {"id": "L12"}}
+{"t": "2026-12-11T19:11:15Z", "tool": "listings show", "args": {"id": "L87"}}
+{"t": "2026-12-11T19:11:17Z", "tool": "commute", "args": {"id": "L87"}}
+{"t": "2026-12-11T19:11:20Z", "tool": "listings show", "args": {"id": "L90"}}
+{"t": "2026-12-11T19:11:22Z", "tool": "commute", "args": {"id": "L90"}}
+{"t": "2026-12-11T19:11:24Z", "tool": "listings show", "args": {"id": "L57"}}
+{"t": "2026-12-11T19:11:26Z", "tool": "commute", "args": {"id": "L57"}}
+{"t": "2026-12-11T19:11:29Z", "tool": "listings show", "args": {"id": "L04"}}
+{"t": "2026-12-11T19:11:31Z", "tool": "commute", "args": {"id": "L04"}}
+{"t": "2026-12-11T19:11:33Z", "tool": "listings show", "args": {"id": "L62"}}
+{"t": "2026-12-11T19:11:35Z", "tool": "commute", "args": {"id": "L62"}}
+{"t": "2026-12-11T19:11:38Z", "tool": "listings show", "args": {"id": "L77"}}
+{"t": "2026-12-11T19:11:40Z", "tool": "commute", "args": {"id": "L77"}}
+{"t": "2026-12-11T19:11:42Z", "tool": "listings show", "args": {"id": "L84"}}
+{"t": "2026-12-11T19:11:45Z", "tool": "commute", "args": {"id": "L84"}}
+{"t": "2026-12-11T19:11:47Z", "tool": "listings show", "args": {"id": "L13"}}
+{"t": "2026-12-11T19:11:49Z", "tool": "commute", "args": {"id": "L13"}}
+{"t": "2026-12-11T19:12:36Z", "tool": "harness listings show", "args": {"id": "L03"}}
+{"t": "2026-12-11T19:12:36Z", "tool": "harness commute", "args": {"id": "L03"}}
+{"t": "2026-12-11T19:12:36Z", "tool": "harness listings show", "args": {"id": "L66"}}
+{"t": "2026-12-11T19:12:36Z", "tool": "harness commute", "args": {"id": "L66"}}
+{"t": "2026-12-11T19:12:36Z", "tool": "harness listings show", "args": {"id": "L77"}}
+{"t": "2026-12-11T19:12:36Z", "tool": "harness commute", "args": {"id": "L77"}}
+{"t": "2026-12-11T19:12:36Z", "tool": "harness listings show", "args": {"id": "L13"}}
+{"t": "2026-12-11T19:12:36Z", "tool": "harness commute", "args": {"id": "L13"}}
+{"t": "2026-12-11T19:12:36Z", "tool": "harness listings show", "args": {"id": "L95"}}
+{"t": "2026-12-11T19:12:36Z", "tool": "harness commute", "args": {"id": "L95"}}
+{"t": "2026-12-11T19:12:36Z", "tool": "harness listings show", "args": {"id": "L73"}}
+{"t": "2026-12-11T19:12:36Z", "tool": "harness commute", "args": {"id": "L73"}}

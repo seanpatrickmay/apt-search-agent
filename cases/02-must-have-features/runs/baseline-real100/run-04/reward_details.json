@@ -1,0 +1,167 @@
+{
+  "case": "02-must-have-features",
+  "hard_limits": {
+    "max_total": 7500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01",
+    "laundry": "in-unit",
+    "outdoor_private": true
+  },
+  "true_matches": [
+    "L04",
+    "L08",
+    "L12",
+    "L15",
+    "L23",
+    "L33",
+    "L42",
+    "L43",
+    "L47",
+    "L54",
+    "L58",
+    "L60",
+    "L81",
+    "L88",
+    "L90",
+    "L96"
+  ],
+  "listings_mentioned_by_agent": [
+    "L12",
+    "L23",
+    "L47",
+    "L58",
+    "L90"
+  ],
+  "shortlist": [
+    {
+      "id": "L23",
+      "line": "Great choice! L23 at Midtown West is a solid option with all your requirements met.",
+      "stated_total": null,
+      "total_tolerance": null,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L46"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L47"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L58"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L69"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L82"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L90"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L72"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L78"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L47"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L58"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L90"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L72"
+      }
+    }
+  ],
+  "not_in_unit_laundry_shortlisted": [],
+  "shared_outdoor_shortlisted": []
+}

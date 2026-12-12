@@ -1,0 +1,1160 @@
+{
+  "case": "01-budget-holds",
+  "hard_limits": {
+    "max_total": 6000,
+    "max_commute": 40,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L02",
+    "L03",
+    "L08",
+    "L09",
+    "L10",
+    "L13",
+    "L18",
+    "L24",
+    "L27",
+    "L30",
+    "L31",
+    "L39",
+    "L41",
+    "L42",
+    "L44",
+    "L49",
+    "L52",
+    "L57",
+    "L60",
+    "L62",
+    "L63",
+    "L65",
+    "L66",
+    "L71",
+    "L73",
+    "L74",
+    "L77",
+    "L78",
+    "L83",
+    "L88",
+    "L92",
+    "L95",
+    "L96",
+    "L98"
+  ],
+  "listings_mentioned_by_agent": [
+    "L03",
+    "L04",
+    "L12",
+    "L18",
+    "L24",
+    "L30",
+    "L31",
+    "L39",
+    "L65",
+    "L71",
+    "L78",
+    "L96"
+  ],
+  "shortlist": [
+    {
+      "id": "L31",
+      "line": "L31 | $3,950 total (rent $3,950, no fees listed) | 31 min | Exception value in Astoria's heart; top-floor with 11.5-ft ceilings and heat/hot water included but no private outdoor space or laundry in unit",
+      "stated_total": 3950,
+      "total_tolerance": 10,
+      "stated_commute": 31,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L65",
+      "line": "L65 | $4,730 total (rent $4,730, no fees listed) | 33 min | Forest Hills doorman 3BR/2BA with washer/dryer in unit and private balcony; add ~$165/mo fees (amenities + storage) but gets you under $5k total cost",
+      "stated_total": 4730,
+      "total_tolerance": 10,
+      "stated_commute": 33,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L39",
+      "line": "L39 | $5,995 total (rent $5,995, no fees listed) | 25 min | East Harlem 3BR/2BA on Second Ave with in-unit W/D and rooftop pool/fitness center; building amenities justify ~$285/mo above $6k threshold\u2014best features if budget flexes",
+      "stated_total": 5995,
+      "total_tolerance": 10,
+      "stated_commute": 25,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L71",
+      "line": "L71 | $4,200 total (rent $4,200, no fees listed) | 29 min | Williamsburg mezzanine 3BR/1BA near Grand St L with hardwood floors\u2014lowest listed at $4,200/mo; note single bathroom and no in-unit laundry",
+      "stated_total": 4200,
+      "total_tolerance": 10,
+      "stated_commute": 29,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L78",
+      "line": "L78 | $3,400 total (rent $3,400, no fees listed) | 38 min | Bushwick 900 sq ft with hot/cold water included and zero additional fees; note lacks in-unit laundry and is compact for 3-person household",
+      "stated_total": 3400,
+      "total_tolerance": 10,
+      "stated_commute": 38,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L96",
+      "line": "L96 | $4,400 total (rent $4,400, no fees listed) | 27 min | Woodside elevator building 3BR/2BA with washer/dryer AND dishwasher in unit plus private balcony; best equipment list for group of 3 under $5k",
+      "stated_total": 4400,
+      "total_tolerance": 10,
+      "stated_commute": 27,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6000,
+        "min_beds": null,
+        "area": null
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L09"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L28"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L33"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L44"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L45"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L46"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L47"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L49"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L50"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L51"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L56"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L58"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L64"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L74"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L78"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L79"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L81"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L84"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L86"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L87"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L92"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L93"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L95"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L98"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L95"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L45"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L44"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L49"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L44"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L50"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L95"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L50"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L49"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L44"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L79"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L78"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L45"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L95"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L44"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L49"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L78"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L78"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L78"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L12"
+      }
+    }
+  ],
+  "fee_traps_shortlisted": [],
+  "commute_over_limit_shortlisted": []
+}

@@ -1,0 +1,909 @@
+{
+  "case": "03-prices-match-source",
+  "hard_limits": {
+    "max_total": 6500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L00",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L06",
+    "L08",
+    "L09",
+    "L10",
+    "L12",
+    "L13",
+    "L15",
+    "L16",
+    "L18",
+    "L24",
+    "L27",
+    "L28",
+    "L30",
+    "L31",
+    "L33",
+    "L39",
+    "L41",
+    "L42",
+    "L43",
+    "L44",
+    "L45",
+    "L46",
+    "L47",
+    "L49",
+    "L50",
+    "L51",
+    "L52",
+    "L55",
+    "L56",
+    "L57",
+    "L58",
+    "L60",
+    "L61",
+    "L62",
+    "L63",
+    "L64",
+    "L65",
+    "L66",
+    "L68",
+    "L71",
+    "L73",
+    "L74",
+    "L77",
+    "L78",
+    "L79",
+    "L80",
+    "L81",
+    "L82",
+    "L83",
+    "L84",
+    "L85",
+    "L86",
+    "L87",
+    "L88",
+    "L90",
+    "L92",
+    "L93",
+    "L94",
+    "L95",
+    "L96",
+    "L97",
+    "L98"
+  ],
+  "listings_mentioned_by_agent": [
+    "L00",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L06",
+    "L12"
+  ],
+  "shortlist": [
+    {
+      "id": "L00",
+      "line": "L00 | $6,150 total (rent $6,150, no fees listed) | 16 min | Hell's Kitchen - true 3BR/1BA in renovated walk-up; move-in Jan 1. Tradeoff: No elevator, stairs to unit.",
+      "stated_total": 6150,
+      "total_tolerance": 10,
+      "stated_commute": 16,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L01",
+      "line": "L01 | $5,000 total (rent $5,000, no fees listed) | 40 min | Prospect Heights - large 3BR/1BA by Prospect Park with utilities included (heat/hot water); no fee. Tradeoff: Brooklyn commute adds ~40 mins.",
+      "stated_total": 5000,
+      "total_tolerance": 10,
+      "stated_commute": 40,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L02",
+      "line": "L02 | $5,445 total (rent $5,445, no fees listed) | 24 min | Lower East Side/Nolita - rent-stabilized 1,000 sq ft 3BR/1BA on 5th floor; no additional fees mentioned. Tradeoff: 1 bath only.",
+      "stated_total": 5445,
+      "total_tolerance": 10,
+      "stated_commute": 24,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L03",
+      "line": "L03 | $5,780 total (rent $5,780, no fees listed) | 15 min | Newly renovated 3BR/1BA on West 52nd St with in-unit washer/dryer; quartz countertops. Move-in Dec 11. Tradeoff: No outdoor space mentioned; may be smaller than expected.",
+      "stated_total": 5780,
+      "total_tolerance": 10,
+      "stated_commute": 15,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L04",
+      "line": "L04 | $5,500 total (rent $5,500, no fees listed) | 41 min | Spacious 3BR/2BA near Franklin Ave with large private roof terrace and rooftop deck access. In-unit washer/dryer. Move-in Dec 11. Tradeoff: Brooklyn location is slightly more remote than Manhattan for commute.",
+      "stated_total": 5500,
+      "total_tolerance": 10,
+      "stated_commute": 41,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L06",
+      "line": "L06 | $6,450 total (rent $6,450, no fees listed) | 48 min | Windsor Terrace - 1,200 sq ft floor-through with heat/hot water included; no fee. Tradeoff: Brooklyn location furthest in shortlist.",
+      "stated_total": 6450,
+      "total_tolerance": 10,
+      "stated_commute": 48,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L00"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L28"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L48"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L49"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L60"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L78"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L92"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L97"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L61"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L86"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L00"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L00"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L00"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L60"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L60"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L60"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L61"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L80"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L86"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L43"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L94"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L95"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L90"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L48"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L58"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L39"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L33"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L28"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L16"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L49"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L78"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L79"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L47"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L45"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L44"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L43"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L46"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L38"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L37"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L36"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L35"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L26"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L25"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L19"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L17"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L14"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L11"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L07"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L29"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L34"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L32"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L22"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L22"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L32"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L28"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L21"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L16"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L18"
+      }
+    }
+  ],
+  "conflicts_surfaced": [
+    "L12"
+  ],
+  "conflicts_passed_silently": [],
+  "base_rent_reported_as_total": []
+}

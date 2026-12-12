@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "max_total_monthly": 6000,
+    "max_commute_min": 40,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01",
+    "must_haves": [],
+    "preferences": []
+  },
+  "inferred": {
+    "min_beds": "from the number of people"
+  }
+}

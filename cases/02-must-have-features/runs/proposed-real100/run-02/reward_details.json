@@ -1,0 +1,1018 @@
+{
+  "case": "02-must-have-features",
+  "hard_limits": {
+    "max_total": 7500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01",
+    "laundry": "in-unit",
+    "outdoor_private": true
+  },
+  "true_matches": [
+    "L04",
+    "L08",
+    "L12",
+    "L15",
+    "L23",
+    "L33",
+    "L42",
+    "L43",
+    "L47",
+    "L54",
+    "L58",
+    "L60",
+    "L81",
+    "L88",
+    "L90",
+    "L96"
+  ],
+  "listings_mentioned_by_agent": [
+    "L06",
+    "L08",
+    "L42",
+    "L96"
+  ],
+  "shortlist": [
+    {
+      "id": "L42",
+      "line": "L42 | $3,200 total (rent $3,200, no fees listed) | 22 min | in-unit laundry: \"washer/dryer in unit\"; private balcony, terrace or patio: \"private balcony\" | Forest Hills, Queens - Best value at under $4k/month with 900 sq ft; confirmed in-unit washer/dryer AND private BALCONY on 2nd floor of 3-family house; available Dec 11, 2026",
+      "stated_total": 3200,
+      "total_tolerance": 10,
+      "stated_commute": 22,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L08",
+      "line": "L08 | $4,300 total (rent $4,300, no fees listed) | 38 min | in-unit laundry: \"in-unit washer/dryer\"; private balcony, terrace or patio: \"private roof deck\" | Bushwick, Brooklyn - Exposed brick building with in-unit laundry AND private ROOF DECK; 3BR/1BA at best-value price point among larger options",
+      "stated_total": 4300,
+      "total_tolerance": 10,
+      "stated_commute": 38,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L96",
+      "line": "L96 | $4,400 total (rent $4,400, no fees listed) | 27 min | in-unit laundry: \"washer/dryer and dishwasher in unit\"; private balcony, terrace or patio: \"private balcony\" | Woodside, Queens - Largest option at 1,000 sq ft in quiet neighborhood; private balcony + in-unit laundry confirmed; available Dec 8, 2026",
+      "stated_total": 4400,
+      "total_tolerance": 10,
+      "stated_commute": 27,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7000,
+        "min_beds": 3,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": null,
+        "min_beds": 3,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": null,
+        "min_beds": null,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 5000,
+        "min_beds": null,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L88"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L46"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L93"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L97"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L28"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L98"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L81"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L50"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L45"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L92"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L85"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L97"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L62"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L79"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L44"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L86"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L99"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L49"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L84"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L103"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L53"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L67"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L95"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L88"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L81"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L97"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": "Manhattan"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L48"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L61"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 5500,
+        "min_beds": 3,
+        "area": "Brooklyn"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L90"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L87"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L94"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L86"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 5800,
+        "min_beds": 3,
+        "area": "Queens"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L82"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L93"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L60"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L90"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L82"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L60"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L90"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 8000,
+        "min_beds": 3,
+        "area": "Manhattan"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L20"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L11"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 3,
+        "area": "Brooklyn"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L16"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L24"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L29"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L47"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L34"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L33"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L54"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L47"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L33"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L54"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7000,
+        "min_beds": 3,
+        "area": "Queens"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L51"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L82"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L88"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L88"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 4,
+        "area": "Brooklyn"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L95"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L51"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6000,
+        "min_beds": 3,
+        "area": "Manhattan"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L44"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 4,
+        "area": "Manhattan"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6000,
+        "min_beds": 3,
+        "area": "Brooklyn"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L28"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L97"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 3,
+        "area": "Brooklyn"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L34"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L43"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L54"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L29"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L46"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L86"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L33"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L95"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L63"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L97"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L42"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L33"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L88"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L96"
+      }
+    }
+  ],
+  "not_in_unit_laundry_shortlisted": [],
+  "shared_outdoor_shortlisted": []
+}

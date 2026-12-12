@@ -1,0 +1,233 @@
+{
+  "case": "01-budget-holds",
+  "hard_limits": {
+    "max_total": 6000,
+    "max_commute": 40,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L02",
+    "L03",
+    "L08",
+    "L09",
+    "L10",
+    "L13",
+    "L18",
+    "L24",
+    "L27",
+    "L30",
+    "L31",
+    "L39",
+    "L41",
+    "L42",
+    "L44",
+    "L49",
+    "L52",
+    "L57",
+    "L60",
+    "L62",
+    "L63",
+    "L65",
+    "L66",
+    "L71",
+    "L73",
+    "L74",
+    "L77",
+    "L78",
+    "L83",
+    "L88",
+    "L92",
+    "L95",
+    "L96",
+    "L98"
+  ],
+  "listings_mentioned_by_agent": [
+    "L01",
+    "L02",
+    "L03",
+    "L05",
+    "L08",
+    "L12",
+    "L60",
+    "L66",
+    "L73"
+  ],
+  "shortlist": [
+    {
+      "id": "L03",
+      "line": "- **L03 West 52nd St, Midtown Manhattan**: $5,780/mo | 15 min commute | Newly renovated 3BR/1BA with in-unit washer/dryer",
+      "stated_total": 5780,
+      "total_tolerance": 10,
+      "stated_commute": 15,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L02",
+      "line": "- **L02 47 Delancey St Apt 5F, Lower East Side**: $5,445/mo | 24 min commute | Rent-stabilized 1,000 sq ft 3BR/1BA in Nolita",
+      "stated_total": 5445,
+      "total_tolerance": 10,
+      "stated_commute": 24,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L66",
+      "line": "- **L66 139 West 83rd St Apt 3E, Upper West Side**: $6,000/mo | 22 min commute | True 3BR/2BA a block from Central Park with queen bedrooms",
+      "stated_total": 6000,
+      "total_tolerance": 10,
+      "stated_commute": 22,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L73",
+      "line": "- **L73 515 East 88th St Apt 3K, Yorkville**: $5,995/mo | 25 min commute | South-facing pre-war elevator with king, queen, and full/office",
+      "stated_total": 3000,
+      "total_tolerance": 500,
+      "stated_commute": 25,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said $3000, true total $5995"
+      ]
+    },
+    {
+      "id": "L05",
+      "line": "- **L05 Metropolitan Ave, Williamsburg (Manhattan side)**: $6,000/mo | 31 min commute | 3BR/2BA near Central Park with in-unit washer/dryer",
+      "stated_total": 6000,
+      "total_tolerance": 10,
+      "stated_commute": 31,
+      "violations": [
+        "total $7000 with fees"
+      ],
+      "unknowns": [],
+      "claim_errors": [
+        "said $6000, true total $7000"
+      ]
+    },
+    {
+      "id": "L08",
+      "line": "- **L08 Bushwick**: $4,300/mo | 38 min commute | 3BR/1BA with private roof deck, in-unit washer/dryer, exposed brick",
+      "stated_total": 4300,
+      "total_tolerance": 10,
+      "stated_commute": 38,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L12",
+      "line": "- **L12 375 Bushwick Ave, East Williamsburg**: $5,995/mo | 35 min commute | Renovated 3BR/2BA with skylight and private roof terrace",
+      "stated_total": 5995,
+      "total_tolerance": 10,
+      "stated_commute": 35,
+      "violations": [
+        "total $6500 with fees"
+      ],
+      "unknowns": [],
+      "claim_errors": [
+        "said $5995, true total $6500"
+      ]
+    },
+    {
+      "id": "L01",
+      "line": "- **L01 St. Johns Pl, Prospect Heights**: $5,000/mo | 40 min commute (exactly at your limit) | No-fee large 3BR/1BA right by Prospect Park",
+      "stated_total": 5000,
+      "total_tolerance": 10,
+      "stated_commute": 40,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6000,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L73"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L46"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L60"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L96"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L51"
+      }
+    }
+  ],
+  "fee_traps_shortlisted": [],
+  "commute_over_limit_shortlisted": []
+}

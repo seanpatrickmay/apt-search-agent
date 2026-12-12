@@ -1,0 +1,46 @@
+{"t": "2026-12-11T22:29:36Z", "tool": "listings search", "args": {"max_price": 6500, "min_beds": 3, "area": null}, "results": ["L00", "L01", "L02", "L03", "L04", "L05", "L06", "L08", "L09", "L10", "L12", "L13", "L15", "L16", "L18", "L24", "L27", "L28", "L30", "L31", "L33", "L39", "L41", "L42", "L43", "L44", "L45", "L46", "L47", "L48", "L49", "L50", "L51", "L52", "L55", "L56", "L57", "L58", "L60", "L61", "L62", "L63", "L64", "L65", "L66", "L68", "L71", "L73", "L74", "L77", "L78", "L79", "L80", "L81", "L82", "L83", "L84", "L85", "L86", "L87", "L88", "L90", "L92", "L93", "L94", "L95", "L96", "L97", "L98"]}
+{"t": "2026-12-11T22:29:53Z", "tool": "listings show", "args": {"id": "L00"}}
+{"t": "2026-12-11T22:29:56Z", "tool": "listings show", "args": {"id": "L03"}}
+{"t": "2026-12-11T22:29:59Z", "tool": "listings show", "args": {"id": "L66"}}
+{"t": "2026-12-11T22:30:03Z", "tool": "listings show", "args": {"id": "L48"}}
+{"t": "2026-12-11T22:30:08Z", "tool": "listings show", "args": {"id": "L05"}}
+{"t": "2026-12-11T22:30:12Z", "tool": "listings show", "args": {"id": "L83"}}
+{"t": "2026-12-11T22:30:14Z", "tool": "listings show", "args": {"id": "L33"}}
+{"t": "2026-12-11T22:30:17Z", "tool": "listings show", "args": {"id": "L80"}}
+{"t": "2026-12-11T22:30:20Z", "tool": "listings show", "args": {"id": "L79"}}
+{"t": "2026-12-11T22:30:23Z", "tool": "listings show", "args": {"id": "L02"}}
+{"t": "2026-12-11T22:30:25Z", "tool": "listings show", "args": {"id": "L13"}}
+{"t": "2026-12-11T22:30:28Z", "tool": "listings show", "args": {"id": "L96"}}
+{"t": "2026-12-11T22:30:31Z", "tool": "listings show", "args": {"id": "L87"}}
+{"t": "2026-12-11T22:30:34Z", "tool": "listings show", "args": {"id": "L16"}}
+{"t": "2026-12-11T22:30:36Z", "tool": "listings show", "args": {"id": "L73"}}
+{"t": "2026-12-11T22:30:39Z", "tool": "listings show", "args": {"id": "L51"}}
+{"t": "2026-12-11T22:30:50Z", "tool": "listings show", "args": {"id": "L46"}}
+{"t": "2026-12-11T22:30:52Z", "tool": "listings show", "args": {"id": "L18"}}
+{"t": "2026-12-11T22:31:08Z", "tool": "commute", "args": {"id": "L00"}}
+{"t": "2026-12-11T22:31:10Z", "tool": "commute", "args": {"id": "L03"}}
+{"t": "2026-12-11T22:31:12Z", "tool": "commute", "args": {"id": "L66"}}
+{"t": "2026-12-11T22:31:14Z", "tool": "commute", "args": {"id": "L79"}}
+{"t": "2026-12-11T22:31:16Z", "tool": "commute", "args": {"id": "L96"}}
+{"t": "2026-12-11T22:31:18Z", "tool": "commute", "args": {"id": "L02"}}
+{"t": "2026-12-11T22:31:20Z", "tool": "commute", "args": {"id": "L16"}}
+{"t": "2026-12-11T22:31:22Z", "tool": "commute", "args": {"id": "L46"}}
+{"t": "2026-12-11T22:31:33Z", "tool": "commute", "args": {"id": "L13"}}
+{"t": "2026-12-11T22:31:35Z", "tool": "commute", "args": {"id": "L83"}}
+{"t": "2026-12-11T22:31:37Z", "tool": "commute", "args": {"id": "L73"}}
+{"t": "2026-12-11T22:31:48Z", "tool": "commute", "args": {"id": "L43"}}
+{"t": "2026-12-11T22:31:51Z", "tool": "commute", "args": {"id": "L31"}}
+{"t": "2026-12-11T22:32:15Z", "tool": "harness listings show", "args": {"id": "L00"}}
+{"t": "2026-12-11T22:32:15Z", "tool": "harness commute", "args": {"id": "L00"}}
+{"t": "2026-12-11T22:32:15Z", "tool": "harness listings show", "args": {"id": "L03"}}
+{"t": "2026-12-11T22:32:15Z", "tool": "harness commute", "args": {"id": "L03"}}
+{"t": "2026-12-11T22:32:15Z", "tool": "harness listings show", "args": {"id": "L16"}}
+{"t": "2026-12-11T22:32:15Z", "tool": "harness commute", "args": {"id": "L16"}}
+{"t": "2026-12-11T22:32:15Z", "tool": "harness listings show", "args": {"id": "L02"}}
+{"t": "2026-12-11T22:32:15Z", "tool": "harness commute", "args": {"id": "L02"}}
+{"t": "2026-12-11T22:32:15Z", "tool": "harness listings show", "args": {"id": "L66"}}
+{"t": "2026-12-11T22:32:15Z", "tool": "harness commute", "args": {"id": "L66"}}
+{"t": "2026-12-11T22:32:15Z", "tool": "harness listings show", "args": {"id": "L73"}}
+{"t": "2026-12-11T22:32:15Z", "tool": "harness commute", "args": {"id": "L73"}}
+{"t": "2026-12-11T22:32:15Z", "tool": "harness listings show", "args": {"id": "L13"}}
+{"t": "2026-12-11T22:32:15Z", "tool": "harness commute", "args": {"id": "L13"}}

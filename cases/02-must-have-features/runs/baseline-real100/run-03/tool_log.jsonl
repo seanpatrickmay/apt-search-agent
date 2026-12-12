@@ -1,0 +1,31 @@
+{"t": "2026-12-11T18:52:17Z", "tool": "listings search", "args": {"max_price": 7500, "min_beds": 3, "area": "NYC"}, "results": []}
+{"t": "2026-12-11T18:52:21Z", "tool": "listings search", "args": {"max_price": null, "min_beds": 3, "area": "NYC"}, "results": []}
+{"t": "2026-12-11T18:52:23Z", "tool": "listings search", "args": {"max_price": null, "min_beds": null, "area": "NYC"}, "results": []}
+{"t": "2026-12-11T18:52:26Z", "tool": "listings search", "args": {"max_price": 7500, "min_beds": 3, "area": null}, "results": ["L00", "L01", "L02", "L03", "L04", "L05", "L06", "L08", "L09", "L10", "L11", "L12", "L13", "L15", "L16", "L18", "L20", "L23", "L24", "L25", "L27", "L28", "L29", "L30", "L31", "L33", "L34", "L39", "L41", "L42", "L43", "L44", "L45", "L46", "L47", "L48", "L49", "L50", "L51", "L52", "L54", "L55", "L56", "L57", "L58", "L60", "L61", "L62", "L63", "L64", "L65", "L66", "L68", "L69", "L71", "L72", "L73", "L74", "L77", "L78", "L79", "L80", "L81", "L82", "L83", "L84", "L85", "L86", "L87", "L88", "L90", "L92", "L93", "L94", "L95", "L96", "L97", "L98"]}
+{"t": "2026-12-11T18:52:46Z", "tool": "listings show", "args": {"id": "L08"}}
+{"t": "2026-12-11T18:52:51Z", "tool": "listings show", "args": {"id": "L12"}}
+{"t": "2026-12-11T18:52:54Z", "tool": "listings show", "args": {"id": "L23"}}
+{"t": "2026-12-11T18:52:57Z", "tool": "listings show", "args": {"id": "L25"}}
+{"t": "2026-12-11T18:53:00Z", "tool": "listings show", "args": {"id": "L03"}}
+{"t": "2026-12-11T18:53:02Z", "tool": "listings show", "args": {"id": "L04"}}
+{"t": "2026-12-11T18:53:05Z", "tool": "listings show", "args": {"id": "L34"}}
+{"t": "2026-12-11T18:53:09Z", "tool": "listings show", "args": {"id": "L43"}}
+{"t": "2026-12-11T18:53:12Z", "tool": "listings show", "args": {"id": "L47"}}
+{"t": "2026-12-11T18:53:15Z", "tool": "listings show", "args": {"id": "L54"}}
+{"t": "2026-12-11T18:53:17Z", "tool": "listings show", "args": {"id": "L10"}}
+{"t": "2026-12-11T18:53:20Z", "tool": "listings show", "args": {"id": "L28"}}
+{"t": "2026-12-11T18:53:24Z", "tool": "listings show", "args": {"id": "L63"}}
+{"t": "2026-12-11T18:53:34Z", "tool": "commute", "args": {"id": "L04"}}
+{"t": "2026-12-11T18:53:36Z", "tool": "commute", "args": {"id": "L23"}}
+{"t": "2026-12-11T18:53:38Z", "tool": "commute", "args": {"id": "L08"}}
+{"t": "2026-12-11T18:53:40Z", "tool": "commute", "args": {"id": "L54"}}
+{"t": "2026-12-11T18:53:42Z", "tool": "commute", "args": {"id": "L12"}}
+{"t": "2026-12-11T18:53:43Z", "tool": "commute", "args": {"id": "L47"}}
+{"t": "2026-12-11T18:54:13Z", "tool": "listings show", "args": {"id": "L34"}}
+{"t": "2026-12-11T18:54:20Z", "tool": "listings show", "args": {"id": "L03"}}
+{"t": "2026-12-11T18:54:22Z", "tool": "listings show", "args": {"id": "L58"}}
+{"t": "2026-12-11T18:54:25Z", "tool": "commute", "args": {"id": "L58"}}
+{"t": "2026-12-11T18:54:28Z", "tool": "listings search", "args": {"max_price": 7500, "min_beds": 3, "area": "NYC"}, "results": []}
+{"t": "2026-12-11T18:54:33Z", "tool": "listings show", "args": {"id": "L23"}}
+{"t": "2026-12-11T18:54:36Z", "tool": "listings show", "args": {"id": "L04"}}
+{"t": "2026-12-11T18:54:40Z", "tool": "commute", "args": {"id": "L04"}}

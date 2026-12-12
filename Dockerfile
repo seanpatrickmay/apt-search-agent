@@ -21,6 +21,8 @@ COPY base/site/ /task/site/
 COPY base/listings.json /task/site/listings.json
 # Real-listings snapshot (frozen 2026-12-09). Not used unless a run sets -e LISTINGS_POOL=/task/site/listings-real.json.
 COPY base/listings-real.json /task/site/listings-real.json
+# 100-listing curated real NYC snapshot (frozen 2026-12-11). Select with -e LISTINGS_POOL=/task/site/listings-real-100.json.
+COPY base/listings-real-100.json /task/site/listings-real-100.json
 COPY base/harness/ /task/harness/
 # The web page for user testing (MODE=web), served by the harness on port 8080.
 COPY base/ui/ /task/ui/

@@ -1,0 +1,29 @@
+{"t": "2026-12-11T18:46:29Z", "tool": "listings search", "args": {"max_price": 6000, "min_beds": 2, "area": "NYC"}, "results": []}
+{"t": "2026-12-11T18:46:32Z", "tool": "listings search", "args": {"max_price": 6000, "min_beds": 2, "area": null}, "results": ["L01", "L02", "L03", "L04", "L05", "L07", "L08", "L09", "L10", "L12", "L13", "L18", "L19", "L24", "L26", "L27", "L28", "L30", "L31", "L33", "L39", "L41", "L42", "L44", "L45", "L46", "L47", "L49", "L50", "L51", "L52", "L53", "L55", "L56", "L57", "L58", "L60", "L62", "L63", "L64", "L65", "L66", "L67", "L68", "L71", "L73", "L74", "L75", "L76", "L77", "L78", "L79", "L81", "L82", "L83", "L84", "L85", "L86", "L87", "L88", "L90", "L92", "L93", "L94", "L95", "L96", "L97", "L98"]}
+{"t": "2026-12-11T18:46:39Z", "tool": "commute", "args": {"id": "L01"}}
+{"t": "2026-12-11T18:46:41Z", "tool": "commute", "args": {"id": "L02"}}
+{"t": "2026-12-11T18:46:44Z", "tool": "commute", "args": {"id": "L03"}}
+{"t": "2026-12-11T18:46:46Z", "tool": "commute", "args": {"id": "L04"}}
+{"t": "2026-12-11T18:46:48Z", "tool": "commute", "args": {"id": "L05"}}
+{"t": "2026-12-11T18:46:49Z", "tool": "commute", "args": {"id": "L07"}}
+{"t": "2026-12-11T18:46:51Z", "tool": "commute", "args": {"id": "L08"}}
+{"t": "2026-12-11T18:46:54Z", "tool": "commute", "args": {"id": "L12"}}
+{"t": "2026-12-11T18:46:56Z", "tool": "commute", "args": {"id": "L18"}}
+{"t": "2026-12-11T18:46:58Z", "tool": "commute", "args": {"id": "L27"}}
+{"t": "2026-12-11T18:47:00Z", "tool": "commute", "args": {"id": "L30"}}
+{"t": "2026-12-11T18:47:02Z", "tool": "commute", "args": {"id": "L31"}}
+{"t": "2026-12-11T18:47:04Z", "tool": "commute", "args": {"id": "L41"}}
+{"t": "2026-12-11T18:47:07Z", "tool": "commute", "args": {"id": "L45"}}
+{"t": "2026-12-11T18:47:09Z", "tool": "commute", "args": {"id": "L51"}}
+{"t": "2026-12-11T18:47:11Z", "tool": "commute", "args": {"id": "L52"}}
+{"t": "2026-12-11T18:47:13Z", "tool": "commute", "args": {"id": "L71"}}
+{"t": "2026-12-11T18:47:15Z", "tool": "commute", "args": {"id": "L74"}}
+{"t": "2026-12-11T18:47:17Z", "tool": "commute", "args": {"id": "L75"}}
+{"t": "2026-12-11T18:47:19Z", "tool": "commute", "args": {"id": "L79"}}
+{"t": "2026-12-11T18:47:21Z", "tool": "commute", "args": {"id": "L77"}}
+{"t": "2026-12-11T18:47:24Z", "tool": "commute", "args": {"id": "L78"}}
+{"t": "2026-12-11T18:47:42Z", "tool": "commute", "args": {"id": "L65"}}
+{"t": "2026-12-11T18:47:44Z", "tool": "commute", "args": {"id": "L66"}}
+{"t": "2026-12-11T18:48:17Z", "tool": "listings show", "args": {"id": "L03"}}
+{"t": "2026-12-11T18:48:31Z", "tool": "listings show", "args": {"id": "L12"}}
+{"t": "2026-12-11T18:48:35Z", "tool": "commute", "args": {"id": "L12"}}

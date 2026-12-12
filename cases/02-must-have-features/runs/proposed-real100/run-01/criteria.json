@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "max_total_monthly": 7500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01",
+    "must_haves": [
+      {
+        "feature": "in-unit laundry",
+        "counts_as": "in-unit laundry",
+        "does_not_count": ""
+      },
+      {
+        "feature": "private balcony, terrace or patio",
+        "counts_as": "private balcony, terrace or patio",
+        "does_not_count": ""
+      }
+    ],
+    "preferences": []
+  },
+  "inferred": {}
+}

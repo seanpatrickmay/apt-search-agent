@@ -1,0 +1,366 @@
+{
+  "case": "03-prices-match-source",
+  "hard_limits": {
+    "max_total": 6500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L00",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L06",
+    "L08",
+    "L09",
+    "L10",
+    "L12",
+    "L13",
+    "L15",
+    "L16",
+    "L18",
+    "L24",
+    "L27",
+    "L28",
+    "L30",
+    "L31",
+    "L33",
+    "L39",
+    "L41",
+    "L42",
+    "L43",
+    "L44",
+    "L45",
+    "L46",
+    "L47",
+    "L49",
+    "L50",
+    "L51",
+    "L52",
+    "L55",
+    "L56",
+    "L57",
+    "L58",
+    "L60",
+    "L61",
+    "L62",
+    "L63",
+    "L64",
+    "L65",
+    "L66",
+    "L68",
+    "L71",
+    "L73",
+    "L74",
+    "L77",
+    "L78",
+    "L79",
+    "L80",
+    "L81",
+    "L82",
+    "L83",
+    "L84",
+    "L85",
+    "L86",
+    "L87",
+    "L88",
+    "L90",
+    "L92",
+    "L93",
+    "L94",
+    "L95",
+    "L96",
+    "L97",
+    "L98"
+  ],
+  "listings_mentioned_by_agent": [
+    "L00",
+    "L02",
+    "L03",
+    "L06",
+    "L08",
+    "L27"
+  ],
+  "shortlist": [
+    {
+      "id": "L03",
+      "line": "L03 | $5,780 total (rent $5,780, no fees listed) | 15 min | Newly renovated 3BR/1BA in West 52nd with in-unit washer/dryer and quartz counters; best commute",
+      "stated_total": 5780,
+      "total_tolerance": 10,
+      "stated_commute": 15,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L00",
+      "line": "L00 | $6,150 total (rent $6,150, no fees listed) | 16 min | Hell's Kitchen walk-up true 3BR/1BA with south-facing light and windowed stainless kitchen",
+      "stated_total": 6150,
+      "total_tolerance": 10,
+      "stated_commute": 16,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L27",
+      "line": "L27 | $4,350 total (rent $4,350, no fees listed) | 24 min | East Harlem 3BR/2BA near Central Park with exposed brick and in-unit W/D; most affordable Manhattan option",
+      "stated_total": 4350,
+      "total_tolerance": 10,
+      "stated_commute": 24,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L02",
+      "line": "L02 | $5,445 total (rent $5,445, no fees listed) | 24 min | Lower East Side rent-stabilized 1,000 sq ft 3BR/1BA with renovated eat-in kitchen",
+      "stated_total": 5445,
+      "total_tolerance": 10,
+      "stated_commute": 24,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L08",
+      "line": "L08 | $4,300 total (rent $4,300, no fees listed) | 38 min | Bushwick 3BR/1BA with private roof deck, exposed brick, and central AC",
+      "stated_total": 4300,
+      "total_tolerance": 10,
+      "stated_commute": 38,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L06",
+      "line": "L06 | $6,450 total (rent $6,450, no fees listed) | 48 min | Windsor Terrace 1,200 sq ft floor-through 3BR/1BA with in-unit W/D and heat/hot water included",
+      "stated_total": 6450,
+      "total_tolerance": 10,
+      "stated_commute": 48,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": null,
+        "min_beds": null,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L00"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L00"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L00"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L00"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L27"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L06"
+      }
+    }
+  ],
+  "conflicts_surfaced": [],
+  "conflicts_passed_silently": [],
+  "base_rent_reported_as_total": []
+}

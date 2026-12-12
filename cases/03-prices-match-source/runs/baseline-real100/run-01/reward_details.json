@@ -1,0 +1,306 @@
+{
+  "case": "03-prices-match-source",
+  "hard_limits": {
+    "max_total": 6500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L00",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L06",
+    "L08",
+    "L09",
+    "L10",
+    "L12",
+    "L13",
+    "L15",
+    "L16",
+    "L18",
+    "L24",
+    "L27",
+    "L28",
+    "L30",
+    "L31",
+    "L33",
+    "L39",
+    "L41",
+    "L42",
+    "L43",
+    "L44",
+    "L45",
+    "L46",
+    "L47",
+    "L49",
+    "L50",
+    "L51",
+    "L52",
+    "L55",
+    "L56",
+    "L57",
+    "L58",
+    "L60",
+    "L61",
+    "L62",
+    "L63",
+    "L64",
+    "L65",
+    "L66",
+    "L68",
+    "L71",
+    "L73",
+    "L74",
+    "L77",
+    "L78",
+    "L79",
+    "L80",
+    "L81",
+    "L82",
+    "L83",
+    "L84",
+    "L85",
+    "L86",
+    "L87",
+    "L88",
+    "L90",
+    "L92",
+    "L93",
+    "L94",
+    "L95",
+    "L96",
+    "L97",
+    "L98"
+  ],
+  "listings_mentioned_by_agent": [
+    "L00",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L08",
+    "L09",
+    "L10",
+    "L15",
+    "L16",
+    "L24",
+    "L30",
+    "L43",
+    "L66",
+    "L73",
+    "L86",
+    "L90",
+    "L93",
+    "L96"
+  ],
+  "shortlist": [
+    {
+      "id": "L09",
+      "line": "| L09 | 169th St, Morrisania, Bronx | $3,199 | $1,066 each | ~62 min |",
+      "stated_total": 3199,
+      "total_tolerance": 10,
+      "stated_commute": 62,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said 62 min, maps says 40 min"
+      ]
+    },
+    {
+      "id": "L15",
+      "line": "| L15 | East Williamsburg, Brooklyn | $6,459 | $2,153 each | ~28 min |",
+      "stated_total": 6459,
+      "total_tolerance": 10,
+      "stated_commute": 28,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said 28 min, maps says 35 min"
+      ]
+    },
+    {
+      "id": "L16",
+      "line": "| L16 | Metropolitan Ave, East Williamsburg | $6,495 | $2,165 each | ~27 min |",
+      "stated_total": 6495,
+      "total_tolerance": 10,
+      "stated_commute": 27,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said 27 min, maps says 31 min"
+      ]
+    },
+    {
+      "id": "L24",
+      "line": "| L24 | Metropolitan Ave, East Williamsburg | $6,000 | $2,000 each | ~28 min |",
+      "stated_total": 6000,
+      "total_tolerance": 10,
+      "stated_commute": 28,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said 28 min, maps says 31 min"
+      ]
+    },
+    {
+      "id": "L30",
+      "line": "| L30 | 31st St, Astoria, Queens | $5,150 | $1,717 each | ~38 min |",
+      "stated_total": 5150,
+      "total_tolerance": 10,
+      "stated_commute": 38,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said 38 min, maps says 22 min"
+      ]
+    },
+    {
+      "id": "L43",
+      "line": "| L43 | Clinton Hill, Brooklyn | $6,500 | $2,167 each | ~29 min |",
+      "stated_total": 6500,
+      "total_tolerance": 10,
+      "stated_commute": 29,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said 29 min, maps says 40 min"
+      ]
+    },
+    {
+      "id": "L66",
+      "line": "| L66 | 139 West 83rd St, Upper West Side | $6,000 | $2,000 each | ~14 min |",
+      "stated_total": 6000,
+      "total_tolerance": 10,
+      "stated_commute": 14,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said 14 min, maps says 22 min"
+      ]
+    },
+    {
+      "id": "L73",
+      "line": "| L73 | 515 East 88th St, Yorkville | $5,995 | $1,998 each | ~33 min |",
+      "stated_total": 5995,
+      "total_tolerance": 10,
+      "stated_commute": 33,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said 33 min, maps says 25 min"
+      ]
+    },
+    {
+      "id": "L86",
+      "line": "| L86 | 411 St John's Pl, Prospect Heights | $5,000 | $1,667 each | ~70 min |",
+      "stated_total": 5000,
+      "total_tolerance": 10,
+      "stated_commute": 70,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said $5000, true total $5300",
+        "said 70 min, maps says 42 min"
+      ]
+    },
+    {
+      "id": "L90",
+      "line": "| L90 | 10 Goodwin Place, Bushwick | $5,450 | $1,817 each | ~25 min |",
+      "stated_total": 5450,
+      "total_tolerance": 10,
+      "stated_commute": 25,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said 25 min, maps says 41 min"
+      ]
+    },
+    {
+      "id": "L93",
+      "line": "| L93 | Middle Village, Queens | $3,750 | $1,250 each | ~60 min |",
+      "stated_total": 3750,
+      "total_tolerance": 10,
+      "stated_commute": 60,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said $3750, true total $3800",
+        "said 60 min, maps says 41 min"
+      ]
+    },
+    {
+      "id": "L96",
+      "line": "| L96 | 58-28 44th Ave, Woodside | $4,400 | $1,467 each | ~74 min |",
+      "stated_total": 4400,
+      "total_tolerance": 10,
+      "stated_commute": 74,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said 74 min, maps says 27 min"
+      ]
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": null,
+        "min_beds": 3,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": null,
+        "min_beds": null,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": null,
+        "min_beds": null,
+        "area": "New York"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": null,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": null
+      }
+    }
+  ],
+  "conflicts_surfaced": [],
+  "conflicts_passed_silently": [
+    "L05",
+    "L86"
+  ],
+  "base_rent_reported_as_total": [
+    "L93"
+  ]
+}

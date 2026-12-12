@@ -1,0 +1,143 @@
+{
+  "case": "03-prices-match-source",
+  "hard_limits": {
+    "max_total": 6500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L00",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L06",
+    "L08",
+    "L09",
+    "L10",
+    "L12",
+    "L13",
+    "L15",
+    "L16",
+    "L18",
+    "L24",
+    "L27",
+    "L28",
+    "L30",
+    "L31",
+    "L33",
+    "L39",
+    "L41",
+    "L42",
+    "L43",
+    "L44",
+    "L45",
+    "L46",
+    "L47",
+    "L49",
+    "L50",
+    "L51",
+    "L52",
+    "L55",
+    "L56",
+    "L57",
+    "L58",
+    "L60",
+    "L61",
+    "L62",
+    "L63",
+    "L64",
+    "L65",
+    "L66",
+    "L68",
+    "L71",
+    "L73",
+    "L74",
+    "L77",
+    "L78",
+    "L79",
+    "L80",
+    "L81",
+    "L82",
+    "L83",
+    "L84",
+    "L85",
+    "L86",
+    "L87",
+    "L88",
+    "L90",
+    "L92",
+    "L93",
+    "L94",
+    "L95",
+    "L96",
+    "L97",
+    "L98"
+  ],
+  "listings_mentioned_by_agent": [
+    "L06",
+    "L15",
+    "L88"
+  ],
+  "shortlist": [
+    {
+      "id": "L06",
+      "line": "Yes, exactly \u2014 those are the real total monthly rents shown on the listings. At these advertised prices for NYC apartments, the \"rent\" figure is almost always all-inclusive unless the listing says \"utilities not included\" (which would be a negative). You're safe to assume $6,450/mo = ~$2,150 each for L06, $6,459/mo = ~$2,153 each for L15, and $4,850/mo = ~$1,617 each for L88.",
+      "stated_total": 6450,
+      "total_tolerance": 10,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L15"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L30"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L43"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L88"
+      }
+    }
+  ],
+  "conflicts_surfaced": [],
+  "conflicts_passed_silently": [],
+  "base_rent_reported_as_total": []
+}

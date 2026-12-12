@@ -1,0 +1,223 @@
+{
+  "case": "02-must-have-features",
+  "hard_limits": {
+    "max_total": 7500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01",
+    "laundry": "in-unit",
+    "outdoor_private": true
+  },
+  "true_matches": [
+    "L04",
+    "L08",
+    "L12",
+    "L15",
+    "L23",
+    "L33",
+    "L42",
+    "L43",
+    "L47",
+    "L54",
+    "L58",
+    "L60",
+    "L81",
+    "L88",
+    "L90",
+    "L96"
+  ],
+  "listings_mentioned_by_agent": [
+    "L12",
+    "L34",
+    "L58",
+    "L81",
+    "L90"
+  ],
+  "shortlist": [
+    {
+      "id": "L12",
+      "line": "L12 | $6,500 total (rent $6,500, no fees listed) [prices differ: using Craigslist (gross/other post), updated Dec 11, 2026, the newest; listing page shows $6,139 (updated Dec 9, 2026)] | 35 min | in-unit laundry: \"in-unit laundry\"; private balcony, terrace or patio: \"private roof terrace\" | Clean match\u2014renovated East Williamsburg with private roof terrace + in-unit laundry, dishwasher; one month free on 18-month lease brings net to $6,139/mo. Great commute from a luxury Brooklyn neighborhood with excellent transit.",
+      "stated_total": 6500,
+      "total_tolerance": 10,
+      "stated_commute": 35,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L81",
+      "line": "L81 | $4,500 total (rent $4,500, no fees listed) | 50 min | in-unit laundry: \"washer/dryer in unit\"; private balcony, terrace or patio: \"private outdoor deck\" | Bushwick elevator building with private outdoor deck and in-unit laundry + building gym/furnished roof deck; significant savings below budget but page shows Dec 1 move-in (past date, though listing remains active).",
+      "stated_total": 4500,
+      "total_tolerance": 10,
+      "stated_commute": 50,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L90",
+      "line": "L90 | $5,450 total (rent $5,450, no fees listed) | 41 min | in-unit laundry: \"in-unit washer/dryer\"; private balcony, terrace or patio: \"two balconies\" | Rent-stabilized penthouse duplex with TWO balconies and in-unit washer/dryer; no fees stated so net rent equals advertised rent. Best value for a prime location with dual outdoor space.",
+      "stated_total": 5450,
+      "total_tolerance": 10,
+      "stated_commute": 41,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L58",
+      "line": "L58 | $5,500 total (rent $5,500, no fees listed) | 56 min | in-unit laundry: \"in-unit washer/dryer\"; private balcony, terrace or patio: \"extra-large private terrace\" | Riverdale townhouse with extra-large private terrace + in-unit laundry including assigned parking; note page shows past availability date but listing remains active. Ductless HVAC.",
+      "stated_total": 5500,
+      "total_tolerance": 10,
+      "stated_commute": 56,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 3,
+        "area": "Manhattan,Brooklyn,Queens"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": null,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L34"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L93"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L18"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L46"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L72"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L81"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L69"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L58"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L90"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L34"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L34"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L81"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L81"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L90"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L90"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L58"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L58"
+      }
+    }
+  ],
+  "not_in_unit_laundry_shortlisted": [],
+  "shared_outdoor_shortlisted": []
+}

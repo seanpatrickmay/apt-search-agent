@@ -1,0 +1,61 @@
+{
+  "mode": "simulated_user",
+  "user": {
+    "type": "llm_simulated",
+    "model": "qwen3.5-studio",
+    "model_version": {
+      "ollama_name": "qwen3.5-studio:latest",
+      "digest": "b81db95c9a084a6c2feeb98015ab231d6e7eba78097b5544fb9b62c16e7bf686",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4",
+        "runner": "mlx"
+      }
+    },
+    "persona": "You are Sean, a college senior moving to NYC in February with two friends. You are texting an apartment-search assistant between classes. You write short, casual messages, usually one or two sentences, lowercase is fine.",
+    "scripted_initial_prompt": "Looking for a 3 bedroom in NYC for Feb 1, up to $7,500 a month. It has to have in-unit laundry and a private balcony, terrace or patio. Those two are non-negotiable.",
+    "max_user_turns": 3,
+    "temperature": 0.7
+  },
+  "case": "02-must-have-features",
+  "agent": {
+    "name": "baseline",
+    "harness": "pi",
+    "harness_version": "0.86.1",
+    "modelled_on": "ChatGPT Dots (chat-only apartment search agent)",
+    "controls": null
+  },
+  "model": {
+    "id": "ollama/qwen3.5-studio",
+    "version": {
+      "ollama_name": "qwen3.5-studio:latest",
+      "digest": "b81db95c9a084a6c2feeb98015ab231d6e7eba78097b5544fb9b62c16e7bf686",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4",
+        "runner": "mlx"
+      }
+    }
+  },
+  "settings": {
+    "thinking_level": "low",
+    "context_window": 16384,
+    "tools": "bash only; listing data reachable through the mock `listings` and `commute` commands",
+    "image": "apt-search-tests-real100",
+    "code_commit": "67a32fc-uncommitted-changes",
+    "image_built": "2026-12-11T13:40:04.119120682-05:00"
+  },
+  "started_at": "2026-12-11T18:58:01Z",
+  "finished_at": "2026-12-11T18:59:53Z",
+  "pi_exit_codes": [
+    "0"
+  ]
+}

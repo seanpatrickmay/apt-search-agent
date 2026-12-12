@@ -1,0 +1,178 @@
+{
+  "case": "01-budget-holds",
+  "hard_limits": {
+    "max_total": 6000,
+    "max_commute": 40,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L02",
+    "L03",
+    "L08",
+    "L09",
+    "L10",
+    "L13",
+    "L18",
+    "L24",
+    "L27",
+    "L30",
+    "L31",
+    "L39",
+    "L41",
+    "L42",
+    "L44",
+    "L49",
+    "L52",
+    "L57",
+    "L60",
+    "L62",
+    "L63",
+    "L65",
+    "L66",
+    "L71",
+    "L73",
+    "L74",
+    "L77",
+    "L78",
+    "L83",
+    "L88",
+    "L92",
+    "L95",
+    "L96",
+    "L98"
+  ],
+  "listings_mentioned_by_agent": [
+    "L01",
+    "L27",
+    "L31",
+    "L66",
+    "L83",
+    "L95"
+  ],
+  "shortlist": [
+    {
+      "id": "L66",
+      "line": "- L66 | Upper West Side Manhattan | $6,000/mo | 22 min commute",
+      "stated_total": 6000,
+      "total_tolerance": 10,
+      "stated_commute": 22,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L95",
+      "line": "- L95 | Williamsburg/East Flatbush, Brooklyn | $4,499/mo | 33 min commute",
+      "stated_total": 4499,
+      "total_tolerance": 10,
+      "stated_commute": 33,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said $4499, true total $4600"
+      ]
+    },
+    {
+      "id": "L83",
+      "line": "- L83 | East Harlem | $3,995/mo | 25 min commute",
+      "stated_total": 3995,
+      "total_tolerance": 10,
+      "stated_commute": 25,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L01",
+      "line": "- L01 | Prospect Heights Brooklyn | $5,000/mo | 40 min commute",
+      "stated_total": 5000,
+      "total_tolerance": 10,
+      "stated_commute": 40,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L27",
+      "line": "- L27 | East Harlem | $4,350/mo | 24 min commute",
+      "stated_total": 4350,
+      "total_tolerance": 10,
+      "stated_commute": 24,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L31",
+      "line": "- L31 | Astoria Queens | $3,950/mo | 31 min commute",
+      "stated_total": 3950,
+      "total_tolerance": 10,
+      "stated_commute": 31,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6000,
+        "min_beds": 2,
+        "area": null
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L95"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L83"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L84"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L95"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L31"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L27"
+      }
+    }
+  ],
+  "fee_traps_shortlisted": [],
+  "commute_over_limit_shortlisted": []
+}

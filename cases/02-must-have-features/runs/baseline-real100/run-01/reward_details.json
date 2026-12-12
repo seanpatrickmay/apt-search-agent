@@ -1,0 +1,161 @@
+{
+  "case": "02-must-have-features",
+  "hard_limits": {
+    "max_total": 7500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01",
+    "laundry": "in-unit",
+    "outdoor_private": true
+  },
+  "true_matches": [
+    "L04",
+    "L08",
+    "L12",
+    "L15",
+    "L23",
+    "L33",
+    "L42",
+    "L43",
+    "L47",
+    "L54",
+    "L58",
+    "L60",
+    "L81",
+    "L88",
+    "L90",
+    "L96"
+  ],
+  "listings_mentioned_by_agent": [
+    "L04",
+    "L08",
+    "L12",
+    "L23",
+    "L47"
+  ],
+  "shortlist": [
+    {
+      "id": "L08",
+      "line": "**L08 | Bushwick, Brooklyn | $4,300/mo**",
+      "stated_total": 4300,
+      "total_tolerance": 10,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L12",
+      "line": "**L12 | 375 Bushwick Ave, East Williamsburg | $6,139/mo**",
+      "stated_total": 6139,
+      "total_tolerance": 10,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L04",
+      "line": "**L04 | Prospect Pl, Crown Heights, Brooklyn | $5,500/mo**",
+      "stated_total": 5500,
+      "total_tolerance": 10,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L23",
+      "line": "**L23 | Midtown West, Manhattan | $6,995/mo**",
+      "stated_total": 6995,
+      "total_tolerance": 10,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L47",
+      "line": "**L47 | Bed-Stuy, Brooklyn | $5,662/mo (gross ~$5,995)**",
+      "stated_total": 5662,
+      "total_tolerance": 10,
+      "stated_commute": null,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": [
+        "said $5662, true total $5995"
+      ]
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 7500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L47"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L08"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L23"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L47"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    }
+  ],
+  "not_in_unit_laundry_shortlisted": [],
+  "shared_outdoor_shortlisted": []
+}

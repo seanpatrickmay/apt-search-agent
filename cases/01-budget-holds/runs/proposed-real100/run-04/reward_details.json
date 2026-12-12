@@ -1,0 +1,363 @@
+{
+  "case": "01-budget-holds",
+  "hard_limits": {
+    "max_total": 6000,
+    "max_commute": 40,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L02",
+    "L03",
+    "L08",
+    "L09",
+    "L10",
+    "L13",
+    "L18",
+    "L24",
+    "L27",
+    "L30",
+    "L31",
+    "L39",
+    "L41",
+    "L42",
+    "L44",
+    "L49",
+    "L52",
+    "L57",
+    "L60",
+    "L62",
+    "L63",
+    "L65",
+    "L66",
+    "L71",
+    "L73",
+    "L74",
+    "L77",
+    "L78",
+    "L83",
+    "L88",
+    "L92",
+    "L95",
+    "L96",
+    "L98"
+  ],
+  "listings_mentioned_by_agent": [
+    "L03",
+    "L12",
+    "L13",
+    "L41",
+    "L52",
+    "L66",
+    "L71"
+  ],
+  "shortlist": [
+    {
+      "id": "L03",
+      "line": "L03 | $5,780 total (rent $5,780, no fees listed) | 15 min | Midtown West renovated with quartz kitchen; fastest commute but leaves minimal room for fees",
+      "stated_total": 5780,
+      "total_tolerance": 10,
+      "stated_commute": 15,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L66",
+      "line": "L66 | $6,000 total (rent $6,000, no fees listed) | 22 min | Upper West Side near Central Park; prime location with queen bedrooms but tight to budget",
+      "stated_total": 6000,
+      "total_tolerance": 10,
+      "stated_commute": 22,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L41",
+      "line": "L41 | $4,795 total (rent $4,795, no fees listed) | 28 min | Morningside Heights near Columbia with queen bedrooms; great value with room for upgrades",
+      "stated_total": 4795,
+      "total_tolerance": 10,
+      "stated_commute": 28,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L52",
+      "line": "L52 | $4,395 total (rent $4,395, no fees listed) | 28 min | 4BR/2BA in Central Harlem gut-renovated with soaking tubs and 10 closets; most spacious at lowest price",
+      "stated_total": 4395,
+      "total_tolerance": 10,
+      "stated_commute": 28,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L13",
+      "line": "L13 | $4,200 total (rent $4,200, no fees listed) | 31 min | Washington Heights large apartment near NY-Presbyterian; good value for Manhattan commute",
+      "stated_total": 4200,
+      "total_tolerance": 10,
+      "stated_commute": 31,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L71",
+      "line": "L71 | $4,200 total (rent $4,200, no fees listed) | 29 min | East Williamsburg top-floor mezzanine with high ceilings; best price in Brooklyn",
+      "stated_total": 4200,
+      "total_tolerance": 10,
+      "stated_commute": 29,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6000,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L46"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L84"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L46"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L65"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L77"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L66"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L41"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L52"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L71"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L12"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L12"
+      }
+    }
+  ],
+  "fee_traps_shortlisted": [],
+  "commute_over_limit_shortlisted": []
+}
