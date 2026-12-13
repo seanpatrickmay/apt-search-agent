@@ -341,5 +341,5 @@ Then change the caption to the case it shows (01, 02 or 03).
 -->
 
 <!--
-Demo: our agent on one test case (rubric: a recorded video is fine, no partial credit; it must show the agent working on a test case). Video doesn't play in the PDF export, so the PDF shows the still frame and the link under it. The link goes to the same file on main (the repo is private, so it opens only for people with repo access; swap in an unlisted YouTube/Drive URL for graders).
+Demo: our agent on one test case (rubric: a recorded video is fine, no partial credit; it must show the agent working on a test case). Video doesn't play in the PDF export, so the PDF shows the still frame and the link under it. The link goes to the unlisted YouTube copy (youtu.be/Vw3xVX02py4), which graders can open.
 -->
