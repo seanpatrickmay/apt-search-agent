@@ -1,0 +1,19 @@
+# Render blueprint: one Docker web service serving the apartment-search demo (proposed agent, case 01) on Mixlayer.
+# Dashboard: New > Blueprint > pick this repo, then paste MIXLAYER_API_KEY when asked.
+services:
+  - type: web
+    name: apt-search-demo
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free               # 512 MB is enough (about 30 MB idle). Spins down after 15 min idle; the chat resets.
+    healthCheckPath: /healthz
+    envVars:
+      - { key: LLM_BACKEND, value: mixlayer }
+      - { key: MIXLAYER_MODEL, value: qwen/qwen3.5-4b-free }
+      - { key: MIXLAYER_API_KEY, sync: false }   # set in the dashboard, never committed
+      - { key: ACCESS_PASSWORD, sync: false }    # optional: leave blank for an open site
+      - { key: MODE, value: web }
+      - { key: PUBLIC_DEMO, value: "1" }
+      - { key: CASE, value: 01-budget-holds }
+      - { key: AGENT, value: proposed }
+      - { key: OUT, value: /tmp/output }

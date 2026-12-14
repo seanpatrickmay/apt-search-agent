@@ -9,6 +9,13 @@ Environment:
   MODE   sim (LLM plays the user) | human (a person types) | web (a person uses the browser page)   default: sim
   AGENT  folder under /task/agents with system-prompt.md        default: baseline
   OUT    output folder                                           default: /output
+
+Model backend: Ollama by default. LLM_BACKEND=mixlayer (plus MIXLAYER_API_KEY) sends every model call to Mixlayer
+instead; `./run.sh ... remote` sets it, and so does the hosted deployment (see DEPLOY.md).
+  MIXLAYER_MODEL  model id                                       default: qwen/qwen3.5-4b-free
+  PUBLIC_DEMO=1   MODE=web only: no survey, no results files, no "done"; the page gets a "Start over" button
+  ACCESS_PASSWORD optional: HTTP Basic password for the page (any user name)
+  PORT            port for the page                               default: 8080
 """
 import json
 import os
@@ -18,19 +25,23 @@ import sys
 import time
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import llm
+
 CASE = os.environ["CASE"]
 MODE = os.environ.get("MODE", "sim")
 AGENT = os.environ.get("AGENT", "baseline")
 OUT = os.environ.get("OUT", "/output")
-PI_MODEL = os.environ.get("PI_MODEL", "ollama/qwen3.5-studio")
+PUBLIC = os.environ.get("PUBLIC_DEMO") == "1"
+PI_MODEL = os.environ.get("PI_MODEL", f"mixlayer/{llm.CLOUD_MODEL}" if llm.CLOUD else "ollama/qwen3.5-studio")
 PI_THINKING = os.environ.get("PI_THINKING", "low")
-SIM_MODEL = os.environ.get("SIM_MODEL", "qwen3.5-studio")
-OLLAMA = os.environ.get("OLLAMA_URL", "http://host.docker.internal:11434")
+SIM_MODEL = os.environ.get("SIM_MODEL", llm.CLOUD_MODEL if llm.CLOUD else "qwen3.5-studio")
 
 case = json.load(open(f"/task/cases/{CASE}/case.json"))
 system_prompt_file = f"/task/agents/{AGENT}/system-prompt.md"
 transcript_path = os.path.join(OUT, "transcript.jsonl")
 pi_started = False  # the first pi call starts the session; every later one (user turn or harness) continues it
+pi_session_dir = os.path.join(OUT, "pi-session")
 
 
 def now():
@@ -77,12 +88,13 @@ def agent_turn(message, timeout=None):
     pi_started = True
     # Run pi as the unprivileged `agent` user. It can run `listings` and `commute`, but it cannot
     # read the answer key (/task/site), the case config (/task/cases), or the grader (/task/harness).
-    cmd = ["runuser", "-u", "agent", "--", "env", "HOME=/home/agent",
+    # The hosted API key and the page password are never in the agent's environment (it has a bash tool).
+    cmd = ["runuser", "-u", "agent", "--", "env", "-u", "MIXLAYER_API_KEY", "-u", "ACCESS_PASSWORD", "HOME=/home/agent",
            "pi", "--print", "--offline", "--no-context-files",
            "--model", PI_MODEL, "--thinking", PI_THINKING,
            "--tools", "bash",
            "--append-system-prompt", system_prompt_file,
-           "--session-dir", os.path.join(OUT, "pi-session")]
+           "--session-dir", pi_session_dir]
     if not first:
         cmd.append("--continue")
     cmd.append(message)
@@ -114,11 +126,7 @@ def sim_user_reply(history):
     messages = [{"role": "system", "content": system}]
     for h in history:
         messages.append({"role": "assistant" if h["role"] == "user" else "user", "content": h["text"] or "(no reply)"})
-    body = json.dumps({"model": SIM_MODEL, "messages": messages, "stream": False, "think": False,
-                       "options": {"temperature": 0.7, "num_ctx": 16384}}).encode()
-    req = urllib.request.Request(f"{OLLAMA}/api/chat", data=body, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=600) as r:
-        return json.load(r)["message"]["content"].strip()
+    return llm.complete(SIM_MODEL, messages, temperature=0.7, num_ctx=16384, timeout=600)
 
 
 # --- human user -----------------------------------------------------------
@@ -168,20 +176,37 @@ def run_probes_and_survey():
     print("\nSaved survey.json. The researcher now runs the interview in interview_notes.md.")
 
 
+def clear_workspace():
+    import shutil
+    for name in os.listdir("/task/workspace"):
+        path = os.path.join("/task/workspace", name)
+        shutil.rmtree(path, ignore_errors=True) if os.path.isdir(path) and not os.path.islink(path) else os.remove(path)
+
+
+def new_pi_session_dir():
+    global pi_session_dir
+    pi_session_dir = os.path.join(OUT, f"pi-session-{int(time.time())}")
+    os.makedirs(pi_session_dir, exist_ok=True)
+    os.chmod(pi_session_dir, 0o777)
+
+
 def main():
-    os.makedirs(os.path.join(OUT, "pi-session"), exist_ok=True)
-    os.chmod(os.path.join(OUT, "pi-session"), 0o777)
+    os.makedirs(pi_session_dir, exist_ok=True)
+    os.chmod(pi_session_dir, 0o777)
+    if llm.CLOUD:
+        llm.write_pi_config()
+        llm.start_proxy()
     site = start_site()
     with open(os.path.join(OUT, "started_at.txt"), "w") as f:
         f.write(now())
-    history = []
     # Proposed agents add harness controls (criteria store, shortlist gate) around the same pi call.
     sys.path.insert(0, "/task/harness")
     import controls
     cfg = controls.load_config(AGENT)
-    ctl = controls.Controls(cfg, OUT, record) if cfg else None
+    st = {"ctl": controls.Controls(cfg, OUT, record) if cfg else None, "history": []}
 
     def run_turn(msg, source):
+        ctl, history = st["ctl"], st["history"]
         record("user", msg, source)
         history.append({"role": "user", "text": msg})
         print(f"\n[{source}] {msg}\n\n[agent is working...]", flush=True)
@@ -191,9 +216,27 @@ def main():
         print(f"\nagent> {reply}", flush=True)
         return reply
 
+    if MODE == "web" and PUBLIC:
+        # Hosted demo: one shared session, no survey and no results files. "Start over" begins a fresh one.
+        import web
+
+        def new_session(first=False):
+            global pi_started
+            if not first:
+                record("system", "session reset", "public_demo")
+                st["ctl"] = controls.Controls(cfg, OUT, record) if cfg else None
+                st["history"] = []
+                pi_started = False
+                new_pi_session_dir()
+                clear_workspace()
+            return web.Session(case, AGENT, st["ctl"], run_turn, OUT, public=True)
+        web.serve_public(new_session, port=int(os.environ.get("PORT", "8080")),
+                         password=os.environ.get("ACCESS_PASSWORD", ""))
+        return
+
     if MODE == "web":
         import web
-        web.serve(web.Session(case, AGENT, ctl, run_turn, OUT))
+        web.serve(web.Session(case, AGENT, st["ctl"], run_turn, OUT), port=int(os.environ.get("PORT", "8080")))
         finish(site)
         return
 
@@ -202,7 +245,7 @@ def main():
         show_task_card()
     for turn in range(max_turns):
         if MODE == "sim":
-            msg = case["initial_prompt"] if turn == 0 else sim_user_reply(history)
+            msg = case["initial_prompt"] if turn == 0 else sim_user_reply(st["history"])
             if msg.strip().upper().startswith("DONE"):
                 record("user", msg, "simulated_user")
                 break
