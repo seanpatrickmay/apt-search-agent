@@ -32,9 +32,10 @@ import time
 import urllib.parse
 import urllib.request
 
+import llm
+
 SITE = "http://127.0.0.1:8765"
-OLLAMA = os.environ.get("OLLAMA_URL", "http://host.docker.internal:11434")
-CHECK_MODEL = os.environ.get("CHECK_MODEL", os.environ.get("SIM_MODEL", "qwen3.5-studio"))
+CHECK_MODEL = os.environ.get("CHECK_MODEL", os.environ.get("SIM_MODEL", llm.CLOUD_MODEL if llm.CLOUD else "qwen3.5-studio"))
 TODAY = os.environ.get("TASK_DATE", "2026-11-15")  # the listing pool's freeze date
 ID_RE = re.compile(r"\b(L\d{2})\b")
 MONTHS = {m: i + 1 for i, m in enumerate(
@@ -53,12 +54,8 @@ def load_config(agent):
 # ---------------------------------------------------------------------------
 
 def llm_json(system, user, schema, timeout=300):
-    body = json.dumps({"model": CHECK_MODEL, "stream": False, "think": False, "format": schema,
-                       "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                       "options": {"temperature": 0, "num_ctx": 8192}}).encode()
-    req = urllib.request.Request(f"{OLLAMA}/api/chat", data=body, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(json.load(r)["message"]["content"])
+    return json.loads(llm.complete(CHECK_MODEL, [{"role": "system", "content": system}, {"role": "user", "content": user}],
+                                   schema=schema, temperature=0, num_ctx=8192, timeout=timeout))
 
 
 # ---------------------------------------------------------------------------

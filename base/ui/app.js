@@ -501,6 +501,15 @@ $("#input").addEventListener("keydown", (e) => {
 });
 
 $("#done-btn").addEventListener("click", async () => {
+  if (state?.public) {  // hosted demo: no survey; start a fresh session instead
+    if (!confirm("Start over? This clears the chat and the shortlist.")) return;
+    const r = await fetch("/api/reset", { method: "POST" });
+    if (!r.ok) { alert("The assistant is still working. Try again when it has replied."); return; }
+    firstMessageFilled = false;
+    $("#input").value = "";
+    poll();
+    return;
+  }
   if (!confirm("Finish the task? You won't be able to send more messages.")) return;
   await fetch("/api/done", { method: "POST" });
   poll();
@@ -517,6 +526,7 @@ async function poll() {
   }
   document.body.classList.toggle("chat-only", !state.controls);
   $("#task-text").textContent = state.task_card;
+  $("#done-btn").textContent = state.public ? "Start over" : "I'm done";
   renderChat();
   if (state.controls) { renderCriteria(); renderList(); renderMap(); }
   $("#finished").hidden = !state.done;
