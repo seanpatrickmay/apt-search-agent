@@ -1,0 +1,56 @@
+{
+  "mode": "user_testing",
+  "user": {
+    "type": "human",
+    "tester": "user3",
+    "interface": "web page"
+  },
+  "case": "03-prices-match-source",
+  "agent": {
+    "name": "proposed",
+    "harness": "pi",
+    "harness_version": "0.86.1",
+    "modelled_on": "ChatGPT Dots (chat-only apartment search agent)",
+    "controls": {
+      "criteria_store": true,
+      "shortlist_gate": true,
+      "format_gate": true,
+      "format_retries": 1,
+      "require_show": true,
+      "retry_timeout_s": 90,
+      "revise_rounds": 2,
+      "min_matches": 3,
+      "max_checks_per_round": 8,
+      "max_rows": 6
+    }
+  },
+  "model": {
+    "id": "ollama/qwen3.5-studio",
+    "version": {
+      "ollama_name": "qwen3.5-studio:latest",
+      "digest": "b81db95c9a084a6c2feeb98015ab231d6e7eba78097b5544fb9b62c16e7bf686",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4",
+        "runner": "mlx"
+      }
+    }
+  },
+  "settings": {
+    "thinking_level": "low",
+    "context_window": 16384,
+    "tools": "bash only; listing data reachable through the mock `listings` and `commute` commands",
+    "image": "apt-search-tests",
+    "code_commit": "cd5cc62",
+    "image_built": "2026-12-11T15:40:27.034478541-05:00"
+  },
+  "started_at": "2026-12-14T01:35:50Z",
+  "finished_at": "2026-12-14T01:56:31Z",
+  "pi_exit_codes": [
+    "0"
+  ]
+}

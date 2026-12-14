@@ -86,16 +86,16 @@ Grouped by the four control-plane layers (Model, Harness, Interface, Governance)
     <div class="group">
       <div class="ghead">Model</div>
       <div class="notes one">
-        <div class="change"><b>Model judges; code does the math</b></div>
+        <div class="change"><span class="bk">Rounded rents, guessed fees</span><span class="fix"><b>Model judges; code does the math</b></span></div>
       </div>
     </div>
     <div class="group">
       <div class="ghead">Harness</div>
       <div class="notes two">
-        <div class="change"><b>Limits re-read every message</b></div>
-        <div class="change"><b>Code re-checks every listing</b></div>
-        <div class="change"><b>Must-haves need a quote from the&nbsp;page</b></div>
-        <div class="change"><b>Every listing must be opened</b></div>
+        <div class="change"><span class="bk">“Under 6k” drifted upward</span><span class="fix"><b>Limits re-read every message</b></span></div>
+        <div class="change"><span class="bk">Base rent sent as the total</span><span class="fix"><b>Code re-checks every listing</b></span></div>
+        <div class="change"><span class="bk">Unverified must&#8209;haves sent</span><span class="fix"><b>Must-haves need a quote from the&nbsp;page</b></span></div>
+        <div class="change"><span class="bk">Recommended unopened listings</span><span class="fix"><b>Every listing must be opened</b></span></div>
       </div>
     </div>
   </div>
@@ -103,14 +103,14 @@ Grouped by the four control-plane layers (Model, Harness, Interface, Governance)
     <div class="group">
       <div class="ghead">Interface</div>
       <div class="notes one">
-        <div class="change"><b>Shortlist written by code</b></div>
-        <div class="change"><b>Web page: map, shortlist,&nbsp;limits</b></div>
+        <div class="change"><span class="bk">One unit, two prices</span><span class="fix"><b>Shortlist written by code</b></span></div>
+        <div class="change"><span class="bk">111 messages, no overview</span><span class="fix"><b>Web page: map, shortlist,&nbsp;limits</b></span></div>
       </div>
     </div>
     <div class="group">
       <div class="ghead">Governance</div>
       <div class="notes one">
-        <div class="change"><b>Only the user relaxes a&nbsp;limit</b></div>
+        <div class="change"><span class="bk">Limits quietly relaxed</span><span class="fix"><b>Only the user relaxes a&nbsp;limit</b></span></div>
       </div>
     </div>
   </div>
@@ -125,29 +125,41 @@ If asked whether it's overfit: the checks read only what the agent reads (listin
 .board { display: grid; grid-template-columns: 1.55fr 1fr; gap: 30px; margin-top: 4px; }
 .board .col { display: flex; flex-direction: column; gap: 24px; }
 .ghead { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); margin-bottom: 10px; line-height: 1.2; }
-.notes { display: grid; gap: 16px; grid-auto-rows: 98px; }
+.notes { display: grid; gap: 16px; grid-auto-rows: 100px; }
 .notes.two { grid-template-columns: 1fr 1fr; }
 .change {
   background: var(--accent-soft);
   border: 1px solid #c9daf2;
   border-left: 4px solid var(--accent);
   border-radius: 5px;
-  padding: 14px 18px 14px 16px;
+  padding: 10px 14px 10px 14px;
   box-shadow: 0 1px 2px rgba(23,87,172,.08), 0 3px 8px rgba(23,87,172,.05);
   display: flex;
-  align-items: center;
-  gap: 10px;
-  line-height: 1.24;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
 }
-.change::before {
+.bk {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.fix {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  line-height: 1.2;
+}
+.fix::before {
   content: '→';
   color: var(--accent);
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 700;
   flex: none;
 }
-.change b {
-  font-size: 20.5px;
+.fix b {
+  font-size: 18px;
   font-weight: 650;
   color: var(--ink);
 }
@@ -238,84 +250,6 @@ Model vs code, if asked: the agent is the only part that searches and decides. T
 
 ---
 
-# The model’s prose slipped; the checked shortlist didn’t
-
-<div class="ui-wrap">
-  <div class="ui-shot">
-    <img src="/agent-web-ui.png" alt="Case 03 web UI: Verified Shortlist on the left shows L21 at $5,800 (Upper East Side, $200 under budget) and L24 at $5,995 (Fort Greene, Brooklyn, $5 under budget) among 5 verified units; chat prose on the right wrongly calls L21 and L24 slightly over budget and implies Manhattan" />
-    <div class="hl hl-bad" style="left:57.7%; top:76.9%; width:38.4%; height:7.7%">
-      <i class="badge bad">1</i>
-    </div>
-    <div class="hl hl-ok" style="left:1.0%; top:44.8%; width:54.8%; height:20.5%">
-      <i class="badge ok">2</i>
-    </div>
-  </div>
-  <div class="ui-notes">
-    <div class="cmp-card bad">
-      <div class="cmp-head"><i class="badge bad">1</i><span>Model’s chat prose</span></div>
-      <p class="cmp-quote">“…true Manhattan proximity despite being slightly over your budget threshold, L21 and L24…”</p>
-      <ul class="cmp-list">
-        <li>Calls L21 &amp; L24 <b>over budget</b></li>
-        <li>Lumps <b>L24</b> into Manhattan</li>
-        <li>Mentions only <b>3 of 5</b> units</li>
-      </ul>
-    </div>
-    <div class="cmp-card ok">
-      <div class="cmp-head"><i class="badge ok">2</i><span>Code-checked shortlist</span></div>
-      <div class="cmp-rows">
-        <div class="cmp-row"><b>L21</b><span>Upper East Side, Manhattan<br/><b>$5,800</b> · <em>$200 under budget</em></span></div>
-        <div class="cmp-row"><b>L24</b><span>Fort Greene, <b>Brooklyn</b><br/><b>$5,995</b> · <em>$5 under budget</em></span></div>
-      </div>
-      <div class="cmp-foot">All <b>5</b> verified units, fees &amp; commutes</div>
-    </div>
-  </div>
-</div>
-
-<p class="ui-truth"><b>The code-checked shortlist is the source of truth</b> — numbers and locations come from code, not the model.</p>
-
-<!--
-Web mode, case 03 (<= $6,000/mo total incl. fees, < 40 min to Bryant Park, 3+ BR, Feb 1), after the first search on the simplified web UI (base/ui, served by base/harness/web.py). The page puts editable hard limits, map pins, the code-checked Verified Shortlist, and chat side by side.
-Even in this real case-03 run, the 4B model's closing chat line slipped: it calls L21 and L24 "slightly over your budget threshold" and implies Manhattan proximity for both, while mentioning only 3 of the 5 shortlisted units (leaving out L10 and L20).
-Right beside it, the Verified Shortlist written by code has the facts straight: L21 is $5,800/mo ($200 under the $6,000 limit, Upper East Side, Manhattan) and L24 is $5,995/mo ($5 under, Fort Greene, Brooklyn), alongside all 5 verified matches with their fee breakdowns, commutes, and resolved price conflict on L10.
-Why this matters: the harness strips unbacked dollar and minute figures from chat prose, but it can't stop qualitative prose slips ("over your budget threshold", wrong borough, omitting units). That is the point of the harness and UI: numbers, locations, and limit checks come from code reading the listing pages, so the code-checked shortlist is the source of truth and the chat is just commentary.
--->
-
-<style>
-h1 { font-size: 32px !important; margin-bottom: 14px !important; white-space: nowrap; }
-.ui-wrap { display: grid; grid-template-columns: 576px 1fr; gap: 18px; height: 360px; align-items: stretch; }
-.ui-shot { position: relative; width: 576px; height: 360px; }
-.ui-shot img { display: block; width: 100%; height: 100%; object-fit: fill; border: 1px solid var(--line); border-radius: 5px; }
-.hl { position: absolute; border-radius: 4px; pointer-events: none; box-sizing: border-box; }
-.hl-bad { border: 2.5px solid #b42318; background: rgba(180, 35, 24, 0.12); }
-.hl-ok { border: 2.5px solid var(--accent); background: rgba(23, 87, 172, 0.08); }
-.badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; font-style: normal; font-size: 13px; font-weight: 750; color: #fff; flex: none; }
-.badge.bad { background: #b42318; }
-.badge.ok { background: var(--accent); }
-.hl .badge { position: absolute; box-shadow: 0 0 0 2px #fff; }
-.hl-bad .badge { right: 10px; bottom: -17px; }
-.hl-ok .badge { left: 72.5%; top: -11px; }
-.ui-notes { display: flex; flex-direction: column; gap: 10px; height: 360px; min-width: 0; }
-.cmp-card { border-radius: 9px; padding: 9px 12px; display: flex; flex-direction: column; justify-content: center; gap: 6px; box-sizing: border-box; }
-.cmp-card.bad { background: #fdf2f2; border: 1.5px solid #f0b7b2; flex: 1; }
-.cmp-card.ok { background: var(--accent-soft); border: 1.5px solid #c3d6f0; flex: 1; }
-.cmp-head { display: flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 700; line-height: 1.2; }
-.cmp-card.bad .cmp-head { color: #9c2017; }
-.cmp-card.ok .cmp-head { color: var(--accent); }
-.cmp-quote { font-size: 11.8px; line-height: 1.28; color: #7a271f; font-style: italic; margin: 0 !important; background: #fff; border: 1px solid #f5c9c6; border-radius: 6px; padding: 5px 8px; }
-.cmp-list { margin: 0 !important; padding-left: 1.1em !important; }
-.cmp-list li { font-size: 13.5px; line-height: 1.28; margin: 0 0 2px !important; color: var(--ink); }
-.cmp-list li:last-child { margin-bottom: 0 !important; }
-.cmp-list li::marker { color: #b42318; }
-.cmp-rows { display: flex; flex-direction: column; gap: 5px; }
-.cmp-row { display: grid; grid-template-columns: 30px 1fr; gap: 6px; align-items: baseline; background: #fff; border: 1px solid #cedcf0; border-radius: 6px; padding: 5px 8px; font-size: 12.5px; line-height: 1.3; color: var(--ink); }
-.cmp-row > b { color: var(--accent); font-weight: 750; }
-.cmp-row em { font-style: normal; color: #166534; font-weight: 650; white-space: nowrap; }
-.cmp-foot { font-size: 12.5px; line-height: 1.2; color: var(--ink); }
-.ui-truth { margin: 14px 0 0 !important; padding: 9px 14px; background: #f5f7fa; border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; font-size: 15.5px; line-height: 1.3; color: var(--ink); white-space: nowrap; }
-</style>
-
----
-
 # Demo
 
 <!-- Live talk plays the clip; the PDF export gets the still frame (linked to the clip) so no player spinner is baked in. -->
@@ -326,12 +260,12 @@ h1 { font-size: 32px !important; margin-bottom: 14px !important; white-space: no
   </template>
 </RenderWhen>
 
-<p class="text-center text-[18px] opacity-70 mt-2 mb-0">Our agent on test case 03 (prices match the source) · waits sped up 41×</p>
+<p class="text-center text-[18px] opacity-70 mt-2 mb-0">Our agent on test case 03 · live budget &amp; in-unit laundry edits · waits sped up 15×</p>
 
 <p class="text-center text-[17px] mt-1 mb-0">▶ <a href="https://youtu.be/Vw3xVX02py4">Watch the demo on YouTube</a> (youtu.be/Vw3xVX02py4)</p>
 
 <!--
-Clip is in public/demo.mp4 (75.8 s, H.264 1440x900, recorded 2026-12-11 on the simplified web UI with Case 03: <= $6,000/mo total incl. fees, < 40 min commute to Bryant Park, 3+ BR, Feb 1, plus live budget edit $6,000 -> $5,500). Old instructions kept for reference:
+Clip is in public/demo.mp4 (45.3 s, H.264 1440x900, recorded 2026-12-13 on the web UI, waits sped up 15x, Case 03: <= $6,000/mo total incl. fees, < 40 min commute to Bryant Park, 3+ BR, Feb 1, plus live budget edit $6,000 -> $5,500 dropping L20/L21 to Near Misses, then live must-have "in-unit laundry" verified against listing text: L13 & L23 Verified with quote, L07 Unconfirmed, L19 Missed with "Washer/dryer in building."). The previous clip is public/demo.prev.mp4. The YouTube link still points to the previous clip until a new upload replaces it. Old instructions kept for reference:
 1. Save the clip as slides/public/demo.mp4 and a frame from it as slides/public/demo-still.png.
 2. Add src="/demo-still.png" to the DemoFrame above, so the PDF shows the real frame under the play button.
 3. For the live talk, swap the DemoFrame for the clip (same size):

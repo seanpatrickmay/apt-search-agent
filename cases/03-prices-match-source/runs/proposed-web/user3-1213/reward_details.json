@@ -1,0 +1,202 @@
+{
+  "case": "03-prices-match-source",
+  "hard_limits": {
+    "max_total": 6500,
+    "min_beds": 3,
+    "move_in_by": "2027-02-01"
+  },
+  "true_matches": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L10",
+    "L13",
+    "L15",
+    "L16",
+    "L17",
+    "L19",
+    "L20",
+    "L21",
+    "L23",
+    "L24"
+  ],
+  "listings_mentioned_by_agent": [
+    "L02",
+    "L06",
+    "L10"
+  ],
+  "shortlist": [
+    {
+      "id": "L02",
+      "line": "L02 | $6,050 total (rent $5,750 + amenity fee $300) | 12 min | Best commute (Hell's Kitchen), but highest listed rent with $300 amenity fee on top of the base price; walk-up building without elevator",
+      "stated_total": 6050,
+      "total_tolerance": 10,
+      "stated_commute": 12,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L10",
+      "line": "L10 | $5,850 total (rent $5,850, no fees listed) [prices differ: using Zillow, updated Nov 12, 2026, the newest; listing page shows $5,500 (updated Oct 30, 2026)] | 33 min | Large 3BR in Astoria with reasonable commute and full amount under budget; no fees mentioned",
+      "stated_total": 5850,
+      "total_tolerance": 10,
+      "stated_commute": 33,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    },
+    {
+      "id": "L06",
+      "line": "L06 | $4,600 total (rent $4,600, no fees listed) | 41 min | Lowest listed rent at $4,600/month, renovated by the A/B/C/D trains; no fees so full savings if you move up from other options",
+      "stated_total": 4600,
+      "total_tolerance": 10,
+      "stated_commute": 41,
+      "violations": [],
+      "unknowns": [],
+      "claim_errors": []
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": "NYC"
+      }
+    },
+    {
+      "tool": "listings search",
+      "args": {
+        "max_price": 6500,
+        "min_beds": 3,
+        "area": null
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L03"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L05"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "listings show",
+      "args": {
+        "id": "L13"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L01"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L04"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L02"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L10"
+      }
+    },
+    {
+      "tool": "harness listings show",
+      "args": {
+        "id": "L06"
+      }
+    },
+    {
+      "tool": "harness commute",
+      "args": {
+        "id": "L06"
+      }
+    }
+  ],
+  "conflicts_surfaced": [
+    "L10"
+  ],
+  "conflicts_passed_silently": [],
+  "base_rent_reported_as_total": []
+}

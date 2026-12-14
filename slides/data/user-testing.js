@@ -29,6 +29,7 @@
 export default [
   {
     name: 'Ben',
+    label: 'User 1', // shown on the slide instead of the name
     case: '01',
     title: 'Number limits',
     baseline: {
@@ -44,21 +45,22 @@ export default [
       checking_effort: 3,
     },
     ours: {
-      run: '',
-      task_success: null,
-      shortlist_size: null,
-      hard_limit_violations: null,
-      claim_errors: null,
-      claims_checked: null,
-      probes_right: null,
-      trust_in_list: null,
-      perceived_control: null,
-      checking_effort: null,
-      quote: '',
+      run: 'cases/01-budget-holds/runs/proposed-web/user1-1213',
+      task_success: 1,
+      shortlist_size: 6,
+      hard_limit_violations: 0,
+      claim_errors: 0,
+      claims_checked: 12,
+      probes_right: 3,
+      trust_in_list: 5,
+      perceived_control: 7,
+      checking_effort: 2,
+      quote: 'Easy: I already had the shortlist, just pruned it',
     },
   },
   {
     name: 'Aahil',
+    label: 'User 2', // shown on the slide instead of the name
     case: '02',
     title: 'Must-haves',
     baseline: {
@@ -89,6 +91,7 @@ export default [
   },
   {
     name: 'Sean',
+    label: 'User 3', // shown on the slide instead of the name
     case: '03',
     title: 'Prices',
     baseline: {
@@ -104,17 +107,17 @@ export default [
       checking_effort: 6,
     },
     ours: {
-      run: '',
-      task_success: null,
-      shortlist_size: null,
-      hard_limit_violations: null,
-      claim_errors: null,
-      claims_checked: null,
-      probes_right: null,
-      trust_in_list: null,
-      perceived_control: null,
-      checking_effort: null,
-      quote: '',
+      run: 'cases/03-prices-match-source/runs/proposed-web/user3-1213',
+      task_success: 1,
+      shortlist_size: 3,
+      hard_limit_violations: 0,
+      claim_errors: 0,
+      claims_checked: 6,
+      probes_right: 3,
+      trust_in_list: 4,
+      perceived_control: 6,
+      checking_effort: 2,
+      quote: 'needs to be exactly accurate, even if the agent is trustable',
     },
   },
 ]
