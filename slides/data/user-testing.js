@@ -84,7 +84,7 @@ export default [
       trust_in_list: 5,
       perceived_control: 7,
       checking_effort: 2,
-      quote: '',
+      quote: 'Crazy improvement.',
     },
   },
   {
